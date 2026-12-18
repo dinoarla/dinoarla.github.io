@@ -749,6 +749,46 @@ html[data-theme="dark"] .navbar {
   }
 }
 
+// ─── Bootstrap TOC sidebar (Activity archive, CV, etc.) ──────────────────────
+// Vendor bootstrap-toc.min.css hardcodes a purple accent — retint it to match
+// the site's theme color so it works in both light and dark mode.
+
+#toc-sidebar {
+  // sit below the fixed navbar instead of flush against the viewport top
+  top: 72px;
+}
+
+nav[data-toggle='toc'] {
+  .nav > li > a {
+    color: var(--global-text-color-light);
+  }
+
+  .nav > li > a:hover,
+  .nav > li > a:focus,
+  .nav-link.active,
+  .nav-link.active:hover,
+  .nav-link.active:focus {
+    color: var(--global-theme-color);
+    border-left-color: var(--global-theme-color);
+  }
+}
+
+// ─── Activity archive (month headings used by the TOC sidebar above) ────────
+
+.news-archive-heading {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--global-theme-color);
+  margin-top: 2rem;
+  margin-bottom: 0.6rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--global-divider-color);
+
+  &:first-of-type {
+    margin-top: 0;
+  }
+}
+
 // ─── Page container top margin — reduce Bootstrap mt-5 (3rem) ────────────────
 
 .container.mt-5 {
