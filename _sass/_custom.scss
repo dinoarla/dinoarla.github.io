@@ -773,20 +773,36 @@ nav[data-toggle='toc'] {
   }
 }
 
-// ─── Activity archive (month headings used by the TOC sidebar above) ────────
+// ─── Activity archive (year/month headings used by the TOC sidebar above) ───
+// Year is the h2 (TOC top level, collapsed by default), month is the nested
+// h3 (only shown once its year is scrolled into view / active in the TOC)
 
-.news-archive-heading {
-  font-size: 1.15rem;
-  font-weight: 700;
+.news-archive-year {
+  font-size: 1.6rem;
+  font-weight: 800;
   color: var(--global-theme-color);
-  margin-top: 2rem;
-  margin-bottom: 0.6rem;
-  padding-bottom: 0.3rem;
-  border-bottom: 1px solid var(--global-divider-color);
+  margin-top: 2.75rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--global-theme-color);
 
   &:first-of-type {
     margin-top: 0;
   }
+}
+
+.news-archive-heading {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--global-text-color);
+  margin-top: 1.5rem;
+  margin-bottom: 0.6rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--global-divider-color);
+}
+
+.news-archive-year + .news-archive-heading {
+  margin-top: 0.75rem;
 }
 
 // ─── Page container top margin — reduce Bootstrap mt-5 (3rem) ────────────────

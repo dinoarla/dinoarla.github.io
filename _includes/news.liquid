@@ -2,48 +2,71 @@
   {% if site.news != blank %}
     {% assign news = site.news | sort: 'date' | reverse %}
 
-    {% assign month_keys = '' | split: '|' %}
+    {% assign year_keys = '' | split: '|' %}
     {% for item in news %}
-      {% assign month_key = item.date | date: '%Y-%m' %}
-      {% unless month_keys contains month_key %}
-        {% assign month_keys = month_keys | push: month_key %}
+      {% assign year_key = item.date | date: '%Y' %}
+      {% unless year_keys contains year_key %}
+        {% assign year_keys = year_keys | push: year_key %}
       {% endunless %}
     {% endfor %}
 
-    {% for month_key in month_keys %}
-      {% assign month_label = '' %}
-      {% assign month_count = 0 %}
+    {% for year_key in year_keys %}
+      {% assign year_count = 0 %}
       {% for item in news %}
-        {% assign item_month_key = item.date | date: '%Y-%m' %}
-        {% if item_month_key == month_key %}
-          {% assign month_count = month_count | plus: 1 %}
-          {% if month_label == '' %}
-            {% assign month_label = item.date | date: '%B %Y' %}
-          {% endif %}
+        {% assign item_year_key = item.date | date: '%Y' %}
+        {% if item_year_key == year_key %}
+          {% assign year_count = year_count | plus: 1 %}
         {% endif %}
       {% endfor %}
 
-      <h2 id="archive-{{ month_key }}" class="news-archive-heading">{{ month_label }} ({{ month_count }})</h2>
+      <h2 id="archive-{{ year_key }}" class="news-archive-year">{{ year_key }} ({{ year_count }})</h2>
 
-      <div class="table-responsive">
-        <table class="table table-sm table-borderless">
-          {% for item in news %}
-            {% assign item_month_key = item.date | date: '%Y-%m' %}
-            {% if item_month_key == month_key %}
-              <tr>
-                <th scope="row" style="width: 20%">{{ item.date | date: '%b %d, %Y' }}</th>
-                <td>
-                  {% if item.inline %}
-                    {{ item.content | remove: '<p>' | remove: '</p>' | emojify }}
-                  {% else %}
-                    <a class="news-title" href="{{ item.url | relative_url }}">{{ item.title }}</a>
-                  {% endif %}
-                </td>
-              </tr>
+      {% assign month_keys = '' | split: '|' %}
+      {% for item in news %}
+        {% assign item_year_key = item.date | date: '%Y' %}
+        {% if item_year_key == year_key %}
+          {% assign month_key = item.date | date: '%Y-%m' %}
+          {% unless month_keys contains month_key %}
+            {% assign month_keys = month_keys | push: month_key %}
+          {% endunless %}
+        {% endif %}
+      {% endfor %}
+
+      {% for month_key in month_keys %}
+        {% assign month_label = '' %}
+        {% assign month_count = 0 %}
+        {% for item in news %}
+          {% assign item_month_key = item.date | date: '%Y-%m' %}
+          {% if item_month_key == month_key %}
+            {% assign month_count = month_count | plus: 1 %}
+            {% if month_label == '' %}
+              {% assign month_label = item.date | date: '%B %Y' %}
             {% endif %}
-          {% endfor %}
-        </table>
-      </div>
+          {% endif %}
+        {% endfor %}
+
+        <h3 id="archive-{{ month_key }}" class="news-archive-heading">{{ month_label }} ({{ month_count }})</h3>
+
+        <div class="table-responsive">
+          <table class="table table-sm table-borderless">
+            {% for item in news %}
+              {% assign item_month_key = item.date | date: '%Y-%m' %}
+              {% if item_month_key == month_key %}
+                <tr>
+                  <th scope="row" style="width: 20%">{{ item.date | date: '%b %d, %Y' }}</th>
+                  <td>
+                    {% if item.inline %}
+                      {{ item.content | remove: '<p>' | remove: '</p>' | emojify }}
+                    {% else %}
+                      <a class="news-title" href="{{ item.url | relative_url }}">{{ item.title }}</a>
+                    {% endif %}
+                  </td>
+                </tr>
+              {% endif %}
+            {% endfor %}
+          </table>
+        </div>
+      {% endfor %}
     {% endfor %}
   {% else %}
     <p>No news so far...</p>
