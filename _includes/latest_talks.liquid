@@ -1,0 +1,33 @@
+<div class="latest-talks-list">
+  {% if site.data.videos != blank %}
+    {% assign talks = site.data.videos | sort: 'date' | reverse %}
+    <div class="latest-talks-grid">
+      {% for talk in talks limit: 5 %}
+        <a class="talk-item" href="{{ '/videos/' | relative_url }}#{{ talk.slug }}">
+          <img
+            class="talk-thumb"
+            src="https://img.youtube.com/vi/{{ talk.youtube_id }}/mqdefault.jpg"
+            alt="{{ talk.title }}"
+            loading="lazy"
+          />
+          <div class="talk-info">
+            <span class="talk-title">{{ talk.title }}</span>
+            {% if talk.event %}
+              <span class="talk-event">{{ talk.event }}</span>
+            {% endif %}
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+
+    <div class="talks-footer">
+      {% if page.lang == 'id' %}
+        <a href="{{ '/videos/' | relative_url }}" class="talks-view-all">Lihat semua talks &rarr;</a>
+      {% else %}
+        <a href="{{ '/videos/' | relative_url }}" class="talks-view-all">See all talks &rarr;</a>
+      {% endif %}
+    </div>
+  {% else %}
+    <p>No talks so far...</p>
+  {% endif %}
+</div>

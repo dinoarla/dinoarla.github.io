@@ -60,6 +60,20 @@ layout: default
 
     <hr>
 
+    <!-- Latest Talks & Presentations -->
+    {% if site.data.videos != blank %}
+      <h2>
+        {% if page.lang == 'id' %}
+          <a href="{{ '/videos/' | relative_url }}" style="color: inherit"><b>Talks & Presentasi Terbaru</b></a>
+        {% else %}
+          <a href="{{ '/videos/' | relative_url }}" style="color: inherit"><b>Latest Talks & Presentations</b></a>
+        {% endif %}
+      </h2>
+      {% include latest_talks.liquid %}
+
+      <hr>
+    {% endif %}
+
     <!-- Latest activity -->
     {% if site.announcements.enabled %}
       <h2>
