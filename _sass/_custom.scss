@@ -580,6 +580,12 @@ html[data-theme="dark"] .navbar {
     gap: 1.25rem;
     padding: 0.7rem 0;
     border-top: 1px solid var(--global-divider-color);
+
+    // The year header already has its own border-bottom directly above the
+    // first row — skip this row's border-top so the two lines don't double up
+    &:first-child {
+      border-top: none;
+    }
   }
 
   .notes-date {
@@ -956,29 +962,77 @@ html[data-theme="dark"] .navbar {
 }
 
 .mobile-nav-link {
-  display: block;
-  font-size: 2.5rem;
-  font-weight: 300;
-  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: clamp(1.3rem, 6.5vw, 1.85rem);
+  font-weight: 400;
+  letter-spacing: -0.01em;
   color: var(--global-text-color-light) !important;
   -webkit-text-fill-color: var(--global-text-color-light);
   text-decoration: none !important;
-  padding: 0.42rem 0;
+  padding: 0.68rem 0;
   text-align: left;
-  transition: color 0.22s ease;
+  border-bottom: 1px solid var(--global-divider-color);
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: color 0.22s ease, border-color 0.22s ease;
+
+  // Staggered entrance once the overlay opens
+  .is-open & {
+    opacity: 1;
+    transform: translateX(0);
+    transition: color 0.22s ease, border-color 0.22s ease, opacity 0.35s ease, transform 0.35s ease;
+
+    @for $i from 1 through 12 {
+      &:nth-child(#{$i}) {
+        transition-delay: #{$i * 0.035}s;
+      }
+    }
+  }
+
+  // Arrow glyph that slides in on hover/active
+  &::after {
+    content: '\2192';
+    font-size: 0.68em;
+    opacity: 0;
+    flex-shrink: 0;
+    transform: translateX(-6px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  &:last-of-type {
+    border-bottom: none;
+  }
 
   &:hover {
     color: var(--global-text-color) !important;
     -webkit-text-fill-color: var(--global-text-color);
+    border-bottom-color: var(--global-theme-color);
+
+    &::after {
+      opacity: 1;
+      transform: translateX(0);
+    }
   }
 
   &.active {
     font-weight: 700;
-    letter-spacing: -0.03em;
     background: linear-gradient(90deg, #0076df 0%, #26c6da 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent !important;
     background-clip: text;
+    border-bottom-color: var(--global-theme-color);
+
+    &::after {
+      opacity: 1;
+      transform: translateX(0);
+      background: linear-gradient(90deg, #0076df 0%, #26c6da 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
   }
 }
 
