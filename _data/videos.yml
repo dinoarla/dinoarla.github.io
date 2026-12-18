@@ -1,0 +1,10 @@
+# this file lists videos (talks, presentations, etc.) shown on /videos/
+# each entry should also get a matching inline post in _news/ so it shows up in the Activity feed
+# videos are sorted by date (newest first) on the page, so entries can be added in any order
+
+- slug: pso-egla-enlit-asia-2026
+  youtube_id: QLDBPihK8CI
+  title: "PSO-Optimized EGLA Air Gap for a 70 kV Line, Based on 6 Years of Lightning Data"
+  event: "Enlit Asia 2026"
+  date: 2026-11-16
+  description: "Presentation on using particle swarm optimization to determine the air gap for externally gapped line arresters (EGLA) on a 70 kV line, based on six years of lightning strike data."
