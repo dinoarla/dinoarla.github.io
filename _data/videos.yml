@@ -8,3 +8,31 @@
   event: "Enlit Asia 2026"
   date: 2026-11-16
   description: "Presentation on using particle swarm optimization to determine the air gap for externally gapped line arresters (EGLA) on a 70 kV line, based on six years of lightning strike data."
+
+- slug: magneto-like-pln-2024
+  youtube_id: iiUJ2g31rn8
+  title: "Meet MAGNETO, an AI That's Protecting Indonesia's Energy from Electricity Thieves"
+  event: "LIKE PLN 2024"
+  date: 2026-06-24
+  description: "Introducing MAGNETO, an AI system built to detect electricity theft and protect Indonesia's power distribution network."
+
+- slug: thesis-defense-simt-its-2025
+  youtube_id: uQE3je97rEQ
+  title: "ML to Save Billions from Electricity Thieves"
+  event: "Master's Thesis Defense, SIMT ITS 2025"
+  date: 2026-06-24
+  description: "Master's thesis defense on using machine learning to detect and mitigate electricity theft, reducing non-technical losses worth billions of rupiah."
+
+- slug: waste-heat-ict-pep-2025
+  youtube_id: cUI3pClBhdE
+  title: "Turning Waste Heat into Electricity"
+  event: "ICT-PEP 2025, Yogyakarta"
+  date: 2026-06-23
+  description: "Research on converting waste heat into electricity, presented at ICT-PEP 2025 in Yogyakarta."
+
+- slug: electricity-theft-icodsa-2025
+  youtube_id: dBp8xICOyLU
+  title: "We Used AI to Detect Electricity Thieves!"
+  event: "ICoDSA 2025, Jakarta"
+  date: 2026-05-15
+  description: "Machine learning research on detecting electricity theft, presented at ICoDSA 2025 in Jakarta."
