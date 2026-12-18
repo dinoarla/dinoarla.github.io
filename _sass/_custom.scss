@@ -582,8 +582,10 @@ html[data-theme="dark"] .navbar {
     border-top: 1px solid var(--global-divider-color);
 
     // The year header already has its own border-bottom directly above the
-    // first row — skip this row's border-top so the two lines don't double up
-    &:first-child {
+    // first row — skip this row's border-top so the two lines don't double up.
+    // Note: it's the 2nd DOM child (after .notes-year-header), so :first-child
+    // never matches — :first-of-type is needed here.
+    &:first-of-type {
       border-top: none;
     }
   }
