@@ -1,38 +1,39 @@
 # this file lists videos (talks, presentations, etc.) shown on /videos/
 # each entry should also get a matching inline post in _news/ so it shows up in the Activity feed
-# videos are sorted by date (newest first) on the page, so entries can be added in any order
+# `date` is the actual event/presentation date (not the YouTube upload date) — this drives sort
+# order here, in the About page's Latest Talks section, and in the Activity feed
 
 - slug: pso-egla-enlit-asia-2026
   youtube_id: QLDBPihK8CI
   title: "PSO-Optimized EGLA Air Gap for a 70 kV Line, Based on 6 Years of Lightning Data"
   event: "Enlit Asia 2026"
-  date: 2026-11-16
+  date: 2026-09-23
   description: "Presentation on using particle swarm optimization to determine the air gap for externally gapped line arresters (EGLA) on a 70 kV line, based on six years of lightning strike data."
-
-- slug: magneto-like-pln-2024
-  youtube_id: iiUJ2g31rn8
-  title: "Meet MAGNETO, an AI That's Protecting Indonesia's Energy from Electricity Thieves"
-  event: "LIKE PLN 2024"
-  date: 2026-06-24
-  description: "Introducing MAGNETO, an AI system built to detect electricity theft and protect Indonesia's power distribution network."
 
 - slug: thesis-defense-simt-its-2025
   youtube_id: uQE3je97rEQ
   title: "ML to Save Billions from Electricity Thieves"
   event: "Master's Thesis Defense, SIMT ITS 2025"
-  date: 2026-06-24
+  date: 2025-07-12
   description: "Master's thesis defense on using machine learning to detect and mitigate electricity theft, reducing non-technical losses worth billions of rupiah."
 
 - slug: waste-heat-ict-pep-2025
   youtube_id: cUI3pClBhdE
   title: "Turning Waste Heat into Electricity"
   event: "ICT-PEP 2025, Yogyakarta"
-  date: 2026-06-23
+  date: 2025-09-03
   description: "Research on converting waste heat into electricity, presented at ICT-PEP 2025 in Yogyakarta."
 
 - slug: electricity-theft-icodsa-2025
   youtube_id: dBp8xICOyLU
   title: "We Used AI to Detect Electricity Thieves!"
   event: "ICoDSA 2025, Jakarta"
-  date: 2026-05-15
+  date: 2025-07-03
   description: "Machine learning research on detecting electricity theft, presented at ICoDSA 2025 in Jakarta."
+
+- slug: magneto-like-pln-2024
+  youtube_id: iiUJ2g31rn8
+  title: "Meet MAGNETO, an AI That's Protecting Indonesia's Energy from Electricity Thieves"
+  event: "LIKE PLN 2024"
+  date: 2024-10-23
+  description: "Introducing MAGNETO, an AI system built to detect electricity theft and protect Indonesia's power distribution network."
