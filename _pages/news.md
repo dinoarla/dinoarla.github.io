@@ -4,6 +4,7 @@ title: Activity
 permalink: /news/
 toc:
   sidebar: right
+  offset: 6rem
 ---
 
 <div class="post">
