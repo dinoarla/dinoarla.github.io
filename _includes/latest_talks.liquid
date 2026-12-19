@@ -2,7 +2,7 @@
   {% if site.data.videos != blank %}
     {% assign talks = site.data.videos | sort: 'date' | reverse %}
     <div class="latest-talks-grid">
-      {% for talk in talks limit: 5 %}
+      {% for talk in talks limit: 6 %}
         <a class="talk-item" href="{{ '/videos/' | relative_url }}#{{ talk.slug }}">
           <img
             class="talk-thumb"

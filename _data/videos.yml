@@ -41,6 +41,6 @@
 - slug: guest-lecture-its-2025
   youtube_id: MAgU1FKr-Hg
   title: "Applied Machine Learning for Business Value Creation: From Data Science to Real-World Strategy"
-  event: "Guest Lecture, Faculty of Science and Data Analytics, Dept. of Statistics, ITS"
+  event: "Guest Lecture at Dept. of Statistics, ITS"
   date: 2025-11-03
   description: "Guest lecture covering supervised learning pipelines, cost-sensitive classification, AutoML for industrial applications, and real-world case studies from MAGNETO at PT PLN."
