@@ -14,7 +14,7 @@ nav_order: 1.5
   <div class="header-bar-v2">
     <p class="header-eyebrow">Research</p>
     <h1>Innovation</h1>
-    <h2>Applied innovations and internal tools developed at PT PLN (Persero).</h2>
+    <h2>Applied innovations and internal tools developed at PT PLN (Persero), with measurable real-world impact.</h2>
   </div>
 
   <div class="pub-toolbar">
