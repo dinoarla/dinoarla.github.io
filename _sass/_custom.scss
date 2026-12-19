@@ -1206,3 +1206,45 @@ nav[data-toggle='toc'] {
   color: var(--global-divider-color);
   pointer-events: none;
 }
+
+.app-link-card {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.85rem 1.1rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 10px;
+  background-color: var(--global-card-bg-color);
+  text-decoration: none;
+  color: var(--global-text-color);
+  transition: border-color 0.2s, transform 0.2s;
+
+  &:hover {
+    border-color: var(--global-theme-color);
+    transform: translateY(-2px);
+    text-decoration: none;
+    color: var(--global-text-color);
+  }
+
+  .app-link-favicon {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    border-radius: 6px;
+  }
+
+  .app-link-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .app-link-title {
+    font-weight: 600;
+  }
+
+  .app-link-desc {
+    font-size: 0.85rem;
+    color: var(--global-text-color-light);
+  }
+}
