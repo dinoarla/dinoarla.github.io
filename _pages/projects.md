@@ -2,7 +2,7 @@
 layout: default
 title: Projects
 permalink: /projects/
-nav: true
+nav: false
 nav_order: 2
 display_categories: [machine learning & AI, automation, web development]
 horizontal: false
