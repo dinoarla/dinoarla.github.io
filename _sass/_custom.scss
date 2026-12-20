@@ -5,7 +5,8 @@
 // ─── D. Hero — gradient name & profile glow ──────────────────────────────────
 
 // Gradient on first name "Dino"
-.post-title .font-weight-bold {
+.post-title .font-weight-bold,
+.navbar-brand.title .font-weight-bold {
   background: linear-gradient(135deg, var(--global-theme-color) 0%, #{$cyan-color} 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -918,7 +919,9 @@ nav[data-toggle='toc'] {
   background:
     radial-gradient(ellipse 80% 40% at 50% -5%, rgba(0, 118, 223, 0.06) 0%, transparent 100%),
     var(--global-bg-color);
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   display: flex;
   flex-direction: column;
   padding: 1.3rem 1.8rem 2rem;
