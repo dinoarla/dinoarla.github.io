@@ -70,6 +70,9 @@
             <li class="nav-item">
               <a class="nav-link" href="/assets/pdf/DinoArla_Vitae.pdf">CV</a>
             </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/island/">Energy Atlas</a>
+            </li>
             <li class="nav-item {% if page.url contains '/contact/' %}active{% endif %}">
               <a class="nav-link" href="/contact/">Kontak</a>
             </li>
@@ -135,6 +138,8 @@
                   <li class="nav-item {% if page.url contains parent_link %}active{% endif %}">
                     {%- if p.permalink contains '://' -%}
                       {%- assign url = p.permalink -%}
+                    {%- elsif p.nav_url -%}
+                      {%- assign url = p.nav_url -%}
                     {%- elsif p.permalink contains '/blog/' -%}
                       {%- assign url = '/blog/' -%}
                     {%- else -%}
@@ -204,6 +209,7 @@
         >
         <a href="/id/blog/" class="mobile-nav-link {% if page.url contains '/id/blog/' %}active{% endif %}" onclick="closeMobileNav()">Catatan</a>
         <a href="/assets/pdf/DinoArla_Vitae.pdf" class="mobile-nav-link">CV</a>
+        <a href="/island/" class="mobile-nav-link">Energy Atlas</a>
         <a href="/contact/" class="mobile-nav-link {% if page.url contains '/contact/' %}active{% endif %}" onclick="closeMobileNav()"
           >Kontak</a
         >
@@ -248,6 +254,8 @@
             {% else %}
               {%- if p.permalink contains '://' -%}
                 {%- assign murl = p.permalink -%}
+              {%- elsif p.nav_url -%}
+                {%- assign murl = p.nav_url -%}
               {%- elsif p.permalink contains '/blog/' -%}
                 {%- assign murl = '/blog/' -%}
               {%- else -%}
