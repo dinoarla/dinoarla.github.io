@@ -3,7 +3,7 @@ layout: default
 permalink: /innovation/
 title: Innovation
 lang: en
-nav: true
+nav: false
 nav_order: 1.5
 ---
 

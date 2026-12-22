@@ -8,6 +8,8 @@ nav: true
 nav_order: 2
 dropdown: true
 children:
+  - title: Innovation
+    permalink: /innovation/
   - title: Activity
     permalink: /news/
   - title: Projects
