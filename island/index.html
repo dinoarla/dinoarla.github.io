@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Energy Atlas</title>
 <meta name="claude:search" content="An interactive 3D low-poly island that works as a personal portfolio for an energy-systems machine learning researcher. Visitors orbit the island, click landmarks such as a beach café, a diesel power plant, a city junction with an air-quality mast, a transmission line, an offshore wind farm, a village feeder, a campus and a lighthouse to read about each piece of work, and switch day, night, rain and storm. Resembles a toy-like isometric city builder diorama.">
 <meta name="description" content="Dino Arla: machine learning for energy systems, told as a 3D island.">
@@ -73,17 +73,32 @@ nav button.on{background:var(--ink);color:light-dark(#fff,#0d1b28)}
 .pin.off{opacity:0;pointer-events:none}
 .hint{position:fixed;left:50%;top:88px;transform:translateX(-50%);background:rgba(13,34,51,.85);color:#fff;font-size:14px;padding:7px 14px;border-radius:999px;z-index:8;pointer-events:none;transition:opacity .6s}
 @media (max-width:900px){
-  #copy{bottom:3px;right:10px;transform:none;font-size:10px}
-  header{top:10px;left:10px;right:10px;flex-wrap:wrap;gap:8px}
-  .brand{font-size:22px}
-  nav{margin-left:0;width:100%}
-  #panel{top:auto;bottom:76px;right:10px;left:10px;width:auto;max-height:42vh;padding:18px}
-  #panel h1{font-size:30px}.who img{width:58px;height:58px}.who .name{font-size:19px}
-  .dock{bottom:10px}#bar{left:10px;right:10px;bottom:20px;justify-content:flex-start}#bar #dm{position:fixed;right:10px;top:118px}
-  #dl .wide,#dm .wide{display:none}.dock button,.dock a{padding:6px 8px}
-  #tour{bottom:calc(42vh + 86px);right:10px}
-  .hint{top:auto;bottom:calc(42vh + 90px)}
-  .pin{font-size:13px}
+  /* header: compact brand, menu as a swipeable row of chips that fades at the edge */
+  header{top:calc(8px + env(safe-area-inset-top));left:10px;right:10px;flex-wrap:wrap;gap:8px}
+  .brand{gap:8px}.brand svg{width:32px;height:32px}.bt b{font-size:18px;letter-spacing:.16em}
+  nav{margin-left:0;width:100%;border-radius:12px;padding:4px;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+  nav button{flex:none;padding:7px 12px;min-height:36px;font-size:14px;border-radius:9px}
+  nav button:last-child{margin-right:28px}
+  /* info panel becomes a bottom sheet with a grab handle; tap the handle or drag the map to tuck it away */
+  #panel{top:auto;bottom:calc(64px + env(safe-area-inset-bottom));left:8px;right:8px;width:auto;max-height:46vh;padding:22px 18px 16px;border-radius:18px;transition:max-height .3s ease,opacity .25s,transform .25s}
+  #panel::before{content:"";position:sticky;top:-14px;display:block;width:42px;height:5px;border-radius:9px;background:rgba(255,255,255,.45);margin:-12px auto 12px}
+  #panel.min{max-height:58px;overflow:hidden}
+  #panel h1{font-size:25px;margin-bottom:10px}#panel h2{font-size:23px}
+  #panel p{font-size:15px;line-height:1.5}
+  .who{gap:12px;margin-bottom:10px}.who img{width:52px;height:52px;border-width:2px}.who .name{font-size:18px}.who .eyebrow{font-size:12.5px}
+  .facts li{font-size:12.5px;padding:4px 9px}.btn{min-height:40px;padding:8px 14px;font-size:15px}
+  .items li{grid-template-columns:46px minmax(0,1fr);font-size:14px}.items b{font-size:15px}
+  /* bottom bar: one compact row; time and weather move to a slim icon column on the right */
+  #bar{left:8px;right:8px;bottom:calc(10px + env(safe-area-inset-bottom));justify-content:center;flex-wrap:nowrap}
+  #dl .wide,#dm .wide{display:none}
+  .dock{border-radius:12px}.dock button,.dock a{padding:6px 9px;min-height:38px;font-size:13.5px}
+  #bar #dm{position:fixed;right:8px;top:calc(112px + env(safe-area-inset-top));bottom:auto;flex-direction:column;gap:2px;padding:3px}
+  #dm .sep{width:auto;height:1px;margin:3px 6px;align-self:stretch}
+  #dm button{min-height:34px;width:34px;padding:0;justify-content:center}
+  #tour{bottom:auto;top:calc(112px + env(safe-area-inset-top));right:auto;left:10px}
+  .hint{top:calc(112px + env(safe-area-inset-top));bottom:auto;font-size:12.5px;max-width:70vw;text-align:center}
+  .pin{font-size:12px}.pin i{padding:4px 9px}.pin::after{height:10px}
+  #copy{right:auto;left:50%;bottom:calc(2px + env(safe-area-inset-bottom));transform:translateX(-50%);font-size:9.5px;white-space:nowrap}
 }
 @media (prefers-reduced-motion:reduce){#panel,.pin,#loader{transition:none}}
 </style>
@@ -1815,7 +1830,7 @@ $('bID').onclick = () => { lang = 'id'; renderStatic(); };
 
 /* camera flights */
 const mobile = () => innerWidth < 900;
-const OVER = () => mobile() ? { p:V(-30, 150, 215), t:V(0, 0, 8) } : { p:V(-44, 80, 142), t:V(22, 0, -8) };
+const OVER = () => mobile() ? { p:V(-48, 200, 268), t:V(4, 0, 62) } : { p:V(-44, 80, 142), t:V(22, 0, -8) };
 let fly = null;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function flyTo(p, tg) {
@@ -1827,12 +1842,12 @@ function go(id) {
   if (!id) { const o = OVER(); flyTo(o.p, o.t); }
   else {
     const Z = ZONES.find(z => z.id === id), tg = mapV(V(...Z.at)); tg.y -= 2;
-    const off = V(...Z.off); if (mobile()) off.multiplyScalar(1.35);
+    const off = V(...Z.off); if (mobile()) { off.multiplyScalar(1.5); tg.add(off.clone().setY(0).normalize().multiplyScalar(off.length() * .32)); }
     if (!mobile()) { const right = new THREE.Vector3().crossVectors(off.clone().setY(0).normalize(), UP).multiplyScalar(-9); tg.add(right); }
     flyTo(tg.clone().add(off), tg);
   }
   PINS.forEach(p => p.el.classList.toggle('on', p.id === id));
-  panel.classList.add('hide'); setTimeout(() => { renderNav(); renderPanel(); panel.classList.remove('hide'); }, reduce ? 0 : 180);
+  panel.classList.remove('min'); panel.classList.add('hide'); setTimeout(() => { renderNav(); renderPanel(); panel.classList.remove('hide'); }, reduce ? 0 : 180);
   if (tourOn) { $('tNum').textContent = `${tourI + 1} / ${TOUR.length}`; $('tPrev').disabled = tourI === 0; $('tNext').disabled = tourI === TOUR.length - 1; }
 }
 function startTour() { tourOn = true; tourI = 0; $('tour').hidden = false; $('bTour').classList.add('on'); $('bFree').classList.remove('on'); go(TOUR[0]); }
@@ -1842,7 +1857,9 @@ $('bTour').onclick = () => tourOn ? step(1) : startTour();
 $('bFree').onclick = () => stopTour();
 $('tPrev').onclick = () => step(-1); $('tNext').onclick = () => step(1);
 addEventListener('keydown', e => { if (e.target.tagName === 'INPUT') return; if (e.key === 'ArrowRight' && tourOn) step(1); if (e.key === 'ArrowLeft' && tourOn) step(-1); if (e.key === 'Escape') { stopTour(); go(null); } });
-ctl.addEventListener('start', () => { fly = null; });
+ctl.addEventListener('start', () => { fly = null; if (mobile()) panel.classList.add('min'); });
+/* mobile bottom sheet: tap the handle strip to tuck or open it */
+panel.addEventListener('click', e => { if (!mobile()) return; const r = panel.getBoundingClientRect(); if (panel.classList.contains('min') || e.clientY - r.top < 26) { panel.classList.toggle('min'); if (!panel.classList.contains('min')) panel.scrollTop = 0; } });
 
 /* time & weather */
 let night = 0, nightT = 0, weather = 'clear', wet = 0, wetT = 0, storm = 0, stormT = 0, snow = 0, snowT = 0, nextBolt = 3, boltLife = 0, flash = 0;
