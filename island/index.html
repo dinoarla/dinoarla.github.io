@@ -72,33 +72,60 @@ nav button.on{background:var(--ink);color:light-dark(#fff,#0d1b28)}
 .pin:hover i,.pin.on i{background:var(--acc)}
 .pin.off{opacity:0;pointer-events:none}
 .hint{position:fixed;left:50%;top:88px;transform:translateX(-50%);background:rgba(13,34,51,.85);color:#fff;font-size:14px;padding:7px 14px;border-radius:999px;z-index:8;pointer-events:none;transition:opacity .6s}
+#mBtn,#drawer,#scrim,#mnav,.peek{display:none}
 @media (max-width:900px){
-  /* header: compact brand, menu as a swipeable row of chips that fades at the edge */
-  header{top:calc(8px + env(safe-area-inset-top));left:10px;right:10px;flex-wrap:wrap;gap:8px}
-  .brand{gap:8px}.brand svg{width:32px;height:32px}.bt b{font-size:18px;letter-spacing:.16em}
-  nav{margin-left:0;width:100%;border-radius:12px;padding:4px;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
-  nav button{flex:none;padding:7px 12px;min-height:36px;font-size:14px;border-radius:9px}
-  nav button:last-child{margin-right:28px}
-  /* info panel becomes a bottom sheet with a grab handle; tap the handle or drag the map to tuck it away */
-  #panel{top:auto;bottom:calc(64px + env(safe-area-inset-bottom));left:8px;right:8px;width:auto;max-height:46vh;padding:22px 18px 16px;border-radius:18px;transition:max-height .3s ease,opacity .25s,transform .25s}
-  #panel::before{content:"";position:sticky;top:-14px;display:block;width:42px;height:5px;border-radius:9px;background:rgba(255,255,255,.45);margin:-12px auto 12px}
-  #panel.min{max-height:58px;overflow:hidden}
-  #panel h1{font-size:25px;margin-bottom:10px}#panel h2{font-size:23px}
-  #panel p{font-size:15px;line-height:1.5}
-  .who{gap:12px;margin-bottom:10px}.who img{width:52px;height:52px;border-width:2px}.who .name{font-size:18px}.who .eyebrow{font-size:12.5px}
-  .facts li{font-size:12.5px;padding:4px 9px}.btn{min-height:40px;padding:8px 14px;font-size:15px}
-  .items li{grid-template-columns:46px minmax(0,1fr);font-size:14px}.items b{font-size:15px}
-  /* bottom bar: one compact row; time and weather move to a slim icon column on the right */
-  #bar{left:8px;right:8px;bottom:calc(10px + env(safe-area-inset-bottom));justify-content:center;flex-wrap:nowrap}
-  #dl .wide,#dm .wide{display:none}
-  .dock{border-radius:12px}.dock button,.dock a{padding:6px 9px;min-height:38px;font-size:13.5px}
-  #bar #dm{position:fixed;right:8px;top:calc(112px + env(safe-area-inset-top));bottom:auto;flex-direction:column;gap:2px;padding:3px}
-  #dm .sep{width:auto;height:1px;margin:3px 6px;align-self:stretch}
-  #dm button{min-height:34px;width:34px;padding:0;justify-content:center}
-  #tour{bottom:auto;top:calc(112px + env(safe-area-inset-top));right:auto;left:10px}
-  .hint{top:calc(112px + env(safe-area-inset-top));bottom:auto;font-size:12.5px;max-width:70vw;text-align:center}
-  .pin{font-size:12px}.pin i{padding:4px 9px}.pin::after{height:10px}
-  #copy{right:auto;left:50%;bottom:calc(2px + env(safe-area-inset-bottom));transform:translateX(-50%);font-size:9.5px;white-space:nowrap}
+  /* phone: the island fills the screen; everything else sits behind one menu button */
+  header{top:calc(8px + env(safe-area-inset-top));left:12px;right:12px;gap:8px}
+  .brand{gap:8px}.brand svg{width:30px;height:30px}.bt b{font-size:17px;letter-spacing:.16em}
+  #mBtn{display:grid;place-items:center;margin-left:auto;width:42px;height:42px;border-radius:12px;background:var(--card);box-shadow:0 4px 16px rgba(0,30,50,.18);pointer-events:auto}
+  #mBtn svg{width:22px;height:22px}
+  #scrim{display:block;position:fixed;inset:0;background:rgba(5,20,35,.35);z-index:19;opacity:0;pointer-events:none;transition:opacity .25s}
+  #drawer{display:flex;flex-direction:column;gap:14px;position:fixed;top:calc(58px + env(safe-area-inset-top));right:10px;width:min(300px,calc(100vw - 20px));max-height:calc(100% - 80px);overflow:auto;padding:14px;border-radius:16px;background:rgba(14,32,50,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#f2f7fb;z-index:20;box-shadow:0 14px 40px rgba(0,20,40,.35);transform:translateY(-8px) scale(.98);transform-origin:top right;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+  body.menu #drawer{opacity:1;transform:none;pointer-events:auto}body.menu #scrim{opacity:1;pointer-events:auto}
+  #drawer h3{margin:0;font:600 11px Barlow,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#9fdcff}
+  #drawer nav{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:0;width:auto;background:none;box-shadow:none;padding:0;overflow:visible}
+  #drawer nav button{min-height:40px;padding:8px 10px;border-radius:10px;text-align:left;font-size:14.5px;color:#f2f7fb;background:rgba(255,255,255,.07)}
+  #drawer nav button.on{background:#f2f7fb;color:#0d2233}
+  #drawer .dock{position:static;background:rgba(255,255,255,.07);box-shadow:none;flex-wrap:wrap;justify-content:flex-start}
+  #drawer .dock button,#drawer .dock a{color:#f2f7fb;min-height:38px;font-size:14px;padding:6px 11px}
+  #drawer .dock button.on{background:#f2f7fb;color:#0d2233}
+  #drawer #bTour,#drawer #bFree{display:none}
+  #drawer #dl .wide{display:inline-flex}#drawer #dl .sep{display:none}
+  #drawer #dm{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:4px}
+  #drawer #dm button{justify-content:center;padding:6px 4px;font-size:13px;gap:5px}
+  #drawer #dm .sep{display:none}
+  #drawer #copy{position:static;transform:none;text-align:center;font-size:10.5px;color:rgba(242,247,251,.6);text-shadow:none}
+  #bar,#tour,.hint{display:none!important}
+  /* info: a one-line peek card that opens into a sheet with smaller type */
+  #panel{top:auto;bottom:calc(66px + env(safe-area-inset-bottom));left:10px;right:10px;width:auto;max-height:58vh;padding:16px 16px 12px;border-radius:16px;transition:opacity .25s,transform .25s}
+  #panel::before{content:"";display:block;width:36px;height:4px;border-radius:9px;background:rgba(255,255,255,.4);margin:-8px auto 10px}
+  #panel.min{padding:9px 14px 10px;overflow:hidden;cursor:pointer}
+  #panel.min::before{margin:-3px auto 6px}
+  #panel.min > :not(.peek){display:none}
+  #panel.min .peek{display:flex}
+  .peek{align-items:center;gap:10px;font-size:14.5px;font-weight:600;line-height:1.25}
+  .peek img{width:30px;height:30px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.85)}
+  .peek span{flex:1;min-width:0;display:flex;flex-direction:column}.peek small{font-size:11.5px;font-weight:500;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .peek b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .peek em{font-style:normal;font-size:18px;opacity:.7}
+  #panel h1{font-size:21px;margin-bottom:8px}#panel h2{font-size:20px;margin-bottom:8px}
+  #panel p{font-size:14px;line-height:1.5;margin-bottom:10px}.eyebrow{font-size:12px;margin-bottom:4px}
+  .who{gap:10px;margin-bottom:8px}.who img{width:42px;height:42px;border-width:2px}.who .name{font-size:16px}.who .eyebrow{font-size:11.5px}
+  .facts{gap:6px;margin-bottom:12px}.facts li{font-size:11.5px;padding:3px 8px}
+  .btn{min-height:38px;padding:7px 12px;font-size:13.5px}.cta{gap:8px}.small{font-size:12px}
+  .items li{grid-template-columns:44px minmax(0,1fr);font-size:13px;padding:8px 0}.items b{font-size:14px}.items span{font-size:11.5px}
+  .back{font-size:13px;min-height:34px;margin:-4px 0 4px -6px;padding:4px 6px}
+  /* landmark navigator */
+  #mnav{display:flex;align-items:center;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:10;background:var(--card);border-radius:14px;padding:4px;box-shadow:0 6px 22px rgba(0,30,50,.18)}
+  #mnav button{width:44px;height:44px;border-radius:10px;font-size:22px;line-height:1;display:grid;place-items:center;flex:none}
+  #mnav button:disabled{opacity:.3}
+  #mnav div{flex:1;min-width:0;text-align:center;line-height:1.15}
+  #mnav small{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);font-variant-numeric:tabular-nums}
+  #mnav b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  /* landmarks as small dots; only the chosen one shows its name */
+  .pin{padding:8px}.pin::after{height:6px;width:2px}
+  .pin i{font-size:0;padding:0;width:13px;height:13px;border-radius:50%;background:var(--acc);border:2.5px solid #fff;box-shadow:0 2px 8px rgba(0,30,50,.35)}
+  .pin.on i{font-size:12.5px;width:auto;height:auto;padding:4px 10px;border:0;background:var(--acc)}
 }
 @media (prefers-reduced-motion:reduce){#panel,.pin,#loader{transition:none}}
 </style>
@@ -115,6 +142,7 @@ nav button.on{background:var(--ink);color:light-dark(#fff,#0d1b28)}
     <span class="bt"><b>Energy Atlas</b></span>
   </a>
   <nav id="nav" aria-label="Sections"></nav>
+  <button id="mBtn" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </header>
 
 <aside id="panel" aria-live="polite"></aside>
@@ -147,6 +175,9 @@ nav button.on{background:var(--ink);color:light-dark(#fff,#0d1b28)}
   <button id="tNext" aria-label="Next stop">→</button>
 </div>
 <div class="hint" id="hint"></div>
+<div id="scrim"></div>
+<div id="drawer" role="dialog" aria-label="Menu"><h3 data-i="mExplore">Explore</h3><div id="dNav"></div><h3 data-i="mView">View</h3><div id="dSet"></div></div>
+<div id="mnav"><button id="mPrev" aria-label="Previous landmark">‹</button><div id="mInfo"><small id="mNum"></small><b id="mName"></b></div><button id="mNext" aria-label="Next landmark">›</button></div>
 <footer id="copy">© <span id="yr">2026</span> Ir. Dino Arla, M.MT · All rights reserved</footer>
 
 <script type="importmap">
@@ -219,7 +250,7 @@ const TOUR = ['plant','aqorta','office','village','campus','mill','ev','line','p
 const NAV = [['about',null],['grid','village'],['innovation','office'],['research','policy'],['teaching','campus'],['contact','pier']];
 
 const T = {
-en:{ tour:'Tour', free:'Free fly', labels:'Labels', classic:'Classic site', day:'Day', night:'Night', clear:'Clear', rain:'Rain', storm:'Storm', snow:'Snow', back:'← Overview',
+en:{ mExplore:'Explore', mView:'View & settings', tap:'Tap to read', ov:'Overview', start:'Start the journey', tour:'Tour', free:'Free fly', labels:'Labels', classic:'Classic site', day:'Day', night:'Night', clear:'Clear', rain:'Rain', storm:'Storm', snow:'Snow', back:'← Overview',
   about:'About', grid:'Grid', innovation:'Innovation', research:'Research', teaching:'Teaching', contact:'Contact',
   hint:'Drag to orbit · scroll to zoom · click a building or label', stormhint:'Watch the 70 kV line on the hill',
   heroEye:'Electrical engineer, PT PLN (Persero) · Distribusi Jawa Barat',
@@ -242,7 +273,7 @@ en:{ tour:'Tour', free:'Free fly', labels:'Labels', classic:'Classic site', day:
    policy:{name:'Policy lighthouse',eye:'Energy policy research',h:'Looking past the next feeder',p:'Increasingly I look at where prediction meets policy: how to spend renewable budgets fairly under uncertainty, how to price power by substation capacity, and what to do with surplus generation. Probabilistic forecasting and uncertainty quantification are where this work goes next.'},
    pier:{name:'Beach café',eye:'Contact',h:'Let\'s talk it over coffee by the beach',p:'I\'m open to collaboration at the intersection of machine learning, energy systems and large-scale infrastructure analytics. I currently work remotely with the AI Verification and Validation Lab at KFUPM, Saudi Arabia, on optimisation and decision-making for power systems.'}
   }},
-id:{ tour:'Tur', free:'Jelajah bebas', labels:'Label', classic:'Situs klasik', day:'Siang', night:'Malam', clear:'Cerah', rain:'Hujan', storm:'Badai', snow:'Salju', back:'← Ikhtisar',
+id:{ mExplore:'Jelajahi', mView:'Tampilan & pengaturan', tap:'Ketuk untuk membaca', ov:'Ikhtisar', start:'Mulai perjalanan', tour:'Tur', free:'Jelajah bebas', labels:'Label', classic:'Situs klasik', day:'Siang', night:'Malam', clear:'Cerah', rain:'Hujan', storm:'Badai', snow:'Salju', back:'← Ikhtisar',
   about:'Tentang', grid:'Jaringan', innovation:'Inovasi', research:'Riset', teaching:'Mengajar', contact:'Kontak',
   hint:'Seret untuk memutar · gulir untuk zoom · klik bangunan atau label', stormhint:'Perhatikan saluran 70 kV di bukit',
   heroEye:'Insinyur elektro, PT PLN (Persero) · Distribusi Jawa Barat',
@@ -1778,7 +1809,7 @@ function renderNav() {
 function renderPanel() {
   const L = t();
   if (!current) {
-    panel.innerHTML = `<div class="who"><img src="dino.jpg" alt="Dino Arla" width="76" height="76"><div><p class="name">Ir. Dino Arla, M.MT</p><p class="eyebrow">${L.heroEye}</p></div></div><h1>${L.heroH}</h1><p>${L.heroP}</p>
+    panel.innerHTML = `<div class="peek"><img src="dino.jpg" alt=""><span><b>Ir. Dino Arla, M.MT</b><small>${L.tap}</small></span><em>⌃</em></div><div class="who"><img src="dino.jpg" alt="Dino Arla" width="76" height="76"><div><p class="name">Ir. Dino Arla, M.MT</p><p class="eyebrow">${L.heroEye}</p></div></div><h1>${L.heroH}</h1><p>${L.heroP}</p>
       <ul class="facts">${L.facts.map(f => `<li>${f}</li>`).join('')}</ul>
       <div class="cta"><button class="btn pri" id="go">${L.explore}</button><a class="btn" href="${CV}">${L.cv}</a></div>
       <p class="small">${L.meta}</p>`;
@@ -1789,7 +1820,7 @@ function renderPanel() {
     const links = current === 'pier' ? CONTACT.map(([l, u]) => `<a class="btn" href="${u}">${esc(l)}</a>`).join('') + `<a class="btn pri" href="${CV}">${L.cv}</a>`
       : Z.links.map(([k, u], i) => `<a class="btn${i ? '' : ' pri'}" href="${u}">${L.links[k]}</a>`).join('');
     const zap = current === 'line' ? `<button class="btn pri" id="zap">${L.zap}</button>` : '';
-    panel.innerHTML = `<button class="back" id="back">${L.back}</button><p class="eyebrow">${C.eye}</p><h2>${C.h}</h2><p>${C.p}</p>${items}<div class="cta">${zap}${links.replace(zap ? ' pri' : '\u0000', '')}</div>`;
+    panel.innerHTML = `<div class="peek"><span><b>${esc(C.name)}</b><small>${esc(C.eye)} · ${L.tap}</small></span><em>⌃</em></div><button class="back" id="back">${L.back}</button><p class="eyebrow">${C.eye}</p><h2>${C.h}</h2><p>${C.p}</p>${items}<div class="cta">${zap}${links.replace(zap ? ' pri' : '\u0000', '')}</div>`;
     $('back').onclick = () => go(null);
     if (zap) $('zap').onclick = () => { if (weather !== 'storm') setWeather('storm'); strike(); };
   }
@@ -1800,7 +1831,7 @@ function renderStatic() {
   document.querySelectorAll('[data-i]').forEach(e => e.textContent = t()[e.dataset.i]);
   $('bEN').classList.toggle('on', lang === 'en'); $('bID').classList.toggle('on', lang === 'id');
   PINS.forEach(p => p.el.querySelector('i').textContent = t().z[p.id].name);
-  renderNav(); renderPanel();
+  renderNav(); renderPanel(); renderMNav();
   window.__lang = lang;
 }
 const PINS = ZONES.map(z => {
@@ -1830,7 +1861,7 @@ $('bID').onclick = () => { lang = 'id'; renderStatic(); };
 
 /* camera flights */
 const mobile = () => innerWidth < 900;
-const OVER = () => mobile() ? { p:V(-48, 200, 268), t:V(4, 0, 62) } : { p:V(-44, 80, 142), t:V(22, 0, -8) };
+const OVER = () => mobile() ? { p:V(-48, 200, 262), t:V(4, 0, 26) } : { p:V(-44, 80, 142), t:V(22, 0, -8) };
 let fly = null;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function flyTo(p, tg) {
@@ -1842,12 +1873,13 @@ function go(id) {
   if (!id) { const o = OVER(); flyTo(o.p, o.t); }
   else {
     const Z = ZONES.find(z => z.id === id), tg = mapV(V(...Z.at)); tg.y -= 2;
-    const off = V(...Z.off); if (mobile()) { off.multiplyScalar(1.5); tg.add(off.clone().setY(0).normalize().multiplyScalar(off.length() * .32)); }
+    const off = V(...Z.off); if (mobile()) { off.multiplyScalar(1.45); tg.add(off.clone().setY(0).normalize().multiplyScalar(off.length() * .1)); }
     if (!mobile()) { const right = new THREE.Vector3().crossVectors(off.clone().setY(0).normalize(), UP).multiplyScalar(-9); tg.add(right); }
     flyTo(tg.clone().add(off), tg);
   }
   PINS.forEach(p => p.el.classList.toggle('on', p.id === id));
-  panel.classList.remove('min'); panel.classList.add('hide'); setTimeout(() => { renderNav(); renderPanel(); panel.classList.remove('hide'); }, reduce ? 0 : 180);
+  panel.classList.toggle('min', mobile()); panel.classList.add('hide'); setMenu(false); setTimeout(() => { renderNav(); renderPanel(); panel.classList.remove('hide'); }, reduce ? 0 : 180);
+  renderMNav();
   if (tourOn) { $('tNum').textContent = `${tourI + 1} / ${TOUR.length}`; $('tPrev').disabled = tourI === 0; $('tNext').disabled = tourI === TOUR.length - 1; }
 }
 function startTour() { tourOn = true; tourI = 0; $('tour').hidden = false; $('bTour').classList.add('on'); $('bFree').classList.remove('on'); go(TOUR[0]); }
@@ -1858,8 +1890,29 @@ $('bFree').onclick = () => stopTour();
 $('tPrev').onclick = () => step(-1); $('tNext').onclick = () => step(1);
 addEventListener('keydown', e => { if (e.target.tagName === 'INPUT') return; if (e.key === 'ArrowRight' && tourOn) step(1); if (e.key === 'ArrowLeft' && tourOn) step(-1); if (e.key === 'Escape') { stopTour(); go(null); } });
 ctl.addEventListener('start', () => { fly = null; if (mobile()) panel.classList.add('min'); });
-/* mobile bottom sheet: tap the handle strip to tuck or open it */
-panel.addEventListener('click', e => { if (!mobile()) return; const r = panel.getBoundingClientRect(); if (panel.classList.contains('min') || e.clientY - r.top < 26) { panel.classList.toggle('min'); if (!panel.classList.contains('min')) panel.scrollTop = 0; } });
+/* phone layout: peek card, landmark navigator, and a menu drawer that borrows the desktop controls */
+panel.addEventListener('click', e => { if (!mobile()) return; const r = panel.getBoundingClientRect(); if (panel.classList.contains('min') || e.clientY - r.top < 22) { panel.classList.toggle('min'); if (!panel.classList.contains('min')) panel.scrollTop = 0; } });
+function renderMNav() {
+  const i = current ? TOUR.indexOf(current) : -1;
+  $('mNum').textContent = i < 0 ? t().ov : `${i + 1} / ${TOUR.length}`;
+  $('mName').textContent = i < 0 ? t().start : t().z[current].name;
+  $('mPrev').disabled = i < 0; $('mNext').disabled = i === TOUR.length - 1;
+}
+const mStep = d => { const i = current ? TOUR.indexOf(current) : -1, n = Math.max(-1, Math.min(TOUR.length - 1, i + d)); tourOn = false; go(n < 0 ? null : TOUR[n]); };
+$('mPrev').onclick = () => mStep(-1); $('mNext').onclick = () => mStep(1);
+$('mInfo').onclick = () => { if (!current) return mStep(1); panel.classList.toggle('min'); };
+function setMenu(on) { document.body.classList.toggle('menu', on); $('mBtn').setAttribute('aria-expanded', on); }
+$('mBtn').onclick = () => setMenu(!document.body.classList.contains('menu'));
+$('scrim').onclick = () => setMenu(false);
+const HOME = { nav:[nav, nav.parentNode, nav.nextSibling], dl:[$('dl'), $('bar'), $('dm')], dm:[$('dm'), $('bar'), null], copy:[$('copy'), document.body, $('copy').nextSibling] };
+function placeUI() {
+  const m = mobile();
+  if (m) { $('dNav').append(nav); $('dSet').append($('dl'), $('dm'), $('copy')); }
+  else Object.values(HOME).forEach(([el, par, nx]) => { if (el.parentNode !== par) par.insertBefore(el, nx && nx.parentNode === par ? nx : null); });
+  if (!m) { setMenu(false); panel.classList.remove('min'); }
+}
+matchMedia('(max-width:899px)').addEventListener('change', () => { placeUI(); go(current); });
+placeUI(); if (mobile()) panel.classList.add('min'); renderMNav();
 
 /* time & weather */
 let night = 0, nightT = 0, weather = 'clear', wet = 0, wetT = 0, storm = 0, stormT = 0, snow = 0, snowT = 0, nextBolt = 3, boltLife = 0, flash = 0;
