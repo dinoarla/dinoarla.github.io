@@ -18,3 +18,5 @@ toc:
 
   {% include news.liquid %}
 </div>
+
+<script src="{{ '/assets/js/pub-fx.js' | relative_url }}" defer></script>
