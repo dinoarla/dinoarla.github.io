@@ -1381,3 +1381,329 @@ nav[data-toggle='toc'] {
     }
   }
 }
+
+// ─── Publications / Innovation: timeline, stats, covers (assets/js/pub-fx.js) ─
+
+.pfx {
+  position: relative;
+}
+
+// stats strip + view toggle on one row
+.pfx .pfx-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin: 0.25rem 0 1.75rem;
+  padding: 1rem 0 1.1rem;
+  border-top: 1px solid var(--global-divider-color);
+  border-bottom: 1px solid var(--global-divider-color);
+}
+.pfx .pfx-bar .pub-toolbar {
+  margin: 0;
+}
+.pfx .pfx-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2.25rem;
+}
+.pfx .pfx-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  b {
+    font-size: 1.65rem;
+    line-height: 1;
+    font-weight: 700;
+    color: var(--global-theme-color);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+  span {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--global-text-color-light);
+    white-space: nowrap;
+  }
+  span.dot::before {
+    content: "";
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--dot);
+    margin-right: 0.35rem;
+    vertical-align: 1px;
+  }
+}
+
+// rail (the "feeder") and its energised fill
+.pfx .pfx-rail {
+  position: absolute;
+  left: 11px;
+  width: 2px;
+  background: var(--global-divider-color);
+  border-radius: 2px;
+  pointer-events: none;
+  i {
+    display: block;
+    width: 100%;
+    height: 0;
+    border-radius: 2px;
+    background: linear-gradient(var(--global-theme-color), var(--global-theme-color));
+    box-shadow: 0 0 8px var(--global-theme-color);
+    transition: height 0.12s linear;
+  }
+}
+
+// year = busbar
+.pfx:not(.pub-grid-view) h2.bibliography {
+  position: relative;
+  text-align: left;
+  border-top: 0;
+  margin: 2.25rem 0 0.75rem;
+  padding: 0 0 0 40px;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--global-text-color-light);
+  transition: color 0.3s;
+  &::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 50%;
+    width: 20px;
+    height: 6px;
+    margin-top: -3px;
+    border-radius: 2px;
+    background: var(--global-bg-color);
+    border: 2px solid var(--global-divider-color);
+    transition: all 0.3s;
+    z-index: 1;
+  }
+  &.on {
+    color: var(--global-theme-color);
+    &::before {
+      background: var(--global-theme-color);
+      border-color: var(--global-theme-color);
+    }
+  }
+}
+.pfx .pfx-bar + h2.bibliography {
+  margin-top: 0.5rem;
+}
+
+// items = tap-offs + cards
+.pfx:not(.pub-grid-view) ol.bibliography {
+  padding-left: 30px;
+  > li {
+    position: relative;
+    margin-bottom: 0.4rem;
+    padding: 0.9rem 0.9rem 0.6rem;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    transition: background 0.25s, border-color 0.25s, box-shadow 0.25s, transform 0.25s, opacity 0.6s;
+    &::before {
+      // tap-off line from the feeder
+      content: "";
+      position: absolute;
+      left: -18px;
+      top: 1.55rem;
+      width: 18px;
+      height: 2px;
+      background: var(--global-divider-color);
+      transition: background 0.3s;
+    }
+    &::after {
+      // node on the feeder
+      content: "";
+      position: absolute;
+      left: -24px;
+      top: 1.55rem;
+      width: 10px;
+      height: 10px;
+      margin-top: -4px;
+      border-radius: 50%;
+      background: var(--global-bg-color);
+      border: 2px solid var(--global-divider-color);
+      transition: all 0.3s;
+    }
+    &.on::before {
+      background: var(--global-theme-color);
+    }
+    &.on::after {
+      background: var(--global-theme-color);
+      border-color: var(--global-theme-color);
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--global-theme-color) 18%, transparent);
+    }
+    &:hover {
+      background: var(--global-card-bg-color);
+      border-color: var(--global-divider-color);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
+      transform: translateY(-2px);
+    }
+    &.pfx-hide {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    &.pfx-hide.pfx-in {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (min-width: 576px) {
+      .row {
+        flex-wrap: nowrap;
+      }
+      .row > div[id] {
+        flex: 1 1 auto;
+        width: auto;
+        max-width: none;
+        min-width: 0;
+      }
+    }
+    .title {
+      font-size: 1.02rem;
+      line-height: 1.4;
+      margin-bottom: 0.2rem;
+    }
+    .author,
+    .periodical {
+      font-size: 0.9rem;
+    }
+    .preview,
+    figure img {
+      border-radius: 8px !important;
+      transition: transform 0.3s;
+    }
+    &:hover .preview,
+    &:hover .pfx-cover {
+      transform: scale(1.03);
+    }
+    .links {
+      margin-top: 0.35rem;
+      a.btn {
+        font-size: 0.68rem;
+        letter-spacing: 0.04em;
+        padding: 0.12rem 0.7rem;
+        border-radius: 999px;
+        border-color: var(--global-divider-color);
+        color: var(--global-text-color-light);
+        &:hover {
+          color: #fff;
+          background: var(--global-theme-color);
+          border-color: var(--global-theme-color);
+        }
+      }
+    }
+  }
+}
+
+// generated cover for entries whose preview is the placeholder
+.pfx .pfx-cover {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0.55rem 0.6rem;
+  color: #fff;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.28), transparent 45%),
+    linear-gradient(135deg, var(--c), color-mix(in srgb, var(--c) 55%, #0b1b2b));
+  transition: transform 0.3s;
+  &::before {
+    // faint waveform
+    content: "";
+    position: absolute;
+    inset: 8% 0 auto 0;
+    height: 34%;
+    opacity: 0.35;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 40' preserveAspectRatio='none'%3E%3Cpath d='M0 20 Q10 2 20 20 T40 20 T60 20 T80 20 T100 20 T120 20' fill='none' stroke='white' stroke-width='1.5'/%3E%3Cpath d='M0 26 Q10 12 20 26 T40 26 T60 26 T80 26 T100 26 T120 26' fill='none' stroke='white' stroke-width='.8' opacity='.6'/%3E%3C/svg%3E")
+      center / 100% 100% no-repeat;
+  }
+  .k,
+  .s {
+    color: #fff !important;
+  }
+  .k {
+    position: relative;
+    font-weight: 800;
+    font-size: 1.05rem;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    word-break: break-word;
+  }
+  .s {
+    position: relative;
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.85;
+    margin-top: 0.15rem;
+  }
+}
+
+// grid view: no feeder, original cards; cover fills the thumbnail slot
+.pfx.pub-grid-view {
+  .pfx-rail {
+    display: none;
+  }
+  .pfx-cover {
+    aspect-ratio: auto;
+    width: 100%;
+    height: 145px;
+    border-radius: 0;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .pfx .pfx-rail {
+    left: 7px;
+  }
+  .pfx:not(.pub-grid-view) h2.bibliography {
+    padding-left: 30px;
+    &::before {
+      left: 0;
+      width: 16px;
+    }
+  }
+  .pfx:not(.pub-grid-view) ol.bibliography {
+    padding-left: 22px;
+    > li {
+      padding: 0.75rem 0.5rem 0.5rem;
+      &::before {
+        left: -14px;
+        width: 14px;
+      }
+      &::after {
+        left: -20px;
+      }
+      .abbr {
+        display: flex;
+        flex-direction: column;
+        max-width: 220px;
+      }
+    }
+  }
+  .pfx .pfx-stats {
+    gap: 0.5rem 1.4rem;
+  }
+  .pfx .pfx-stat b {
+    font-size: 1.35rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pfx ol.bibliography > li,
+  .pfx .pfx-rail i,
+  .pfx .pfx-cover {
+    transition: none;
+  }
+}

@@ -55,3 +55,5 @@ nav_order: 1
     } catch(e) {}
   });
 </script>
+
+<script src="{{ '/assets/js/pub-fx.js' | relative_url }}" defer></script>
