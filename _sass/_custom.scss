@@ -2300,3 +2300,398 @@ nav[data-toggle='toc'] {
     transition: none;
   }
 }
+
+// ─── Certifications: credential wall (assets/js/pub-fx.js) ──────────────────
+
+.cert-wall {
+  .cert-sec {
+    margin: 0 0 2.25rem;
+  }
+  .cert-sec[hidden],
+  .cert-card[hidden] {
+    display: none;
+  }
+  h2.cert-cat {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0 0 0.9rem;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--global-text-color);
+    scroll-margin-top: 130px;
+    .ico {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 10px;
+      color: var(--c);
+      background: color-mix(in srgb, var(--c) 13%, transparent);
+      font-size: 0.9rem;
+      &::before {
+        content: attr(data-i);
+        font-family: "Font Awesome 6 Free";
+        font-weight: 900;
+      }
+    }
+    .n {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--c);
+      border: 1px solid color-mix(in srgb, var(--c) 40%, transparent);
+      border-radius: 999px;
+      padding: 0.05rem 0.55rem;
+    }
+  }
+  .cert-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 0.8rem;
+  }
+  a.cert-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding: 0.9rem 1rem 0.85rem 1.15rem;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 14px;
+    background: var(--global-card-bg-color, var(--global-bg-color));
+    color: var(--global-text-color);
+    text-decoration: none;
+    overflow: hidden;
+    transition:
+      transform 0.2s,
+      box-shadow 0.2s,
+      border-color 0.2s;
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--c);
+      opacity: 0.85;
+    }
+    &:hover,
+    &:focus-visible {
+      transform: translateY(-3px);
+      border-color: color-mix(in srgb, var(--c) 45%, transparent);
+      box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--c) 55%, transparent);
+      .cert-view {
+        color: var(--c);
+        &::after {
+          transform: translate(2px, -2px);
+        }
+      }
+    }
+  }
+  .cert-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--global-text-color-light);
+    time {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+  }
+  .cert-issuer {
+    color: var(--c);
+  }
+  .cert-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .cert-foot {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-top: 0.25rem;
+  }
+  .cert-grade {
+    font-size: 0.68rem;
+    font-weight: 700;
+    border-radius: 999px;
+    padding: 0.12rem 0.55rem;
+    white-space: nowrap;
+    &.g-a {
+      color: #0f9960;
+      background: color-mix(in srgb, #0f9960 12%, transparent);
+    }
+    &.g-k {
+      color: #b7791f;
+      background: color-mix(in srgb, #d69e2e 16%, transparent);
+    }
+  }
+  .cert-view {
+    margin-left: auto;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--global-text-color-light);
+    white-space: nowrap;
+    transition: color 0.2s;
+    &::after {
+      content: "\f08e";
+      font-family: "Font Awesome 6 Free";
+      font-weight: 900;
+      font-size: 0.62rem;
+      margin-left: 0.35rem;
+      display: inline-block;
+      transition: transform 0.2s;
+    }
+  }
+
+  // competency certificates: larger, sealed cards
+  .cert-featured {
+    .cert-grid {
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    }
+    a.cert-card {
+      padding: 1.1rem 1.2rem 1rem 1.35rem;
+      border-color: color-mix(in srgb, var(--c) 35%, transparent);
+      background: linear-gradient(135deg, color-mix(in srgb, var(--c) 9%, transparent), transparent 60%);
+      &::after {
+        content: "\f559";
+        font-family: "Font Awesome 6 Free";
+        font-weight: 900;
+        position: absolute;
+        right: -0.4rem;
+        bottom: -1.1rem;
+        font-size: 4.6rem;
+        color: var(--c);
+        opacity: 0.08;
+        pointer-events: none;
+      }
+    }
+    .cert-title {
+      font-size: 1.02rem;
+    }
+  }
+
+  .cert-empty {
+    color: var(--global-text-color-light);
+    padding: 2rem 0;
+    text-align: center;
+  }
+}
+
+.cert-fx {
+  .pfx-bar {
+    align-items: flex-end;
+  }
+  .cert-hist {
+    display: flex;
+    align-items: flex-end;
+    gap: 5px;
+    height: 64px;
+  }
+  .cert-yr {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    height: 100%;
+    width: 22px;
+    gap: 3px;
+    i {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: var(--h);
+      min-height: 3px;
+      border-radius: 4px 4px 2px 2px;
+      background: color-mix(in srgb, var(--global-theme-color) 70%, transparent);
+      transform-origin: bottom;
+      animation: cert-grow 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      em {
+        position: absolute;
+        bottom: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        font-style: normal;
+        font-size: 0.6rem;
+        font-weight: 700;
+        color: var(--global-text-color-light);
+        opacity: 0;
+        transition: opacity 0.15s;
+      }
+    }
+    &:hover i {
+      background: var(--global-theme-color);
+      em {
+        opacity: 1;
+      }
+    }
+    span {
+      font-size: 0.6rem;
+      font-weight: 600;
+      color: var(--global-text-color-light);
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  .proj-chips.cert-tools {
+    position: sticky;
+    top: 56px;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem 1rem;
+    padding: 0.7rem 0;
+    margin: 0 0 1.25rem;
+    background: color-mix(in srgb, var(--global-bg-color) 88%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--global-divider-color);
+  }
+  .cert-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .proj-chip {
+    border: 1px solid var(--global-divider-color);
+    background: transparent;
+    color: var(--global-text-color);
+    border-radius: 999px;
+    padding: 0.26rem 0.75rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+    span {
+      font-weight: 700;
+      font-size: 0.7rem;
+      margin-left: 0.15rem;
+      color: var(--global-text-color-light);
+    }
+    &:hover {
+      border-color: var(--c);
+      color: var(--c);
+    }
+    &.on {
+      background: var(--c);
+      border-color: var(--c);
+      color: #fff;
+      span {
+        color: color-mix(in srgb, #fff 80%, transparent);
+      }
+    }
+  }
+  .cert-q {
+    flex: 0 0 200px;
+    align-self: flex-start;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 999px;
+    padding: 0.3rem 0.85rem;
+    font-size: 0.8rem;
+    background: var(--global-bg-color);
+    color: var(--global-text-color);
+    outline: none;
+    &:focus {
+      border-color: var(--global-theme-color);
+    }
+  }
+}
+
+@keyframes cert-grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@media (max-width: 575.98px) {
+  .cert-fx {
+    .pfx-stats {
+      display: grid;
+      grid-template-columns: repeat(3, auto);
+      justify-content: space-between;
+      gap: 0.9rem 1rem;
+      width: 100%;
+    }
+    .pfx-stat b {
+      font-size: 1.35rem;
+    }
+    .pfx-stat span {
+      font-size: 0.6rem;
+      letter-spacing: 0.06em;
+    }
+    .cert-hist {
+      width: 100%;
+      justify-content: space-between;
+    }
+    .cert-yr {
+      width: auto;
+      flex: 1;
+    }
+    .proj-chips.cert-tools {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .cert-chips {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
+    .proj-chip {
+      flex: none;
+    }
+    .cert-q {
+      flex: none;
+      width: 100%;
+    }
+  }
+  .cert-wall .cert-grid,
+  .cert-wall .cert-featured .cert-grid {
+    grid-template-columns: 1fr;
+  }
+  .cert-wall h2.cert-cat {
+    font-size: 1.02rem;
+    line-height: 1.25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cert-fx .cert-yr i {
+    animation: none;
+  }
+}
+
+.cert-fx a.cert-card {
+  &.pfx-hide {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  &.pfx-hide.pfx-in {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.5s,
+      transform 0.5s cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+  &.proj-pop {
+    animation: proj-pop 0.45s both cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+}

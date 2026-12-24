@@ -265,6 +265,109 @@
     root.classList.add("proj-fx");
   })(proj);
 
+  // ── Certifications ─────────────────────────────────────────────────────────
+  var cert = document.getElementById("cert-container");
+  if (cert) (function (root) {
+    var secs = $$(root, "section.cert-sec").map(function (sec) {
+      return { key: sec.getAttribute("data-cat"), sec: sec, cards: $$(sec, ".cert-card"),
+        m: { l: sec.getAttribute("data-label"), c: sec.style.getPropertyValue("--c").trim() } };
+    });
+    if (!secs.length) return;
+    var cards = $$(root, ".cert-card");
+    var years = {}, issuers = {}, perfect = 0;
+    cards.forEach(function (c) {
+      var y = c.getAttribute("data-year"); years[y] = (years[y] || 0) + 1;
+      issuers[c.querySelector(".cert-issuer").textContent.trim()] = 1;
+      if (/Perfect/.test(c.textContent)) perfect++;
+      c.setAttribute("data-q", c.textContent.replace(/\s+/g, " ").toLowerCase());
+    });
+    var yk = Object.keys(years).sort();
+    var comp = secs[0].key === "competency" ? secs[0].cards.length : 0;
+    var top = el("div", "cert-head");
+    var bar = statsStrip([
+      { n: cards.length, l: "Credentials" },
+      { n: comp, l: "Competency certs", c: secs[0].m.c },
+      { n: perfect, l: "Perfect scores", c: "#0f9960" },
+      { n: Object.keys(issuers).length, l: "Issuers" },
+      { txt: yk[0] + "–" + yk[yk.length - 1], l: "Years" }
+    ]);
+    top.appendChild(bar);
+
+    // learning-per-year bars
+    var max = Math.max.apply(null, yk.map(function (y) { return years[y]; }));
+    var hist = el("div", "cert-hist");
+    hist.setAttribute("aria-label", "Credentials earned per year");
+    yk.forEach(function (y) {
+      var b = el("div", "cert-yr", '<i style="--h:' + (years[y] / max * 100).toFixed(1) + '%"><em>' + years[y] +
+        "</em></i><span>&rsquo;" + y.slice(2) + "</span>");
+      b.title = years[y] + " in " + y;
+      hist.appendChild(b);
+    });
+    bar.appendChild(hist);
+    root.insertBefore(top, secs[0].sec);
+
+    // chips + search
+    var tools = el("div", "proj-chips cert-tools");
+    var chips = el("div", "cert-chips");
+    [{ key: "all", m: { l: "All", c: "var(--global-theme-color)" }, cards: cards }].concat(secs).forEach(function (x) {
+      var SHORT = { "Professional Competency Certification": "Competency", "Metering and Revenue Protection": "Metering",
+        "Risk, Fraud and Data Governance": "Risk & Governance", "Data, AI and Research Skills": "Data & AI",
+        "Power Systems Planning and Asset Management": "Power Systems", "Energy Transition and Sustainability": "Energy Transition",
+        "Management and Professional Development": "Management", "PLN Pre-Service Programme": "Pre-Service", "Online Courses": "Online" };
+      var short = SHORT[x.m.l] || x.m.l;
+      var b = el("button", "proj-chip", short + " <span>" + x.cards.length + "</span>");
+      b.type = "button"; b.title = x.m.l;
+      b.style.setProperty("--c", x.m.c);
+      b.setAttribute("data-k", x.key);
+      chips.appendChild(b);
+    });
+    var q = el("input", "cert-q");
+    q.type = "search"; q.placeholder = "Search credentials"; q.setAttribute("aria-label", "Search credentials");
+    tools.appendChild(chips); tools.appendChild(q);
+    root.insertBefore(tools, secs[0].sec);
+    var empty = el("p", "cert-empty", "No credentials match that search.");
+    empty.hidden = true; root.appendChild(empty);
+
+    var cur = "all";
+    function apply(anim) {
+      var term = q.value.trim().toLowerCase(), any = false;
+      $$(chips, ".proj-chip").forEach(function (b) {
+        var on = b.getAttribute("data-k") === cur;
+        b.classList.toggle("on", on); b.setAttribute("aria-pressed", on);
+      });
+      secs.forEach(function (x) {
+        var vis = 0;
+        x.cards.forEach(function (c, i) {
+          var ok = !term || c.getAttribute("data-q").indexOf(term) > -1;
+          c.hidden = !ok;
+          if (ok) {
+            if (anim && !reduce) {
+              c.classList.remove("proj-pop"); void c.offsetWidth;
+              c.style.animationDelay = Math.min(vis, 8) * 35 + "ms"; c.classList.add("proj-pop");
+            }
+            vis++;
+          }
+        });
+        x.sec.hidden = !((cur === "all" || cur === x.key) && vis);
+        if (!x.sec.hidden) any = true;
+      });
+      empty.hidden = any;
+    }
+    chips.addEventListener("click", function (e) {
+      var b = e.target.closest(".proj-chip");
+      if (!b) return;
+      cur = b.getAttribute("data-k"); apply(true);
+      var y = top.getBoundingClientRect().bottom + window.scrollY - 64;
+      if (window.scrollY > y) window.scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
+    });
+    q.addEventListener("input", function () { apply(false); });
+    var h = decodeURIComponent((location.hash || "").slice(1)).toLowerCase();
+    if (secs.some(function (x) { return x.key === h; })) cur = h;
+    apply(false);
+    root.classList.add("cert-fx", "pfx");
+    reveal(cards);
+  })(cert);
+
   // ── Notes ──────────────────────────────────────────────────────────────────
   var notes = document.getElementById("notes-container");
   if (notes) (function (root) {
