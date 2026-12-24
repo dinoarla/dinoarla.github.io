@@ -3069,3 +3069,241 @@ nav[data-toggle='toc'] {
     animation: none;
   }
 }
+
+// ─── About page: hero chips, stats, research focus ──────────────────────────
+
+ul.ab-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0.9rem 0 0;
+  padding: 0;
+  list-style: none;
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.28rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid var(--global-divider-color);
+    background: var(--global-card-bg-color, var(--global-bg-color));
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--global-text-color);
+    &::before {
+      content: attr(data-i);
+      font-family: "Font Awesome 6 Free";
+      font-weight: 900;
+      color: var(--global-theme-color);
+      font-size: 0.75rem;
+    }
+  }
+}
+
+.ab-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1.1rem 0 0.2rem;
+}
+a.ab-stat {
+  flex: 1 1 130px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  padding: 0.8rem 1rem 0.75rem;
+  border-radius: 14px;
+  border: 1px solid var(--global-divider-color);
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--global-theme-color) 8%, transparent), transparent 70%),
+    var(--global-card-bg-color, var(--global-bg-color));
+  color: var(--global-text-color);
+  text-decoration: none;
+  transition:
+    transform 0.2s,
+    border-color 0.2s;
+  b {
+    font-size: 1.75rem;
+    line-height: 1;
+    font-weight: 700;
+    color: var(--global-theme-color);
+    font-variant-numeric: tabular-nums;
+  }
+  i {
+    font-style: normal;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--global-theme-color);
+  }
+  span {
+    flex-basis: 100%;
+    margin-top: 0.35rem;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--global-text-color-light);
+  }
+  &:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--global-theme-color) 45%, transparent);
+    color: var(--global-text-color);
+  }
+}
+
+// photo caption: from monospace lines to a tidy chip
+.profile .more-info {
+  font-family: inherit;
+  font-size: 0.75rem;
+  color: var(--global-text-color-light);
+  margin: 0.5rem 0 1rem;
+  p {
+    display: inline;
+    &::after {
+      content: " · ";
+    }
+    &:last-child::after {
+      content: none;
+    }
+  }
+  &::before {
+    content: "\f030";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    margin-right: 0.4rem;
+    color: var(--global-theme-color);
+  }
+}
+
+.ab-focus {
+  margin: 2rem 0 0.5rem;
+}
+.ab-focus-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.8rem;
+}
+a.ab-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 1.1rem 1.1rem 1rem;
+  border-radius: 16px;
+  border: 1px solid var(--global-divider-color);
+  background: var(--global-card-bg-color, var(--global-bg-color));
+  color: var(--global-text-color);
+  text-decoration: none;
+  overflow: hidden;
+  transition:
+    transform 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 3px;
+    background: var(--c);
+  }
+  .ab-ico {
+    display: grid;
+    place-items: center;
+    width: 2.3rem;
+    height: 2.3rem;
+    border-radius: 11px;
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    font-size: 1rem;
+    color: var(--c);
+    background: color-mix(in srgb, var(--c) 12%, transparent);
+    transition: all 0.2s;
+  }
+  b {
+    font-size: 1rem;
+    font-weight: 700;
+  }
+  > span:last-child {
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--global-text-color-light);
+  }
+  &:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--c) 45%, transparent);
+    box-shadow: 0 12px 26px -16px color-mix(in srgb, var(--c) 70%, transparent);
+    color: var(--global-text-color);
+    .ab-ico {
+      background: var(--c);
+      color: #fff;
+    }
+  }
+}
+
+// selected publications: always-visible captions
+.selected-pub-grid > a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  text-decoration: none;
+  .selected-pub-thumb {
+    border-radius: 12px;
+    transition:
+      box-shadow 0.25s,
+      border-color 0.25s;
+  }
+  .selected-pub-overlay {
+    display: none;
+  }
+  &:hover .selected-pub-thumb {
+    border-color: color-mix(in srgb, var(--global-theme-color) 45%, transparent);
+    box-shadow: 0 10px 24px -14px color-mix(in srgb, var(--global-theme-color) 70%, transparent);
+  }
+}
+.selected-pub-cap {
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--global-text-color);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: color 0.2s;
+  .selected-pub-grid > a:hover & {
+    color: var(--global-theme-color);
+  }
+}
+
+.ab-card,
+.selected-pub-grid > a {
+  &.pfx-hide {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  &.pfx-hide.pfx-in {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.5s,
+      transform 0.5s cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+}
+
+@media (max-width: 767.98px) {
+  .ab-focus-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 575.98px) {
+  a.ab-stat {
+    flex: 1 1 40%;
+    padding: 0.65rem 0.8rem;
+    b {
+      font-size: 1.45rem;
+    }
+  }
+  ul.ab-chips li {
+    font-size: 0.74rem;
+  }
+}

@@ -14,6 +14,18 @@ layout: default
         {{ page.subtitle }}
       {% endif %}
     </p>
+    {% assign is_id = false %}{% if page.lang == "id" %}{% assign is_id = true %}{% endif %}
+    <ul class="ab-chips">
+      <li data-i="&#xf0e7;">{% if is_id %}Insinyur · PT PLN (Persero){% else %}Engineer · PT PLN (Persero){% endif %}</li>
+      <li data-i="&#xf3c5;">{% if is_id %}Jawa Barat, Indonesia{% else %}West Java, Indonesia{% endif %}</li>
+      <li data-i="&#xf501;">{% if is_id %}Tawaran PhD Statistika, University of Glasgow (bergantung pendanaan){% else %}PhD offer in Statistics, University of Glasgow (subject to funding){% endif %}</li>
+    </ul>
+    <div class="ab-stats" id="about-container">
+      <a class="ab-stat" href="{{ '/innovation/' | relative_url }}"><b data-n="8">8</b><i>+</i><span>{% if is_id %}Tahun di PLN{% else %}Years at PLN{% endif %}</span></a>
+      <a class="ab-stat" href="{{ '/certifications/' | relative_url }}"><b data-n="{{ site.data.certificates.size }}">{{ site.data.certificates.size }}</b><span>{% if is_id %}Sertifikasi{% else %}Credentials{% endif %}</span></a>
+      <a class="ab-stat" href="{{ '/videos/' | relative_url }}"><b data-n="{{ site.data.videos.size }}">{{ site.data.videos.size }}</b><span>{% if is_id %}Talk terekam{% else %}Recorded talks{% endif %}</span></a>
+      <a class="ab-stat" href="/assets/pdf/dino-arla-sertifikat-paten-aqorta.pdf"><b data-n="1">1</b><span>{% if is_id %}Paten terdaftar{% else %}Granted patent{% endif %}</span></a>
+    </div>
   </header>
 
   <br>
@@ -43,6 +55,27 @@ layout: default
     {% endif %}
 
     <div class="clearfix">{{ content }}</div>
+
+    <section class="ab-focus">
+      <h2>{% if is_id %}Fokus Riset{% else %}Research Focus{% endif %}</h2>
+      <div class="ab-focus-grid">
+        <a class="ab-card" style="--c: #1a73e8" href="https://ieeexplore.ieee.org/document/11157579" target="_blank" rel="noopener">
+          <span class="ab-ico" aria-hidden="true">&#xf0e7;</span>
+          <b>{% if is_id %}Deteksi pencurian listrik{% else %}Electricity theft detection{% endif %}</b>
+          <span>{% if is_id %}Machine learning untuk memeringkat pelanggan yang perlu diperiksa, diterapkan di PLN melalui MAGNETO.{% else %}Machine learning that ranks which customers to inspect, put into practice at PLN through MAGNETO.{% endif %}</span>
+        </a>
+        <a class="ab-card" style="--c: #7c5cbf" href="{{ '/publications/' | relative_url }}">
+          <span class="ab-ico" aria-hidden="true">&#xf201;</span>
+          <b>{% if is_id %}Peramalan probabilistik{% else %}Probabilistic forecasting{% endif %}</b>
+          <span>{% if is_id %}Kuantifikasi ketidakpastian: mengetahui kapan sebuah model layak dipercaya.{% else %}Uncertainty quantification: knowing when a model can be trusted.{% endif %}</span>
+        </a>
+        <a class="ab-card" style="--c: #0f9960" href="https://arxiv.org/abs/2607.10201" target="_blank" rel="noopener">
+          <span class="ab-ico" aria-hidden="true">&#xf24e;</span>
+          <b>{% if is_id %}Keputusan di bawah trade-off{% else %}Decisions under trade-offs{% endif %}</b>
+          <span>{% if is_id %}Cost-sensitive learning dan model peringkat untuk keputusan dengan biaya ekonomi eksplisit, hingga kebijakan energi.{% else %}Cost-sensitive learning and ranking models for decisions with explicit economic costs, up to energy policy.{% endif %}</span>
+        </a>
+      </div>
+    </section>
 
     <hr>
 
@@ -89,6 +122,8 @@ layout: default
     {% if site.newsletter.enabled and site.footer_fixed %}
       {% include scripts/newsletter.liquid center=true %}
     {% endif %}
+
+    <script src="{{ '/assets/js/pub-fx.js' | relative_url }}" defer></script>
 
     {% if page.typed_strings %}
       <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
