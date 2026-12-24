@@ -177,4 +177,98 @@
     root.insertBefore(statsStrip(stats), years[0]);
     timeline(root, years[0], years.concat(months, items), items);
   })(act);
+
+  // ── scroll reveal (shared) ─────────────────────────────────────────────────
+  function reveal(els) {
+    if (reduce || !("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("pfx-in"); io.unobserve(e.target); }
+      });
+    }, { rootMargin: "0px 0px -6% 0px" });
+    els.forEach(function (x) {
+      if (x.getBoundingClientRect().top > window.innerHeight) { x.classList.add("pfx-hide"); io.observe(x); }
+    });
+  }
+
+  // ── Projects ───────────────────────────────────────────────────────────────
+  var proj = document.getElementById("proj-container");
+  if (proj) (function (root) {
+    var META = {
+      "machine learning & ai": { l: "ML & AI", c: "#1a73e8", i: "\uf5dc" },
+      "automation": { l: "Automation & IoT", c: "#0f9960", i: "\uf2db" },
+      "web development": { l: "Web", c: "#c2650a", i: "\uf121" }
+    };
+    var secs = [];
+    $$(root, "a[id] > h2.category").forEach(function (h) {
+      var a = h.parentNode, row = a.nextElementSibling;
+      if (!row || !row.classList.contains("row")) return;
+      var key = a.id.trim().toLowerCase();
+      var m = META[key] || { l: a.id, c: "var(--global-theme-color)", i: "\uf07b" };
+      var cards = $$(row, ".col");
+      var sec = el("section", "proj-sec");
+      sec.style.setProperty("--c", m.c);
+      sec.setAttribute("data-cat", key);
+      a.parentNode.insertBefore(sec, a);
+      sec.appendChild(a); sec.appendChild(row);
+      h.innerHTML = '<span class="ico" aria-hidden="true" data-i="' + m.i + '"></span><span class="t">' +
+        h.textContent.trim() + '</span><span class="n">' + cards.length + "</span>";
+      cards.forEach(function (c) {
+        var card = c.querySelector(".card");
+        if (card) card.insertBefore(el("span", "proj-pill", m.l), card.firstChild);
+      });
+      secs.push({ key: key, m: m, n: cards.length, sec: sec, cards: cards });
+    });
+    if (!secs.length) return;
+
+    var total = secs.reduce(function (t, x) { return t + x.n; }, 0);
+    var bar = el("div", "proj-anchor");
+    root.insertBefore(bar, secs[0].sec);
+
+    // filter chips
+    var chips = el("div", "proj-chips");
+    chips.setAttribute("role", "tablist");
+    var all = [{ key: "all", m: { l: "All", c: "var(--global-theme-color)" }, n: total }].concat(secs);
+    all.forEach(function (x) {
+      var b = el("button", "proj-chip", x.m.l + ' <span>' + x.n + "</span>");
+      b.type = "button";
+      b.style.setProperty("--c", x.m.c);
+      b.setAttribute("data-k", x.key);
+      chips.appendChild(b);
+    });
+    root.insertBefore(chips, secs[0].sec);
+    function pick(k) {
+      $$(chips, ".proj-chip").forEach(function (b) {
+        var on = b.getAttribute("data-k") === k;
+        b.classList.toggle("on", on);
+        b.setAttribute("aria-selected", on);
+      });
+      secs.forEach(function (x) {
+        var show = k === "all" || k === x.key;
+        x.sec.hidden = !show;
+        if (show && !reduce) x.cards.forEach(function (c, i) {
+          c.classList.remove("proj-pop"); void c.offsetWidth;
+          c.style.animationDelay = Math.min(i, 8) * 40 + "ms";
+          c.classList.add("proj-pop");
+        });
+      });
+    }
+    chips.addEventListener("click", function (e) {
+      var b = e.target.closest(".proj-chip");
+      if (!b) return;
+      pick(b.getAttribute("data-k"));
+      var top = bar.getBoundingClientRect().bottom + window.scrollY - 64;
+      if (window.scrollY > top) window.scrollTo({ top: top, behavior: reduce ? "auto" : "smooth" });
+    });
+    var h = decodeURIComponent((location.hash || "").slice(1)).toLowerCase();
+    pick(secs.some(function (x) { return x.key === h; }) ? h : "all");
+    root.classList.add("proj-fx");
+  })(proj);
+
+  // ── Notes ──────────────────────────────────────────────────────────────────
+  var notes = document.getElementById("notes-container");
+  if (notes) (function (root) {
+    root.classList.add("notes-fx");
+    reveal($$(root, ".post-list > li"));
+  })(notes);
 })();

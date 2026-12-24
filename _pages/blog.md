@@ -16,7 +16,7 @@ pagination:
     after: 3 # The number of links after the current page
 ---
 
-<div class="post">
+<div class="post" id="notes-container">
 
 {% assign blog_name_size = site.blog_name | size %}
 {% assign blog_description_size = site.blog_description | size %}
@@ -121,7 +121,7 @@ pagination:
     {% assign tags = post.tags | join: "" %}
     {% assign categories = post.categories | join: "" %}
 
-    <li>
+    <li{% if forloop.first and paginator.page == 1 and post.thumbnail %} class="note-hero"{% endif %}>
 
 {% if post.thumbnail %}
 
@@ -184,3 +184,5 @@ pagination:
 {% endif %}
 
 </div>
+
+<script src="{{ '/assets/js/pub-fx.js' | relative_url }}" defer></script>

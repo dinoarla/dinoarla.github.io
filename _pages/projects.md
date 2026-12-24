@@ -9,7 +9,7 @@ horizontal: false
 ---
 
 <!-- pages/projects.md -->
-<div class="projects">
+<div class="projects" id="proj-container">
 <div class="header-bar-v2">
     <p class="header-eyebrow">Work</p>
     <h1>Projects</h1>
@@ -68,3 +68,5 @@ horizontal: false
   {% endif %}
 {% endif %}
 </div>
+
+<script src="{{ '/assets/js/pub-fx.js' | relative_url }}" defer></script>
