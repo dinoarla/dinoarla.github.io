@@ -1,4 +1,4 @@
-<div class="news">
+<div class="news act-timeline" id="act-container">
   {% if site.news != blank %}
     {% assign news = site.news | sort: 'date' | reverse %}
 
@@ -47,25 +47,42 @@
 
         <h3 id="archive-{{ month_key }}" class="news-archive-heading">{{ month_label }} ({{ month_count }})</h3>
 
-        <div class="table-responsive">
-          <table class="table table-sm table-borderless">
-            {% for item in news %}
-              {% assign item_month_key = item.date | date: '%Y-%m' %}
-              {% if item_month_key == month_key %}
-                <tr>
-                  <th scope="row" style="width: 20%">{{ item.date | date: '%b %d, %Y' }}</th>
-                  <td>
+        <ol class="act-list">
+          {% for item in news %}
+            {% assign item_month_key = item.date | date: '%Y-%m' %}
+            {% if item_month_key == month_key %}
+              {% if item.inline %}
+                {% assign act_txt = item.content | strip_html | strip | downcase %}
+              {% else %}
+                {% assign act_txt = item.title | strip_html | strip | downcase %}
+              {% endif %}
+              {% assign act_head = act_txt | slice: 0, 48 %}
+              {% assign act_kind = 'milestone' %}
+              {% if act_head contains 'won ' or act_head contains 'received a' or act_head contains 'received the' or act_head contains 'golden ticket' or act_head contains 'awarded' %}
+                {% assign act_kind = 'award' %}
+              {% elsif act_head contains 'presented' or act_head contains 'spoke' or act_head contains 'led a knowledge' or act_head contains 'trained ' or act_head contains 'taught' or act_head contains 'delivered' or act_head contains 'gave a' or act_head contains 'invited' %}
+                {% assign act_kind = 'talk' %}
+              {% elsif act_head contains 'new paper' or act_head contains 'new journal' or act_head contains 'paper accepted' or act_head contains 'our extended' or act_head contains 'our paper' or act_head contains 'published' or act_txt contains 'was published as' %}
+                {% assign act_kind = 'paper' %}
+              {% elsif act_head contains 'completed pln' or act_head contains 'completed the udemy' or act_head contains 'earned the certificate' or act_head contains 'completed udemy' or act_head contains 'completed the coursera' or act_head contains 'completed online' %}
+                {% assign act_kind = 'training' %}
+              {% endif %}
+              <li class="act act-{{ act_kind }}" data-kind="{{ act_kind }}">
+                <span class="act-ico" aria-hidden="true"></span>
+                <div class="act-main">
+                  <time class="act-date" datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%b %d, %Y' }}</time>
+                  <div class="act-body">
                     {% if item.inline %}
                       {{ item.content | remove: '<p>' | remove: '</p>' | emojify }}
                     {% else %}
                       <a class="news-title" href="{{ item.url | relative_url }}">{{ item.title }}</a>
                     {% endif %}
-                  </td>
-                </tr>
-              {% endif %}
-            {% endfor %}
-          </table>
-        </div>
+                  </div>
+                </div>
+              </li>
+            {% endif %}
+          {% endfor %}
+        </ol>
       {% endfor %}
     {% endfor %}
   {% else %}
