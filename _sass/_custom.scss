@@ -25,7 +25,7 @@ html[data-theme="dark"] .profile img {
 
 // Light mode: navbar + card surfaces pop against off-white bg
 :root .navbar {
-  background-color: #ffffffeb !important;
+  background-color: color-mix(in srgb, #fff 92%, transparent) !important;
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08);
@@ -35,7 +35,7 @@ html[data-theme="dark"] .navbar {
   background-color: rgba(28, 28, 29, 0.92) !important;
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  box-shadow: 0 1px 0 #ffffff0f;
+  box-shadow: 0 1px 0 color-mix(in srgb, #fff 6%, transparent);
 }
 
 
@@ -1975,7 +1975,7 @@ nav[data-toggle='toc'] {
       border-color: var(--c);
       color: #fff;
       span {
-        color: #ffffffcc;
+        color: color-mix(in srgb, #fff 80%, transparent);
       }
     }
   }
@@ -2124,7 +2124,7 @@ nav[data-toggle='toc'] {
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--c);
-    background: #ffffffeb;
+    background: color-mix(in srgb, #fff 92%, transparent);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
     &::before {
       content: "";
