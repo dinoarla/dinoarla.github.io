@@ -1,23 +1,46 @@
 <div class="latest-talks-list">
   {% if site.data.videos != blank %}
     {% assign talks = site.data.videos | sort: 'date' | reverse %}
-    <div class="latest-talks-grid">
-      {% for talk in talks limit: 6 %}
-        <a class="talk-item" href="{{ '/videos/' | relative_url }}#{{ talk.slug }}">
+    {% assign lead = talks | first %}
+    <div class="talks-feature">
+      <a class="talk-lead" href="{{ '/videos/' | relative_url }}#{{ lead.slug }}">
+        <span class="talk-lead-media">
           <img
-            class="talk-thumb"
-            src="https://img.youtube.com/vi/{{ talk.youtube_id }}/mqdefault.jpg"
-            alt="{{ talk.title }}"
+            src="https://img.youtube.com/vi/{{ lead.youtube_id }}/hqdefault.jpg"
+            alt="{{ lead.title }}"
             loading="lazy"
-          />
-          <div class="talk-info">
-            <span class="talk-title">{{ talk.title }}</span>
-            {% if talk.event %}
-              <span class="talk-event">{{ talk.event }}</span>
-            {% endif %}
-          </div>
-        </a>
-      {% endfor %}
+          >
+          <span class="talk-play" aria-hidden="true"></span>
+          <span class="talk-badge">{% if page.lang == 'id' %}Terbaru{% else %}Latest{% endif %}</span>
+        </span>
+        <span class="talk-lead-body">
+          <span class="talk-meta">{{ lead.event }} &middot; {{ lead.date | date: '%b %Y' }}</span>
+          <span class="talk-lead-title">{{ lead.title }}</span>
+          {% if lead.description %}<span class="talk-lead-desc">{{ lead.description }}</span>{% endif %}
+        </span>
+      </a>
+
+      <ol class="talk-rest">
+        {% for talk in talks offset: 1 limit: 5 %}
+          <li>
+            <a class="talk-item" href="{{ '/videos/' | relative_url }}#{{ talk.slug }}">
+              <span class="talk-thumb-wrap">
+                <img
+                  class="talk-thumb"
+                  src="https://img.youtube.com/vi/{{ talk.youtube_id }}/mqdefault.jpg"
+                  alt="{{ talk.title }}"
+                  loading="lazy"
+                >
+                <span class="talk-play" aria-hidden="true"></span>
+              </span>
+              <span class="talk-info">
+                <span class="talk-title">{{ talk.title }}</span>
+                {% assign yr = talk.date | date: '%Y' %}<span class="talk-event">{{ talk.event }}{% unless talk.event contains yr %} &middot; {{ yr }}{% endunless %}</span>
+              </span>
+            </a>
+          </li>
+        {% endfor %}
+      </ol>
     </div>
 
     <div class="talks-footer">

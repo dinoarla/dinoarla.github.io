@@ -393,21 +393,6 @@
     root.classList.add("ct-fx");
   })(contact);
 
-  // ── About ──────────────────────────────────────────────────────────────────
-  var about = document.getElementById("about-container");
-  if (about && !reduce) (function (root) {
-    var nums = $$(root, "b[data-n]"), t0 = null;
-    nums.forEach(function (b) { b.textContent = "0"; });
-    var tick = function (t) {
-      if (t0 === null) t0 = t;
-      var k = Math.min(1, (t - t0) / 1100), e = 1 - Math.pow(1 - k, 3);
-      nums.forEach(function (b) { b.textContent = Math.round(e * +b.getAttribute("data-n")); });
-      if (k < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-    reveal($$(document, ".ab-card, .selected-pub-grid > a"));
-  })(about);
-
   // ── Notes ──────────────────────────────────────────────────────────────────
   var notes = document.getElementById("notes-container");
   if (notes) (function (root) {
