@@ -368,6 +368,31 @@
     reveal(cards);
   })(cert);
 
+  // ── Contact ────────────────────────────────────────────────────────────────
+  var contact = document.getElementById("contact-container");
+  if (contact) (function (root) {
+    var t = document.getElementById("ct-time");
+    if (t && window.Intl) {
+      var fmt = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Jakarta" });
+      var tick = function () { t.textContent = fmt.format(new Date()) + " WIB"; };
+      tick(); setInterval(tick, 30000);
+    }
+    $$(root, ".ct-copy").forEach(function (b) {
+      var label = b.textContent;
+      b.addEventListener("click", function () {
+        var v = b.getAttribute("data-copy");
+        var done = function () {
+          b.textContent = "Copied"; b.classList.add("ok");
+          setTimeout(function () { b.textContent = label; b.classList.remove("ok"); }, 1800);
+        };
+        if (navigator.clipboard) navigator.clipboard.writeText(v).then(done, function () { location.href = "mailto:" + v; });
+        else location.href = "mailto:" + v;
+      });
+    });
+    reveal($$(root, ".ct-tile, .ct-book, .ct-app"));
+    root.classList.add("ct-fx");
+  })(contact);
+
   // ── Notes ──────────────────────────────────────────────────────────────────
   var notes = document.getElementById("notes-container");
   if (notes) (function (root) {
