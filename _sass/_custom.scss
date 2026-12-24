@@ -25,7 +25,7 @@ html[data-theme="dark"] .profile img {
 
 // Light mode: navbar + card surfaces pop against off-white bg
 :root .navbar {
-  background-color: rgba(255, 255, 255, 0.92) !important;
+  background-color: #ffffffeb !important;
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08);
@@ -35,7 +35,7 @@ html[data-theme="dark"] .navbar {
   background-color: rgba(28, 28, 29, 0.92) !important;
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06);
+  box-shadow: 0 1px 0 #ffffff0f;
 }
 
 
