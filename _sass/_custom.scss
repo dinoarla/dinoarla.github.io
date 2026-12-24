@@ -1975,7 +1975,7 @@ nav[data-toggle='toc'] {
       border-color: var(--c);
       color: #fff;
       span {
-        color: rgba(255, 255, 255, 0.8);
+        color: #ffffffcc;
       }
     }
   }
@@ -2124,7 +2124,7 @@ nav[data-toggle='toc'] {
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--c);
-    background: rgba(255, 255, 255, 0.92);
+    background: #ffffffeb;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
     &::before {
       content: "";
