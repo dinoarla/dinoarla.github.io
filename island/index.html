@@ -28,6 +28,10 @@ h1,h2,.brand,.name{font-family:"Barlow Semi Condensed",Barlow,sans-serif}
 header{position:fixed;top:16px;left:16px;right:16px;display:flex;align-items:center;gap:16px;z-index:10;pointer-events:none}
 .brand{display:flex;align-items:center;gap:10px;font-size:26px;font-weight:700;color:#0d2233;text-decoration:none;pointer-events:auto;text-shadow:0 1px 0 rgba(255,255,255,.5);white-space:nowrap}
 .night .brand{color:#fff;text-shadow:none}
+.bwrap{display:flex;flex-direction:column;align-items:flex-start;gap:4px;pointer-events:none}
+.toAbout{pointer-events:auto;display:inline-flex;align-items:center;gap:4px;margin-left:52px;padding:4px 11px 4px 7px;border-radius:999px;font:600 12px Barlow,sans-serif;letter-spacing:.04em;color:#0a4f7f;text-decoration:none;background:rgba(255,255,255,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 2px 10px rgba(10,60,100,.12);transition:background .2s,transform .2s}
+.toAbout svg{width:14px;height:14px}.toAbout:hover{background:#fff;transform:translateX(-2px)}
+.night .toAbout{color:#cfeaff;background:rgba(10,30,50,.6)}
 .bt{text-shadow:none}.brand svg{filter:drop-shadow(0 2px 6px rgba(10,60,100,.25))}.bt{display:flex;flex-direction:column;line-height:1}.bt b{font-size:25px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#0a4f7f}.bt small{display:flex;align-items:center;gap:7px;font:500 11px Barlow,sans-serif;letter-spacing:.38em;text-transform:uppercase;margin-top:5px;color:#1f86b8}.bt small::before{content:'';width:16px;height:1px;background:#e0a526}.night .bt b{color:#fff}.night .bt small{color:#9fdcff}
 nav{margin-left:auto;display:flex;gap:2px;background:var(--card);border-radius:14px;padding:5px;box-shadow:0 6px 24px rgba(0,30,50,.15);pointer-events:auto;overflow-x:auto;scrollbar-width:none}
 nav button{padding:10px 14px;border-radius:10px;font-weight:600;white-space:nowrap;min-height:44px}
@@ -76,7 +80,7 @@ nav button.on{background:var(--ink);color:light-dark(#fff,#0d1b28)}
 @media (max-width:900px){
   /* phone: the island fills the screen; everything else sits behind one menu button */
   header{top:calc(8px + env(safe-area-inset-top));left:12px;right:12px;gap:8px}
-  .brand{gap:8px}.brand svg{width:30px;height:30px}.bt b{font-size:17px;letter-spacing:.16em}
+  .brand{gap:8px}.brand svg{width:30px;height:30px}.bwrap{gap:2px}.toAbout{margin-left:38px;font-size:11px;padding:3px 9px 3px 5px}.bt b{font-size:17px;letter-spacing:.16em}
   #mBtn{display:grid;place-items:center;margin-left:auto;width:42px;height:42px;border-radius:12px;background:var(--card);box-shadow:0 4px 16px rgba(0,30,50,.18);pointer-events:auto}
   #mBtn svg{width:22px;height:22px}
   #scrim{display:block;position:fixed;inset:0;background:rgba(5,20,35,.35);z-index:19;opacity:0;pointer-events:none;transition:opacity .25s}
@@ -137,10 +141,13 @@ nav button.on{background:var(--ink);color:light-dark(#fff,#0d1b28)}
 <div id="pins"></div>
 
 <header>
+  <div class="bwrap">
   <a class="brand" href="#" id="home" aria-label="Energy Atlas, back to overview">
     <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fc6e8"/><stop offset="1" stop-color="#0a5fa0"/></linearGradient><linearGradient id="bg2" gradientUnits="userSpaceOnUse" x1="3" y1="0" x2="39" y2="0"><stop offset="0" stop-color="#f5b82e" stop-opacity="0"/><stop offset=".2" stop-color="#ffd76a"/><stop offset=".8" stop-color="#ffd76a"/><stop offset="1" stop-color="#f5b82e" stop-opacity="0"/></linearGradient></defs><circle cx="21" cy="21" r="18" fill="url(#bg1)"/><g fill="none" stroke="#fff" stroke-width=".9" opacity=".55"><ellipse cx="21" cy="21" rx="7" ry="18"/><ellipse cx="21" cy="21" rx="13.5" ry="18"/><path d="M6 12.5h30M6 29.5h30"/></g><path d="M3 21h36" stroke="url(#bg2)" stroke-width="2.2" stroke-linecap="round"/><circle cx="13.5" cy="21" r="2.2" fill="#fff"/><circle cx="21" cy="21" r="20" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1"/></svg>
     <span class="bt"><b>Energy Atlas</b></span>
   </a>
+  <a class="toAbout" id="toAbout" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span data-i="toAbout">Back to About</span></a>
+  </div>
   <nav id="nav" aria-label="Sections"></nav>
   <button id="mBtn" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </header>
@@ -153,8 +160,6 @@ nav button.on{background:var(--ink);color:light-dark(#fff,#0d1b28)}
   <button id="bFree" class="on" data-i="free">Free fly</button>
   <button id="bLab" class="on" data-i="labels" aria-pressed="true">Labels</button>
   <span class="sep"></span>
-  <a class="wide" href="https://dinoarla.com/" data-i="classic">Classic site</a>
-  <span class="sep wide"></span>
   <button id="bEN" class="on" aria-label="English">EN</button>
   <button id="bID" aria-label="Bahasa Indonesia">ID</button>
 </div>
@@ -250,7 +255,7 @@ const TOUR = ['plant','aqorta','office','village','campus','mill','ev','line','p
 const NAV = [['about',null],['grid','village'],['innovation','office'],['research','policy'],['teaching','campus'],['contact','pier']];
 
 const T = {
-en:{ mExplore:'Explore', mView:'View & settings', tap:'Tap to read', ov:'Overview', start:'Start the journey', tour:'Tour', free:'Free fly', labels:'Labels', classic:'Classic site', day:'Day', night:'Night', clear:'Clear', rain:'Rain', storm:'Storm', snow:'Snow', back:'← Overview',
+en:{ mExplore:'Explore', mView:'View & settings', tap:'Tap to read', ov:'Overview', start:'Start the journey', tour:'Tour', free:'Free fly', labels:'Labels', toAbout:'Back to About', day:'Day', night:'Night', clear:'Clear', rain:'Rain', storm:'Storm', snow:'Snow', back:'← Overview',
   about:'About', grid:'Grid', innovation:'Innovation', research:'Research', teaching:'Teaching', contact:'Contact',
   hint:'Drag to orbit · scroll to zoom · click a building or label', stormhint:'Watch the 70 kV line on the hill',
   heroEye:'Electrical engineer, PT PLN (Persero) · Distribusi Jawa Barat',
@@ -273,7 +278,7 @@ en:{ mExplore:'Explore', mView:'View & settings', tap:'Tap to read', ov:'Overvie
    policy:{name:'Policy lighthouse',eye:'Energy policy research',h:'Looking past the next feeder',p:'Increasingly I look at where prediction meets policy: how to spend renewable budgets fairly under uncertainty, how to price power by substation capacity, and what to do with surplus generation. Probabilistic forecasting and uncertainty quantification are where this work goes next.'},
    pier:{name:'Beach café',eye:'Contact',h:'Let\'s talk it over coffee by the beach',p:'I\'m open to collaboration at the intersection of machine learning, energy systems and large-scale infrastructure analytics. I currently work remotely with the AI Verification and Validation Lab at KFUPM, Saudi Arabia, on optimisation and decision-making for power systems.'}
   }},
-id:{ mExplore:'Jelajahi', mView:'Tampilan & pengaturan', tap:'Ketuk untuk membaca', ov:'Ikhtisar', start:'Mulai perjalanan', tour:'Tur', free:'Jelajah bebas', labels:'Label', classic:'Situs klasik', day:'Siang', night:'Malam', clear:'Cerah', rain:'Hujan', storm:'Badai', snow:'Salju', back:'← Ikhtisar',
+id:{ mExplore:'Jelajahi', mView:'Tampilan & pengaturan', tap:'Ketuk untuk membaca', ov:'Ikhtisar', start:'Mulai perjalanan', tour:'Tur', free:'Jelajah bebas', labels:'Label', toAbout:'Kembali ke Tentang', day:'Siang', night:'Malam', clear:'Cerah', rain:'Hujan', storm:'Badai', snow:'Salju', back:'← Ikhtisar',
   about:'Tentang', grid:'Jaringan', innovation:'Inovasi', research:'Riset', teaching:'Mengajar', contact:'Kontak',
   hint:'Seret untuk memutar · gulir untuk zoom · klik bangunan atau label', stormhint:'Perhatikan saluran 70 kV di bukit',
   heroEye:'Insinyur elektro, PT PLN (Persero) · Distribusi Jawa Barat',
