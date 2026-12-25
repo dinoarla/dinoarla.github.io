@@ -18,4 +18,6 @@ children:
     permalink: /blog/
   - title: Talks & Presentations
     permalink: /videos/
+  - title: Bookshelf
+    permalink: /books/
 ---

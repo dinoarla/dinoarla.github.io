@@ -1,0 +1,123 @@
+# Bookshelf (/books/). Source list: Notion "C · Reading System (Digital Library)".
+# cover: file in assets/img/books/ (leave empty for a typeset cover).
+# shelf must match one of the keys in _pages/books.md.
+
+- title: "The 4 Disciplines of Execution"
+  author: "Chris McChesney, Sean Covey & Jim Huling"
+  shelf: leadership
+  cover: 4dx.jpg
+  summary: "Strategy fails in the whirlwind of daily work, not in the plan. The book's answer is four habits: focus on one or two wildly important goals, act on lead measures, keep a compelling scoreboard, and hold a weekly cadence of accountability."
+
+- title: "First, Break All the Rules"
+  author: "Marcus Buckingham & Curt Coffman"
+  shelf: leadership
+  cover: first-break-all-the-rules.jpg
+  summary: "Drawn from Gallup interviews with more than 80,000 managers. Great managers select for talent, define the right outcomes, and build on each person's strengths instead of trying to fix weaknesses."
+
+- title: "Influencer: The New Science of Leading Change"
+  author: "Joseph Grenny, Kerry Patterson et al."
+  shelf: leadership
+  cover:
+  summary: "Lasting change comes from finding a few vital behaviours and then working on six sources of influence at once: personal motivation and ability, social pressure and support, and the incentives and environment around people."
+
+- title: "Agility: Bukan Singa yang Mengembik"
+  author: "Rhenald Kasali"
+  shelf: leadership
+  cover:
+  summary: "A call for Indonesian organisations to stay agile. Large institutions can turn into lions that only bleat; in a disruptive era they need people and structures that read change early and move quickly."
+
+- title: "19 Tahun Inovasi: PLN Berinovasi untuk Indonesia"
+  author: "Avanti Fontana & Zainal Arifin"
+  shelf: leadership
+  cover:
+  summary: "A record of how innovation grew inside PLN over nineteen years: the programmes, the people and the culture that turned employees' ideas into improvements for the national electricity company."
+
+- title: "The Fourth Industrial Revolution"
+  author: "Klaus Schwab"
+  shelf: technology
+  cover: fourth-industrial-revolution.jpg
+  summary: "Physical, digital and biological technologies are fusing faster than any earlier industrial shift. Schwab maps what this means for economies, business, government and society, and argues that the outcome depends on how we shape it."
+
+- title: "Revolusi Industri 4.0"
+  author: "Astrid Savitri"
+  shelf: technology
+  cover: revolusi-industri-4.jpg
+  summary: "An Indonesian introduction to Industry 4.0: automation, the internet of things and big data, and how individuals and companies can turn the disruption into opportunity."
+
+- title: "Artificial Intelligence in Practice"
+  author: "Bernard Marr & Matt Ward"
+  shelf: technology
+  cover: ai-in-practice.jpg
+  summary: "Fifty case studies of companies using AI to solve real problems, from retail and media to energy and healthcare, each showing the challenge, the data and technology used, and the results."
+
+- title: "Future Skills"
+  author: "Bernard Marr"
+  shelf: technology
+  cover: future-skills.jpg
+  summary: "The twenty skills and competencies people need in a digital world, from data literacy and tech savvy to creativity, emotional intelligence and adaptability."
+
+- title: "Data Mining dan Machine Learning"
+  author: "Rahmadya Trias Handayanto & Herlawati"
+  shelf: technology
+  cover:
+  summary: "An Indonesian textbook on data mining and machine learning: preparing data, then classification, clustering and prediction methods, illustrated with worked examples."
+
+- title: "How to Build a Billion Dollar App"
+  author: "George Berkowski"
+  shelf: technology
+  cover: billion-dollar-app.jpg
+  summary: "A playbook drawn from the world's most successful app companies: finding the idea, building and testing the product, growing users and revenue, and scaling the team."
+
+- title: "The Psychology of Money"
+  author: "Morgan Housel"
+  shelf: money
+  cover: psychology-of-money.jpg
+  summary: "Doing well with money depends more on behaviour than on intelligence. Short stories on compounding, luck and risk, room for error, and knowing when you have enough."
+
+- title: "Anak Muda Miliarder Saham"
+  author: "Andika Sutoro Putra"
+  shelf: money
+  cover: anak-muda-miliarder-saham.jpg
+  summary: "A young Indonesian investor's guide to the stock market: why start early, how to read a company's fundamentals, and the discipline and patience long-term investing needs."
+
+- title: "The Diary of a CEO"
+  author: "Steven Bartlett"
+  shelf: money
+  cover: diary-of-a-ceo.jpg
+  summary: "Thirty-three laws of business and life distilled from Bartlett's own companies and his podcast conversations, grouped around the self, the story, the philosophy and the team."
+
+- title: "Building a Second Brain"
+  author: "Tiago Forte"
+  shelf: thinking
+  cover: building-a-second-brain.jpg
+  summary: "A method for organising digital notes so ideas are not lost: Capture, Organise, Distil, Express (CODE), with the PARA system of projects, areas, resources and archives."
+
+- title: "The Charisma Myth"
+  author: "Olivia Fox Cabane"
+  shelf: thinking
+  cover: charisma-myth.jpg
+  summary: "Charisma is a set of learnable behaviours, not an inborn trait. It rests on presence, power and warmth, and the book gives practical exercises for each."
+
+- title: "Bicara Itu Ada Seninya"
+  author: "Oh Su Hyang"
+  shelf: thinking
+  cover: bicara-itu-ada-seninya.jpg
+  summary: "A Korean communication expert on the art of speaking well: listen first, show empathy, structure the message, and choose words that move people."
+
+- title: "Hidden Genius"
+  author: "Polina Marinova Pompliano"
+  shelf: thinking
+  cover: hidden-genius.jpg
+  summary: "Profiles of high achievers, from athletes and founders to investors and scientists, revealing the unconventional ways of thinking behind their success."
+
+- title: "Matinya Kepakaran (The Death of Expertise)"
+  author: "Tom Nichols"
+  shelf: thinking
+  cover: matinya-kepakaran.jpg
+  summary: "Why public distrust of experts and established knowledge has grown in the internet age, and why that is dangerous for good decisions and for democracy."
+
+- title: "Sejarah Ilmu Pengetahuan"
+  author: "Abdul Halim Muntashir"
+  shelf: thinking
+  cover: sejarah-ilmu-pengetahuan.jpg
+  summary: "The contributions of Muslim scholars to science during the Islamic Golden Age, from mathematics and astronomy to medicine and chemistry."

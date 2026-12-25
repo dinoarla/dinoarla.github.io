@@ -435,6 +435,50 @@
     reveal($$(root, ".tk:not(.tk-lead)"));
   })(talks);
 
+  // ── Bookshelf ──────────────────────────────────────────────────────────────
+  var books = document.getElementById("books-container");
+  if (books) (function (root) {
+    var secs = $$(root, "section.bk-shelf");
+    if (!secs.length) return;
+    var all = $$(root, ".bk");
+    var tools = el("div", "proj-chips bk-tools");
+    [{ k: "all", l: "All", c: "var(--global-theme-color)", n: all.length }].concat(secs.map(function (s) {
+      return { k: s.getAttribute("data-cat"), l: s.getAttribute("data-short") || s.getAttribute("data-label"),
+        c: s.style.getPropertyValue("--c").trim(), n: $$(s, ".bk").length };
+    })).forEach(function (x) {
+      var b = el("button", "proj-chip", x.l + " <span>" + x.n + "</span>");
+      b.type = "button"; b.setAttribute("data-k", x.k); b.style.setProperty("--c", x.c);
+      tools.appendChild(b);
+    });
+    root.insertBefore(tools, secs[0]);
+    var cur = "all";
+    function apply(anim) {
+      $$(tools, ".proj-chip").forEach(function (b) {
+        var on = b.getAttribute("data-k") === cur;
+        b.classList.toggle("on", on); b.setAttribute("aria-pressed", on);
+      });
+      secs.forEach(function (s) {
+        s.hidden = !(cur === "all" || cur === s.getAttribute("data-cat"));
+        if (!s.hidden && anim && !reduce) $$(s, ".bk").forEach(function (c, i) {
+          c.classList.remove("pfx-hide", "proj-pop"); void c.offsetWidth;
+          c.style.animationDelay = Math.min(i, 8) * 35 + "ms"; c.classList.add("proj-pop");
+        });
+      });
+    }
+    tools.addEventListener("click", function (e) {
+      var b = e.target.closest(".proj-chip");
+      if (!b) return;
+      cur = b.getAttribute("data-k"); apply(true);
+      var y = root.getBoundingClientRect().top + window.scrollY - 64;
+      if (window.scrollY > y) window.scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
+    });
+    var h = decodeURIComponent((location.hash || "").slice(1)).toLowerCase();
+    if (secs.some(function (s) { return s.getAttribute("data-cat") === h; })) cur = h;
+    apply(false);
+    root.classList.add("bk-fx", "pfx");
+    reveal(all);
+  })(books);
+
   // ── Notes ──────────────────────────────────────────────────────────────────
   var notes = document.getElementById("notes-container");
   if (notes) (function (root) {
