@@ -17,24 +17,38 @@ description: Recordings of talks, presentations, and other appearances.
   </header>
 
   {% assign videos = site.data.videos | sort: 'date' | reverse %}
-  {% for video in videos %}
-    {% assign embed_url = video.youtube_id | prepend: "https://www.youtube.com/embed/" %}
-    <div class="row mt-4" id="{{ video.slug }}">
-      <div class="col-sm-8">
-        <div class="video-embed">
-          {% include video.liquid path=embed_url class="video-embed-frame" title=video.title %}
+  <div class="talks-page" id="talks-container">
+    {% for video in videos %}
+      {% assign yr = video.date | date: '%Y' %}
+      <article class="tk{% if forloop.first %} tk-lead{% endif %}" id="{{ video.slug }}">
+        <a
+          class="tk-player"
+          href="https://www.youtube.com/watch?v={{ video.youtube_id }}"
+          target="_blank"
+          rel="noopener"
+          data-yt="{{ video.youtube_id }}"
+          aria-label="Play: {{ video.title }}"
+        >
+          <img
+            src="https://img.youtube.com/vi/{{ video.youtube_id }}/maxresdefault.jpg"
+            alt=""
+            loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+          >
+          <span class="tk-play" aria-hidden="true"></span>
+          {% if forloop.first %}<span class="tk-badge">Latest</span>{% endif %}
+        </a>
+        <div class="tk-body">
+          <p class="tk-meta">
+            {% if video.event %}<span>{{ video.event }}</span>{% endif %}
+            <time datetime="{{ video.date | date: '%Y-%m-%d' }}">{{ video.date | date: '%B %-d, %Y' }}</time>
+          </p>
+          <h3>{{ video.title }}</h3>
+          {% if video.description %}<p class="tk-desc">{{ video.description }}</p>{% endif %}
+          <a class="tk-yt" href="https://www.youtube.com/watch?v={{ video.youtube_id }}" target="_blank" rel="noopener">Watch on YouTube</a>
         </div>
-      </div>
-      <div class="col-sm-4 mt-3 mt-sm-0">
-        <h3>{{ video.title }}</h3>
-        {% if video.event %}
-          <p class="text-muted">{{ video.event }}</p>
-        {% endif %}
-        <p>{{ video.date | date: '%B %-d, %Y' }}</p>
-        {% if video.description %}
-          <p>{{ video.description }}</p>
-        {% endif %}
-      </div>
-    </div>
-  {% endfor %}
+      </article>
+    {% endfor %}
+  </div>
 </div>
+
+<script src="{{ '/assets/js/pub-fx.js' | relative_url }}" defer></script>

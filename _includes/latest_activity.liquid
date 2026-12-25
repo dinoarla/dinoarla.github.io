@@ -1,4 +1,4 @@
-<div class="latest-activity-list">
+<div class="latest-activity-list act-timeline act-mini" id="act-mini">
   {% if site.news != blank %}
     {% assign shown_items = site.news | sort: 'date' | reverse %}
 
@@ -12,25 +12,29 @@
 
     {% for year in years %}
       <div class="notes-year-group{% unless forloop.first %} notes-year-hidden{% endunless %}">
-        <div class="notes-year-header">
-          <span class="notes-year-label">{{ year }}</span>
-        </div>
+        <h2 class="news-archive-year notes-year-label">{{ year }}</h2>
 
-        {% for item in shown_items %}
-          {% assign item_year = item.date | date: '%Y' %}
-          {% if item_year == year %}
-            <div class="notes-row">
-              <span class="notes-date">{{ item.date | date: '%b %d' }}</span>
-              <div class="notes-content">
-                {% if item.inline %}
-                  {{ item.content | emojify }}
-                {% else %}
-                  <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
-                {% endif %}
-              </div>
-            </div>
-          {% endif %}
-        {% endfor %}
+        <ol class="act-list">
+          {% for item in shown_items %}
+            {% assign item_year = item.date | date: '%Y' %}
+            {% if item_year == year %}
+              {% include act_kind.liquid %}
+              <li class="act act-{{ act_kind }}" data-kind="{{ act_kind }}">
+                <span class="act-ico" aria-hidden="true"></span>
+                <div class="act-main">
+                  <time class="act-date" datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%b %d' }}</time>
+                  <div class="act-body">
+                    {% if item.inline %}
+                      {{ item.content | remove: '<p>' | remove: '</p>' | emojify }}
+                    {% else %}
+                      <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
+                    {% endif %}
+                  </div>
+                </div>
+              </li>
+            {% endif %}
+          {% endfor %}
+        </ol>
       </div>
     {% endfor %}
 
@@ -92,3 +96,4 @@
     btn.style.display = 'none';
   }
 </script>
+<script src="{{ '/assets/js/pub-fx.js' | relative_url }}" defer></script>

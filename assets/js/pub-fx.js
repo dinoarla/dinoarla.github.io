@@ -54,7 +54,9 @@
     function measure() {
       var r = root.getBoundingClientRect();
       var a = first.getBoundingClientRect();
-      var last = items[items.length - 1].getBoundingClientRect();
+      // ignore items inside collapsed groups (About page shows one year at a time)
+      var vis = items.filter(function (x) { return x.offsetParent !== null; });
+      var last = (vis.length ? vis[vis.length - 1] : items[0]).getBoundingClientRect();
       railTop = a.top - r.top + a.height / 2;
       railH = Math.max(0, last.top - r.top + 30 - railTop);
       rail.style.top = railTop + "px";
@@ -177,6 +179,13 @@
     root.insertBefore(statsStrip(stats), years[0]);
     timeline(root, years[0], years.concat(months, items), items);
   })(act);
+
+  // ── About: compact Activity timeline ───────────────────────────────────────
+  var mini = document.getElementById("act-mini");
+  if (mini) (function (root) {
+    var items = $$(root, "li.act"), years = $$(root, "h2.news-archive-year");
+    if (items.length && years.length) timeline(root, years[0], years.concat(items), items);
+  })(mini);
 
   // ── scroll reveal (shared) ─────────────────────────────────────────────────
   function reveal(els) {
@@ -392,6 +401,39 @@
     reveal($$(root, ".ct-tile, .ct-book, .ct-app"));
     root.classList.add("ct-fx");
   })(contact);
+
+  // ── Talks: click-to-load YouTube players ──────────────────────────────────
+  var talks = document.getElementById("talks-container");
+  if (talks) (function (root) {
+    function play(a) {
+      var id = a.getAttribute("data-yt");
+      if (!id || a.classList.contains("on")) return;
+      var f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0";
+      f.title = a.getAttribute("aria-label") || "YouTube video";
+      f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+      f.allowFullscreen = true;
+      a.appendChild(f);
+      a.classList.add("on");
+    }
+    $$(root, ".tk-player").forEach(function (a) {
+      // maxresdefault is not made for every upload; YouTube serves a 120px stub instead
+      var img = a.querySelector("img");
+      var fix = function () {
+        if (img.naturalWidth && img.naturalWidth < 200 && img.src.indexOf("maxresdefault") > -1)
+          img.src = img.src.replace("maxresdefault", "hqdefault");
+      };
+      if (img.complete) fix(); else img.addEventListener("load", fix);
+      a.addEventListener("click", function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+        e.preventDefault(); play(a);
+      });
+    });
+    var h = decodeURIComponent((location.hash || "").slice(1));
+    var t = h && document.getElementById(h);
+    if (t && root.contains(t)) t.classList.add("tk-target");
+    reveal($$(root, ".tk:not(.tk-lead)"));
+  })(talks);
 
   // ── Notes ──────────────────────────────────────────────────────────────────
   var notes = document.getElementById("notes-container");
