@@ -1,4 +1,5 @@
 ---
+og_image: https://dinoarla.com/assets/img/og/projects.jpg
 layout: default
 title: Projects
 permalink: /projects/

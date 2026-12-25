@@ -1,4 +1,5 @@
 ---
+og_image: https://dinoarla.com/assets/img/og/about.jpg
 layout: about
 title: Tentang
 permalink: /id/

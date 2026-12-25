@@ -1,4 +1,5 @@
 ---
+og_image: https://dinoarla.com/assets/img/og/activity.jpg
 layout: default
 title: Activity
 permalink: /news/

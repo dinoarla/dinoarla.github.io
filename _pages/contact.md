@@ -1,4 +1,5 @@
 ---
+og_image: https://dinoarla.com/assets/img/og/contact.jpg
 layout: default
 permalink: /contact/
 title: Contact

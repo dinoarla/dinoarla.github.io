@@ -1,4 +1,5 @@
 ---
+og_image: https://dinoarla.com/assets/img/og/talks.jpg
 layout: default
 title: Talks & Presentations
 permalink: /videos/

@@ -1,4 +1,5 @@
 ---
+og_image: https://dinoarla.com/assets/img/og/certifications.jpg
 layout: default
 permalink: /certifications/
 title: Certifications

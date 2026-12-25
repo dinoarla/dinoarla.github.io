@@ -1,4 +1,5 @@
 ---
+og_image: https://dinoarla.com/assets/img/og/innovation.jpg
 layout: default
 permalink: /innovation/
 title: Innovation

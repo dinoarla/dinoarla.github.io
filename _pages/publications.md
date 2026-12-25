@@ -1,4 +1,5 @@
 ---
+og_image: https://dinoarla.com/assets/img/og/publications.jpg
 layout: default
 permalink: /publications/
 title: Publications

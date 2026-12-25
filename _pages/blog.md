@@ -1,4 +1,5 @@
 ---
+og_image: https://dinoarla.com/assets/img/og/notes.jpg
 layout: default
 permalink: /blog/
 title: Notes

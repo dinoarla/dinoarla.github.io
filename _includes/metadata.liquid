@@ -63,11 +63,13 @@
   <!-- OpenGraph -->
   <meta property="og:site_name" content="{{ title }}">
   <meta property="og:type" content="{% if is_blog_post %}article{% else %}website{% endif %}">
-  <meta property="og:title" content="{% if page.title %}{{ title }} | {{ page.title }}{% else %}{{ title }}{% endif %}">
+  <meta property="og:title" content="{% if page.title and page.title != 'blank' and page.url != '/' and page.layout != 'about' %}{{ page.title }} | {{ author_name | strip }}{% else %}{{ title }}{% endif %}">
   <meta property="og:url" content="{{ page.url | prepend: site.baseurl | prepend: site.url | remove_first: 'index.html' }}">
   <meta property="og:description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
   {% if _og_img %}
     <meta property="og:image" content="{{ _og_img }}">
+    {% if page.og_image or page.thumbnail == nil %}<meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">{% endif %}
   {% endif %}
   <meta property="og:locale" content="{{ site.lang }}">
 
