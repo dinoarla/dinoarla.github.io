@@ -6,6 +6,7 @@ permalink: /news/
 toc:
   sidebar: right
   offset: 6rem
+description: "Announcements, talks, and milestones."
 ---
 
 <div class="post">

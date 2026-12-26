@@ -1,6 +1,17 @@
 # Bookshelf (/books/). Source list: Notion "C · Reading System (Digital Library)".
 # cover: file in assets/img/books/ (leave empty for a typeset cover).
-# shelf must match one of the keys in _pages/books.md.
+# shelf must match one of the keys in _pages/books.md; shelf: mine is the highlighted book I co-wrote.
+
+- title: "Inovasi Sistem Pengukuran Kualitas Udara Terintegrasi Solar Power System Berbasis Internet of Things (IoT)"
+  author: "Ferry Hadary, Sri Rezeki, Dian Rahayu Jati, Dino Arla & Wahyu Setyawan"
+  shelf: mine
+  cover: inovasi-kualitas-udara-iot.jpg
+  publisher: "CV Literasi Nusantara Abadi"
+  year: 2023
+  pages: 127
+  isbn: "978-623-8227-97-6"
+  url: "https://henbuk.com/inovasi-sistem-pengukuran-kualitas-udara-terintegrasi-solar-power-system-berbasis-internet-of-things-iot-literasi-nusantara-1"
+  summary: "A portable, solar-powered instrument that measures air quality and streams the readings in real time over the internet to a website and an Android app, with a LoRa version for rural areas without mobile coverage. The book grew out of my undergraduate research, which also became a granted patent."
 
 - title: "The 4 Disciplines of Execution"
   author: "Chris McChesney, Sean Covey & Jim Huling"
@@ -14,22 +25,22 @@
   cover: first-break-all-the-rules.jpg
   summary: "Drawn from Gallup interviews with more than 80,000 managers. Great managers select for talent, define the right outcomes, and build on each person's strengths instead of trying to fix weaknesses."
 
-- title: "Influencer: The New Science of Leading Change"
-  author: "Joseph Grenny, Kerry Patterson et al."
+- title: "Influencer: The Power to Change Anything"
+  author: "Kerry Patterson, Joseph Grenny et al."
   shelf: leadership
-  cover:
+  cover: influencer.jpg
   summary: "Lasting change comes from finding a few vital behaviours and then working on six sources of influence at once: personal motivation and ability, social pressure and support, and the incentives and environment around people."
 
 - title: "Agility: Bukan Singa yang Mengembik"
   author: "Rhenald Kasali"
   shelf: leadership
-  cover:
-  summary: "A call for Indonesian organisations to stay agile. Large institutions can turn into lions that only bleat; in a disruptive era they need people and structures that read change early and move quickly."
+  cover: agility.jpg
+  summary: "Opening with Talleyrand's line that a hundred goats led by a lion are more dangerous than a hundred lions led by a goat, Kasali uses Angkasa Pura II as a case study of how organisations at the edge of chaos stay agile: quicker, more flexible and more resilient in the face of change."
 
-- title: "19 Tahun Inovasi: PLN Berinovasi untuk Indonesia"
+- title: "19 Tahun Inovasi Ketenagalistrikan Indonesia: PLN Berinovasi untuk Indonesia"
   author: "Avanti Fontana & Zainal Arifin"
   shelf: leadership
-  cover:
+  cover: 19-tahun-inovasi-pln.jpg
   summary: "A record of how innovation grew inside PLN over nineteen years: the programmes, the people and the culture that turned employees' ideas into improvements for the national electricity company."
 
 - title: "The Fourth Industrial Revolution"
@@ -118,6 +129,36 @@
 
 - title: "Sejarah Ilmu Pengetahuan"
   author: "Abdul Halim Muntashir"
-  shelf: thinking
+  shelf: history
   cover: sejarah-ilmu-pengetahuan.jpg
   summary: "The contributions of Muslim scholars to science during the Islamic Golden Age, from mathematics and astronomy to medicine and chemistry."
+
+- title: "The Interpretation of Financial Statements"
+  author: "Benjamin Graham & Spencer B. Meredith"
+  shelf: money
+  cover: interpretation-of-financial-statements.jpg
+  summary: "Benjamin Graham's short classic on reading a company's balance sheet and income statement, and on the few ratios that show whether a business is sound and fairly valued."
+
+- title: "Il Principe (The Prince)"
+  author: "Niccolò Machiavelli"
+  shelf: history
+  cover: il-principe.jpg
+  summary: "Machiavelli's 1513 handbook on how rulers win and keep power. It judges leadership by results rather than ideals, and it gave the word 'Machiavellian' to the language."
+
+- title: "Untuk Negeriku 1: Bukittinggi–Rotterdam lewat Betawi"
+  author: "Mohammad Hatta"
+  shelf: history
+  cover: untuk-negeriku-1.jpg
+  summary: "The first volume of Hatta's autobiography: a Minangkabau childhood in Bukittinggi, schooling in Padang and Batavia, and his student years in Rotterdam, where he became a leader of the independence movement."
+
+- title: "Untuk Negeriku 2: Berjuang dan Dibuang"
+  author: "Mohammad Hatta"
+  shelf: history
+  cover: untuk-negeriku-2.jpg
+  summary: "Hatta returns to the Indies to organise the national movement, is arrested by the Dutch colonial government, and spends years in exile in Boven Digoel and Banda Neira."
+
+- title: "Untuk Negeriku 3: Menuju Gerbang Kemerdekaan"
+  author: "Mohammad Hatta"
+  shelf: history
+  cover: untuk-negeriku-3.jpg
+  summary: "From the Japanese occupation to the proclamation of independence on 17 August 1945, which Hatta signed with Sukarno: the final volume of the autobiography of Indonesia's first vice-president."

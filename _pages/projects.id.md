@@ -7,6 +7,7 @@ lang: id
 nav: false
 display_categories: [machine learning & AI, automation, web development]
 horizontal: false
+description: "Sistem terdeployment dan prototipe di bidang analitik energi, otomasi, dan kecerdasan data."
 ---
 
 <div class="projects">

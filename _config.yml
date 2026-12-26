@@ -9,7 +9,7 @@ last_name: Arla
 contact_note: >
   The best way to contact me is by <a href="mailto:dino.arla@pln.co.id">email</a>.
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  Dino Arla is an Electrical Engineer at PLN. Graduate student of MMT ITS. Corporate Innovator Winner. Machine Learning & AI Enthusiast. Full Stack Web Developer.
+  Dino Arla is a professional engineer and applied machine learning researcher at PLN, working on smart grid analytics, electricity theft detection, and energy forecasting.
 footer_text: >
   Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
 keywords: dinoarla, dino, arla, jekyll, jekyll-theme, academic-website, portfolio-website # add your own keywords or leave empty

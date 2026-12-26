@@ -5,6 +5,7 @@ permalink: /id/blog/
 title: Catatan
 lang: id
 nav: false
+description: "Refleksi tentang riset, pengajaran, dan machine learning terapan dalam sistem energi."
 ---
 
 <div class="post">

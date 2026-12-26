@@ -25,6 +25,7 @@ typed_strings:
 news: true # includes a list of news items
 selected_papers: false # includes a list of papers marked as "selected={true}"
 social: true # includes social icons at the bottom of the page
+description: "Dino Arla adalah insinyur profesional dan peneliti machine learning terapan di PLN, berfokus pada analitik smart grid, deteksi pencurian listrik, dan peramalan energi."
 ---
 Saya adalah seorang insinyur profesional dan peneliti machine learning terapan yang berbasis di Indonesia. Saya bekerja di [PLN](https://www.pln.co.id/main), di mana saya memiliki pengalaman lebih dari delapan tahun dalam mengembangkan dan menerapkan sistem analitik untuk jaringan distribusi tenaga listrik nasional. Saat ini saya sedang menyelesaikan gelar Master Manajemen Teknologi dengan spesialisasi Analitik Bisnis di [ITS](https://www.its.ac.id/simt/en/home-2/), yang memperkuat landasan analitis dan metodologis dari pekerjaan penelitian saya.
 

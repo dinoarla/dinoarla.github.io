@@ -6,6 +6,7 @@ title: Innovation
 lang: en
 nav: false
 nav_order: 1.5
+description: "Applied innovations and internal tools developed at PT PLN (Persero), with measurable real-world impact."
 ---
 
 <!-- _pages/innovation.md -->

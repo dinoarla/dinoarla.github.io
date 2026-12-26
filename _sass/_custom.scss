@@ -3495,6 +3495,71 @@ nav[data-toggle='toc'] {
     }
   }
 
+  article.bk-mine {
+    --c: var(--global-theme-color);
+    display: grid;
+    grid-template-columns: 170px minmax(0, 1fr);
+    gap: 1.75rem;
+    align-items: center;
+    margin: 0.5rem 0 1.75rem;
+    padding: 1.5rem 1.75rem;
+    border-radius: 16px;
+    border: 1px solid color-mix(in srgb, var(--global-theme-color) 30%, var(--global-divider-color));
+    background: linear-gradient(135deg, color-mix(in srgb, var(--global-theme-color) 9%, var(--global-card-bg-color)), var(--global-card-bg-color) 70%);
+    .bk-cover {
+      display: block;
+      transform: rotate(-3deg);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12), 0 14px 30px rgba(0, 0, 0, 0.2);
+      &:hover {
+        transform: rotate(0deg) translateY(-3px);
+      }
+    }
+    .bk-mine-kicker {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--global-theme-color);
+      margin: 0 0 0.4rem;
+    }
+    h2 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin: 0 0 0.35rem;
+    }
+    .bk-author {
+      font-size: 0.85rem;
+      color: var(--global-text-color-light);
+      margin: 0 0 0.75rem;
+    }
+    .bk-sum {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin: 0 0 0.6rem;
+    }
+    .bk-meta {
+      font-size: 0.78rem;
+      color: var(--global-text-color-light);
+      margin: 0 0 0.9rem;
+    }
+    .bk-mine-cta {
+      display: inline-block;
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      background: var(--global-theme-color);
+      color: #fff !important;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      &:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 16px color-mix(in srgb, var(--global-theme-color) 40%, transparent);
+      }
+    }
+  }
+
   .bk-shelf {
     margin-top: 2rem;
   }
@@ -3628,6 +3693,18 @@ nav[data-toggle='toc'] {
   @media (max-width: 767.98px) {
     .bk-grid {
       grid-template-columns: 1fr;
+    }
+    article.bk-mine {
+      grid-template-columns: 110px minmax(0, 1fr);
+      gap: 1rem;
+      padding: 1rem;
+      align-items: start;
+      h2 {
+        font-size: 1.05rem;
+      }
+      .bk-sum {
+        font-size: 0.9rem;
+      }
     }
     article.bk {
       grid-template-columns: 76px minmax(0, 1fr);

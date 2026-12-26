@@ -6,6 +6,7 @@ title: Publications
 lang: en
 nav: true
 nav_order: 1
+description: "Peer-reviewed research in machine learning and smart grid analytics."
 ---
 
 <!-- _pages/publications.md -->
