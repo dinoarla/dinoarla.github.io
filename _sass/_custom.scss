@@ -3358,7 +3358,7 @@ nav[data-toggle='toc'] {
     color: var(--global-theme-color);
     text-decoration: none;
     &::after {
-      content: " \2197";
+      content: " \2192";
     }
     &:hover {
       text-decoration: underline;
@@ -3734,63 +3734,28 @@ nav[data-toggle='toc'] {
   }
 }
 
-// ---------------------------------------------------------------------------
-// About: My book (compact row above Latest activity)
-// ---------------------------------------------------------------------------
-.ab-book {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  margin: 0.25rem 0 1.25rem;
-}
-.ab-book-cover {
-  flex: 0 0 64px;
-  display: block;
-  border-radius: 3px;
-  overflow: hidden;
-  box-shadow: 0 4px 12px color-mix(in srgb, #000 14%, transparent);
-  transition: transform 0.2s ease;
-}
-.ab-book-cover:hover {
-  transform: translateY(-2px) rotate(-1.5deg);
-}
-.ab-book-cover img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 2 / 3;
-  object-fit: cover;
-}
-.ab-book-body {
-  min-width: 0;
-}
-.ab-book-title {
-  font-weight: 600;
-  line-height: 1.35;
-  color: var(--global-text-color);
-}
-.ab-book-meta {
-  font-size: 0.85rem;
-  color: var(--global-text-color-light);
-  margin-top: 0.2rem;
-}
-.ab-book-links {
-  margin-top: 0.4rem;
-  font-size: 0.9rem;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.1rem;
-}
-.ab-book-links a {
-  color: var(--global-theme-color);
-}
-@media (max-width: 575px) {
-  .ab-book {
-    align-items: flex-start;
+// About: My book card (same card as /books/)
+.bookshelf.ab-mybook {
+  margin: 1.5rem 0;
+  article.bk-mine {
+    margin: 0;
   }
-  .ab-book-cover {
-    flex-basis: 56px;
+  .bk-mine-shelf {
+    display: inline-block;
+    margin-left: 1.1rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--global-theme-color);
+    text-decoration: none;
+    vertical-align: middle;
+    &:hover {
+      text-decoration: underline;
+    }
   }
-  .ab-book-title {
-    font-size: 0.95rem;
+  @media (max-width: 767.98px) {
+    .bk-mine-shelf {
+      display: block;
+      margin: 0.7rem 0 0;
+    }
   }
 }

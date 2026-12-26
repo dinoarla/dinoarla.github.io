@@ -75,33 +75,11 @@ layout: default
     {% endif %}
 
     <!-- My book -->
-    {% assign my_book = site.data.books | where: 'shelf', 'mine' | first %}
-    {% if my_book %}
-      <h2>
-        <a href="{{ '/books/' | relative_url }}" style="color: inherit"
-          ><b>{% if page.lang == 'id' %}Buku Saya{% else %}My Book{% endif %}</b></a
-        >
-      </h2>
-      <div class="ab-book">
-        <a class="ab-book-cover" href="{{ my_book.url }}" target="_blank" rel="noopener">
-          <img src="{{ my_book.cover | prepend: '/assets/img/books/' | relative_url }}" alt="{{ my_book.title }}" loading="lazy">
-        </a>
-        <div class="ab-book-body">
-          <div class="ab-book-title">{{ my_book.title }}</div>
-          <div class="ab-book-meta">
-            Co-author · {{ my_book.publisher }} · {{ my_book.year }}
-          </div>
-          <div class="ab-book-links">
-            <a href="{{ my_book.url }}" target="_blank" rel="noopener"
-              >{% if page.lang == 'id' %}Dapatkan e-book{% else %}Get the e-book{% endif %}</a
-            >
-            <a href="{{ '/books/' | relative_url }}">{% if page.lang == 'id' %}Rak buku{% else %}Bookshelf{% endif %} →</a>
-          </div>
-        </div>
-      </div>
+    <div class="bookshelf ab-mybook">
+      {% include my_book_card.liquid shelf_link=true %}
+    </div>
 
-      <hr>
-    {% endif %}
+    <hr>
 
     <!-- Latest activity -->
     {% if site.announcements.enabled %}

@@ -38,20 +38,7 @@ shelves:
   </header>
 
   <div class="bookshelf" id="books-container">
-    {% assign mine = site.data.books | where: 'shelf', 'mine' %}
-    {% for b in mine %}
-    <article class="bk-mine">
-      <a class="bk-cover" href="{{ b.url }}" target="_blank" rel="noopener"><img src="{{ '/assets/img/books/' | append: b.cover | relative_url }}" alt="Cover of {{ b.title | escape }}" width="360" height="540"></a>
-      <div class="bk-mine-body">
-        <p class="bk-mine-kicker">My book &middot; {{ b.year }}</p>
-        <h2>{{ b.title }}</h2>
-        <p class="bk-author">{{ b.author }}</p>
-        <p class="bk-sum">{{ b.summary }}</p>
-        <p class="bk-meta">{{ b.publisher }} &middot; {{ b.pages }} pages &middot; ISBN {{ b.isbn }}</p>
-        <a class="bk-mine-cta" href="{{ b.url }}" target="_blank" rel="noopener">Get the e-book &rarr;</a>
-      </div>
-    </article>
-    {% endfor %}
+    {% include my_book_card.liquid %}
     {% for s in page.shelves %}
       {% assign shelf_books = site.data.books | where: 'shelf', s.key %}
       {% if shelf_books.size > 0 %}

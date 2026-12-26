@@ -1,0 +1,17 @@
+{% assign mine = site.data.books | where: 'shelf', 'mine' %}
+{% for b in mine %}
+  <article class="bk-mine">
+    <a class="bk-cover" href="{{ b.url }}" target="_blank" rel="noopener"><img src="{{ '/assets/img/books/' | append: b.cover | relative_url }}" alt="Cover of {{ b.title | escape }}" width="360" height="540" loading="lazy"></a>
+    <div class="bk-mine-body">
+      <p class="bk-mine-kicker">{% if page.lang == 'id' %}Buku saya{% else %}My book{% endif %} &middot; {{ b.year }}</p>
+      <h2>{{ b.title }}</h2>
+      <p class="bk-author">{{ b.author }}</p>
+      <p class="bk-sum">{{ b.summary }}</p>
+      <p class="bk-meta">{{ b.publisher }} &middot; {{ b.pages }} {% if page.lang == 'id' %}halaman{% else %}pages{% endif %} &middot; ISBN {{ b.isbn }}</p>
+      <a class="bk-mine-cta" href="{{ b.url }}" target="_blank" rel="noopener">{% if page.lang == 'id' %}Dapatkan e-book{% else %}Get the e-book{% endif %} &rarr;</a>
+      {% if include.shelf_link %}
+        <a class="bk-mine-shelf" href="{{ '/books/' | relative_url }}">{% if page.lang == 'id' %}Lihat rak buku saya{% else %}See my bookshelf{% endif %} &rarr;</a>
+      {% endif %}
+    </div>
+  </article>
+{% endfor %}
