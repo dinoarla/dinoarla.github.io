@@ -3,6 +3,7 @@ og_image: https://dinoarla.com/assets/img/og/publications.jpg
 layout: default
 permalink: /publications/
 title: Publications
+title_id: Publikasi
 lang: en
 nav: true
 nav_order: 1

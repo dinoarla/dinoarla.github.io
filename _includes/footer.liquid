@@ -4,12 +4,18 @@
       Copyright {{ site.time | date: '%Y' }} &copy; 
       {{ site.first_name }}
       {{ site.middle_name }}
-      {{ site.last_name }}. {{ site.footer_text }}
+      {{ site.last_name }}. {% if page.lang == 'id' %}Dibangun dengan <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> dan tema <a href="https://github.com/alshedivat/al-folio">al-folio</a>.{% else %}{{ site.footer_text }}{% endif %}
       {% if site.impressum_path %}
         <a href="{{ site.url }}{{ site.baseurl }}{{ site.impressum_path }}">Impressum</a>.
       {% endif %}
       {% if site.last_updated %}
-        Last updated: {{ 'now' | date: '%B %d, %Y' }}.
+        {% if page.lang == 'id' %}
+          {%- assign bulan = 'Januari,Februari,Maret,April,Mei,Juni,Juli,Agustus,September,Oktober,November,Desember' | split: ',' -%}
+          {%- assign m = 'now' | date: '%-m' | minus: 1 -%}
+          Terakhir diperbarui: {{ 'now' | date: '%-d' }} {{ bulan[m] }} {{ 'now' | date: '%Y' }}.
+        {%- else -%}
+          Last updated: {{ 'now' | date: '%B %d, %Y' }}.
+        {%- endif %}
       {% endif %}
     </div>
   </footer>
@@ -27,12 +33,18 @@
       Copyright {{ site.time | date: '%Y' }} &copy; 
       {{ site.first_name }}
       {{ site.middle_name }}
-      {{ site.last_name }}. {{ site.footer_text }}
+      {{ site.last_name }}. {% if page.lang == 'id' %}Dibangun dengan <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> dan tema <a href="https://github.com/alshedivat/al-folio">al-folio</a>.{% else %}{{ site.footer_text }}{% endif %}
       {% if site.impressum_path %}
         <a href="{{ site.url }}{{ site.baseurl }}{{ site.impressum_path }}">Impressum</a>.
       {% endif %}
       {% if site.last_updated %}
-        Last updated: {{ 'now' | date: '%B %d, %Y' }}.
+        {% if page.lang == 'id' %}
+          {%- assign bulan = 'Januari,Februari,Maret,April,Mei,Juni,Juli,Agustus,September,Oktober,November,Desember' | split: ',' -%}
+          {%- assign m = 'now' | date: '%-m' | minus: 1 -%}
+          Terakhir diperbarui: {{ 'now' | date: '%-d' }} {{ bulan[m] }} {{ 'now' | date: '%Y' }}.
+        {%- else -%}
+          Last updated: {{ 'now' | date: '%B %d, %Y' }}.
+        {%- endif %}
       {% endif %}
     </div>
   </footer>

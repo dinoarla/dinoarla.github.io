@@ -22,7 +22,15 @@
               <li class="act act-{{ act_kind }}" data-kind="{{ act_kind }}">
                 <span class="act-ico" aria-hidden="true"></span>
                 <div class="act-main">
-                  <time class="act-date" datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%b %d' }}</time>
+                  <time class="act-date" datetime="{{ item.date | date: '%Y-%m-%d' }}">
+                    {%- if page.lang == 'id' -%}
+                      {%- assign bln = 'Jan,Feb,Mar,Apr,Mei,Jun,Jul,Agu,Sep,Okt,Nov,Des' | split: ',' -%}
+                      {%- assign mi = item.date | date: '%-m' | minus: 1 -%}
+                      {{ item.date | date: '%d' }} {{ bln[mi] }}
+                    {%- else -%}
+                      {{ item.date | date: '%b %d' }}
+                    {%- endif -%}
+                  </time>
                   <div class="act-body">
                     {% if item.inline %}
                       {{ item.content | remove: '<p>' | remove: '</p>' | emojify }}

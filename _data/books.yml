@@ -12,6 +12,7 @@
   isbn: "978-623-8227-97-6"
   url: "https://henbuk.com/inovasi-sistem-pengukuran-kualitas-udara-terintegrasi-solar-power-system-berbasis-internet-of-things-iot-literasi-nusantara-1"
   summary: "A portable, solar-powered instrument that measures air quality and streams the readings in real time over the internet to a website and an Android app, with a LoRa version for rural areas without mobile coverage. The book grew out of my undergraduate research, which also became a granted patent."
+  summary_id: "Alat ukur kualitas udara portabel bertenaga surya yang mengirimkan hasil pengukuran secara real time melalui internet ke situs web dan aplikasi Android, dilengkapi versi LoRa untuk daerah pedesaan tanpa sinyal seluler. Buku ini berawal dari penelitian S1 saya, yang juga telah memperoleh paten."
 
 - title: "The 4 Disciplines of Execution"
   author: "Chris McChesney, Sean Covey & Jim Huling"

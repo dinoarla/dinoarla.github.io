@@ -6,7 +6,7 @@
       <p class="bk-mine-kicker">{% if page.lang == 'id' %}Buku saya{% else %}My book{% endif %} &middot; {{ b.year }}</p>
       <h2>{{ b.title }}</h2>
       <p class="bk-author">{{ b.author }}</p>
-      <p class="bk-sum">{{ b.summary }}</p>
+      <p class="bk-sum">{% if page.lang == 'id' and b.summary_id %}{{ b.summary_id }}{% else %}{{ b.summary }}{% endif %}</p>
       <p class="bk-meta">{{ b.publisher }} &middot; {{ b.pages }} {% if page.lang == 'id' %}halaman{% else %}pages{% endif %} &middot; ISBN {{ b.isbn }}</p>
       <a class="bk-mine-cta" href="{{ b.url }}" target="_blank" rel="noopener">{% if page.lang == 'id' %}Dapatkan e-book{% else %}Get the e-book{% endif %} &rarr;</a>
       {% if include.shelf_link %}

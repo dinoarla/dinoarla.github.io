@@ -102,8 +102,13 @@
     var badgeOf = function (li) { var b = li.querySelector("abbr.badge"); return b ? b.textContent.trim() : ""; };
     var colorOf = function (li) { var b = li.querySelector("abbr.badge"); return b ? getComputedStyle(b).backgroundColor : ""; };
 
-    var counts = {}, order = [], people = {};
-    items.forEach(function (li) {
+    var counts = {}, order = [], people = {}, nReview = 0;
+    // work still under review is listed, but not counted as published
+    var published = items.filter(function (li) {
+      if (badgeOf(li) === "Under Review") { nReview++; return false; }
+      return true;
+    });
+    published.forEach(function (li) {
       var t = badgeOf(li) || "Other";
       if (!counts[t]) { counts[t] = { n: 0, c: colorOf(li) }; order.push(t); }
       counts[t].n++;
@@ -115,11 +120,12 @@
       });
     });
     var single = order.length === 1, stats = [];
-    stats.push({ n: items.length, l: single ? (order[0] === "PLN Innovation" ? "Innovations" : order[0]) : "Total works" });
+    stats.push({ n: published.length, l: single ? (order[0] === "PLN Innovation" ? "Innovations" : order[0]) : "Published works" });
     if (!single) {
       order.sort(function (a, b) { return counts[b].n - counts[a].n; });
       order.forEach(function (t) { stats.push({ n: counts[t].n, l: t, c: counts[t].c }); });
     }
+    if (nReview) stats.push({ n: nReview, l: "Under review", c: "#6b7280" });
     var nP = Object.keys(people).length;
     if (nP) stats.push({ n: nP, l: "Collaborators" });
     var ys = yearSpan(years);
