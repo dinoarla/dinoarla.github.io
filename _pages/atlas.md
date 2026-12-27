@@ -3,7 +3,7 @@ layout: default
 permalink: /atlas/
 redirect: /island/
 nav_url: /island/
-title: Energy Atlas
+title: Atlas
 nav_title: Atlas
 lang: en
 nav: true

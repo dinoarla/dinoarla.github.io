@@ -9,8 +9,6 @@ categories: career-leadership
 thumbnail: assets/img/blog/04-cikedung-squad/dino-arla-ckd-squad-03.jpg
 giscus_comments: true
 related_posts: true
-toc:
-  sidebar: left
 ---
 
 The year 2023 has been a remarkable one for the PLN Cikedung squad, a dedicated unit of the State Electricity Company of Indonesia (PLN) located in Indramayu. With the responsibility of serving over 70,000 customers, they have shown exceptional commitment and innovation in meeting the community's electricity needs.

@@ -9,8 +9,6 @@ categories: career-leadership
 thumbnail: assets/img/blog/19-speaker_pandaan/pandaan-01.jpeg
 giscus_comments: true
 related_posts: true
-toc:
-  sidebar: left
 ---
 
 Invited as a speaker at PLN Learning Centre's Knowledge Sharing Forum: "Knowledge to Impact, Toward the Global 500" — a national-level forum aimed at accelerating PLN's innovation culture and knowledge management practices. Presented strategies for transforming internal knowledge and data assets into measurable business value, drawing from hands-on experience building ML-driven systems across multiple PLN business units.

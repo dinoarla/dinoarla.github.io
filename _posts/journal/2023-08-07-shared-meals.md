@@ -9,8 +9,6 @@ categories: career-leadership
 thumbnail: assets/img/blog/11-shared-meals/dino-arla-meals-01.jpg
 giscus_comments: true
 related_posts: true
-toc:
-  sidebar: left
 ---
 
 

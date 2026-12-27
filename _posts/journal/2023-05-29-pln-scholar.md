@@ -9,8 +9,6 @@ categories: data-ai
 thumbnail: assets/img/blog/14-pln-scholar/dino-arla-pln-scholar-01.jpg
 giscus_comments: true
 related_posts: true
-toc:
-  sidebar: left
 ---
 
 In the rapidly evolving energy sector, staying ahead of the curve is essential for any organization aiming to lead the market. PLN (Perusahaan Listrik Negara), Indonesia’s state electricity company, recognizes this necessity and has established the PLN Scholar Project, a digital archive and directory of its strategic research and development endeavors. This innovative project is a collaborative effort with the PLN Division of Corporate Business and Investment, aiming to bolster PLN’s performance and support its future strategic objectives.

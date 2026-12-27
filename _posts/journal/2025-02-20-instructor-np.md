@@ -9,8 +9,6 @@ categories: career-leadership
 thumbnail: assets/img/blog/20-instructor-np/teaching-vibes-01.jpeg
 giscus_comments: true
 related_posts: true
-toc:
-  sidebar: left
 ---
 
 Conducted an innovation paper writing and presentation training for engineers at PLN Nusantara Power, Kapuas Power Generation Unit. Trained participants on structuring innovation papers, presenting technical findings effectively, and preparing submissions for PLN's national innovation competition — leveraging my experience as a multiple innovation contest winner (1st place 2022, 1st place 2024, Golden Ticket & 3rd place national LIKE 2024).

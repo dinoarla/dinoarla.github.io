@@ -3,13 +3,18 @@ layout: default
 ---
 {% assign a = page %}
 {% assign a_posts = site.posts | where: 'journal', true | where_exp: 'p', 'p.author_id == a.slug or p.author == a.name' %}
+{% assign a_first = a.name | split: ' ' | first %}
+{% assign a_topics = '' | split: '' %}
+{% for p in a_posts -%}
+  {%- assign a_topics = a_topics | push: p.categories.first -%}
+{%- endfor %}
+{% assign a_topics = a_topics | uniq %}
+{% assign a_since = a_posts | last %}
 <div class="post atl-author">
-  <header class="atl-author-head">
-    {% include author_avatar.liquid a=a size=112 %}
-    <div>
-      <p class="header-eyebrow">
-        Energy Atlas Journal · {% if a.slug == 'dino-arla' %}Editor{% else %}Contributor{% endif %}
-      </p>
+  <header class="atl-profile">
+    {% include author_avatar.liquid a=a size=128 %}
+    <div class="atl-profile-text">
+      <p class="atl-profile-eyebrow">Energy Atlas Journal</p>
       <h1>{{ a.name }}</h1>
       {% if a.role %}
         <p class="atl-author-role">{{ a.role }}</p>
@@ -21,18 +26,38 @@ layout: default
           {{- a.location }}
         </p>
       {% endif %}
-      <p class="atl-author-links">
-        {% if a.linkedin %}
-          <a href="{{ a.linkedin }}" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i> LinkedIn</a>
-        {% endif %}
-        {% if a.website %}
-          <a href="{{ a.website }}" target="_blank" rel="noopener"><i class="fa-solid fa-globe"></i> Website</a>
-        {% endif %}
-      </p>
+      {% if a.linkedin or a.website %}
+        <p class="atl-author-links">
+          {% if a.linkedin -%}
+            <a class="atl-btn is-ghost" href="{{ a.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>
+          {%- endif %}
+          {% if a.website -%}
+            <a class="atl-btn is-ghost" href="{{ a.website }}" target="_blank" rel="noopener">Website</a>
+          {%- endif %}
+        </p>
+      {% endif %}
     </div>
   </header>
 
-  <div class="atl-author-bio">{{ content }}</div>
+  <div class="atl-profile-body">
+    <div class="atl-author-bio">{{ content }}</div>
+    <dl class="atl-facts">
+      <div>
+        <dt>Articles</dt>
+        <dd>{{ a_posts.size }}</dd>
+      </div>
+      <div>
+        <dt>Topics</dt>
+        <dd>{{ a_topics.size }}</dd>
+      </div>
+      {% if a_since %}
+        <div>
+          <dt>Writing since</dt>
+          <dd>{{ a_since.date | date: '%Y' }}</dd>
+        </div>
+      {% endif %}
+    </dl>
+  </div>
 
   {% if a.expertise.size > 0 %}
     <p class="atl-chips">
@@ -42,22 +67,32 @@ layout: default
     </p>
   {% endif %}
 
-  <h2 class="atl-sec-title">
-    {{ a_posts.size }}
-    {% if a_posts.size == 1 %}article{% else %}articles{% endif %} by {{ a.name | split: ' ' | first }}
-  </h2>
-  <ul class="atl-list">
-    {% for post in a_posts %}
-      <li>
-        <a href="{{ post.url | relative_url }}">
-          <span class="atl-list-date">{{ post.date | date: '%b %Y' }}</span>
-          <span class="atl-list-title">{{ post.title }}</span>
+  <h2 class="atl-sec-title">Articles by {{ a_first }}</h2>
+  {% if a_posts.size > 0 %}
+    <div class="atl-articles">
+      {% for post in a_posts %}
+        {% assign p_topic = site.data.topics | where: 'slug', post.categories.first | first %}
+        <a class="atl-article" href="{{ post.url | relative_url }}">
+          <span class="atl-article-cover">
+            {% if post.thumbnail %}
+              <img src="{{ post.thumbnail | relative_url }}" alt="" loading="lazy">
+            {% else %}
+              <span class="jr-cover-mark"
+                >Energy Atlas<br>
+                Journal</span
+              >
+            {% endif %}
+          </span>
+          <span class="atl-article-body">
+            <span class="atl-article-kicker">{{ p_topic.name | default: 'Journal' }} · {{ post.date | date: '%b %Y' }}</span>
+            <span class="atl-article-title">{{ post.title }}</span>
+          </span>
         </a>
-      </li>
-    {% else %}
-      <li class="atl-empty">First article coming soon.</li>
-    {% endfor %}
-  </ul>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="atl-empty">First article coming soon.</p>
+  {% endif %}
 
   <p class="atl-back">
     <a href="{{ '/journal/authors/' | relative_url }}">&larr; All writers</a>

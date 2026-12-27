@@ -9,8 +9,6 @@ categories: career-leadership
 thumbnail: assets/img/blog/08-companion-pln/dino-arla-companion-03.jpg
 giscus_comments: true
 related_posts: true
-toc:
-  sidebar: left
 ---
 
 In the ever-evolving world of power generation, a group of young, spirited individuals embarked on a journey that would not only shape their careers but also their personal lives. These companions from PLN (Perusahaan Listrik Negara), Indonesia's state electricity company, have grown together professionally and personally, transitioning from being fresh graduates to seasoned professionals, and now, loving husbands and proud fathers.

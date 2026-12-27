@@ -7,63 +7,37 @@
 
 <div class="jr" id="journal">
   <section class="jr-hero">
-    <div class="jr-hero-text">
-      <p class="jr-eyebrow">
-        Energy Atlas Journal
-        <span class="jr-open">
-          {%- if is_id %}Terbuka untuk publik &amp; kolaborasi{% else %}Open to everyone &amp; collaborators{% endif -%}
-        </span>
-      </p>
-      <h1>
-        {% if is_id -%}
-          Ilmu praktis tentang energi, ditulis oleh mereka yang mengerjakannya.
-        {%- else -%}
-          Practical knowledge on energy, written by the people who do the work.
-        {%- endif %}
-      </h1>
-      <p class="jr-lead">
-        {% if is_id -%}
-          Kelistrikan, pembangkitan, statistik, data, dan transisi energi: dijelaskan dengan jelas oleh para insinyur, peneliti, dan sahabat dari
-          lapangan.
-        {%- else -%}
-          Electricity, generation, statistics, data and the energy transition, explained clearly by engineers, researchers and friends from the field.
-        {%- endif %}
-      </p>
-      <p class="jr-hero-cta">
-        <a class="atl-btn" href="{{ '/journal/write/' | prepend: px | relative_url }}">
-          <i class="fa-solid fa-pen-nib"></i>
-          {% if is_id %}Menulis bersama{% else %}Write with us{% endif %}
-        </a>
-        <a class="atl-btn is-ghost" href="{{ '/journal/authors/' | relative_url }}">
-          {%- if is_id %}Kenali para penulis{% else %}Meet the writers{% endif -%}
-        </a>
-      </p>
-    </div>
-    <div class="jr-hero-side">
-      <div class="jr-stat">
-        <strong>{{ articles.size }}</strong
-        ><span>
-          {%- if is_id %}artikel{% else %}articles{% endif -%}
-        </span>
-      </div>
-      <div class="jr-stat">
-        <strong>{{ writers.size }}</strong
-        ><span>
-          {%- if is_id %}penulis{% else %}writers{% endif -%}
-        </span>
-      </div>
-      <div class="jr-stat">
-        <strong>{{ site.data.topics.size }}</strong
-        ><span>
-          {%- if is_id %}topik{% else %}topics{% endif -%}
-        </span>
-      </div>
-      <a class="jr-stack" href="{{ '/journal/authors/' | relative_url }}" aria-label="Writers">
-        {% for a in writers limit: 7 -%}
-          {%- include author_avatar.liquid a=a size=38 -%}
-        {%- endfor %}
+    <p class="jr-eyebrow">Energy Atlas Journal</p>
+    <h1>
+      {% if is_id -%}
+        Ilmu praktis tentang energi, ditulis oleh mereka yang mengerjakannya.
+      {%- else -%}
+        Practical knowledge on energy, written by the people who do the work.
+      {%- endif %}
+    </h1>
+    <p class="jr-lead">
+      {% if is_id -%}
+        Kelistrikan, pembangkitan, statistik, data, dan transisi energi, dijelaskan dengan jelas oleh para insinyur, peneliti, dan sahabat dari
+        lapangan. Terbuka untuk siapa saja yang ingin membaca atau ikut menulis.
+      {%- else -%}
+        Electricity, generation, statistics, data and the energy transition, explained clearly by engineers, researchers and friends from the field.
+        Open to anyone who wants to read or write.
+      {%- endif %}
+    </p>
+    <p class="jr-hero-cta">
+      <a class="atl-btn" href="{{ '/journal/write/' | prepend: px | relative_url }}">
+        {%- if is_id %}Menulis bersama{% else %}Write with us{% endif -%}
       </a>
-    </div>
+      <a class="atl-btn is-ghost" href="{{ '/journal/authors/' | relative_url }}">
+        {%- if is_id %}Kenali para penulis{% else %}Meet the writers{% endif -%}
+      </a>
+      <span class="jr-stats">
+        {{ articles.size }}
+        {% if is_id %}artikel{% else %}articles{% endif %} · {{ writers.size }}
+        {% if is_id %}penulis{% elsif writers.size == 1 %}writer{% else %}writers{% endif %} · {{ site.data.topics.size }}
+        {% if is_id %}topik{% else %}topics{% endif %}
+      </span>
+    </p>
   </section>
 
   <nav class="jr-topics" aria-label="Topics">
@@ -74,7 +48,6 @@
     {% for t in site.data.topics %}
       {% assign t_n = articles | where_exp: 'p', 'p.categories contains t.slug' | size %}
       <button type="button" class="jr-topic" data-topic="{{ t.slug }}">
-        <i class="fa-solid {{ t.icon }}"></i>
         {% if is_id %}{{ t.name_id }}{% else %}{{ t.name }}{% endif %}
         <span>{{ t_n }}</span>
       </button>
@@ -104,7 +77,10 @@
           {% if post.thumbnail %}
             <img src="{{ post.thumbnail | relative_url }}" alt="" loading="lazy">
           {% else %}
-            <i class="fa-solid {{ p_topic.icon | default: 'fa-bolt' }}"></i>
+            <span class="jr-cover-mark"
+              >Energy Atlas<br>
+              Journal</span
+            >
           {% endif %}
         </span>
         <span class="jr-body">

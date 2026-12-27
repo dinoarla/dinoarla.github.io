@@ -9,8 +9,6 @@ categories: grid-distribution
 thumbnail: assets/img/blog/06-ckd-yanbung/dino-arla-ckd-yanbung-03.jpg
 giscus_comments: true
 related_posts: true
-toc:
-  sidebar: left
 ---
 
 ## Introduction

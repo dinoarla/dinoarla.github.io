@@ -9,8 +9,6 @@ categories: grid-distribution
 thumbnail: assets/img/blog/07-ckd-p2tl/dino-arla-ckd-p2tl-08.jpg
 giscus_comments: true
 related_posts: true
-toc:
-  sidebar: left
 ---
 
 In the quaint district of Cikedung, a remarkable team of dedicated individuals is making a significant difference in the community. Led by the dynamic Dino Arla, who serves as the Commander of Energy Transactions, the PLN Cikedung Electricity Usage Enforcement Team works tirelessly to ensure that electricity usage in the area is both efficient and fair. But beyond their professional commitments, there exists a strong sense of camaraderie and togetherness among the team members that sets them apart.

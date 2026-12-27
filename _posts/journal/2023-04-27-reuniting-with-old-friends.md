@@ -9,8 +9,6 @@ categories: field-stories
 thumbnail: assets/img/blog/02-reuniting-old-friends/dino-arla-reuniting-old-friends-2023-01.jpg
 giscus_comments: true
 related_posts: true
-toc:
-  sidebar: left
 ---
 
 ## Introduction

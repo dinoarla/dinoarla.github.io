@@ -9,8 +9,6 @@ categories: field-stories
 thumbnail: assets/img/blog/13-independence-day/dino-arla-independence-day-01.jpg
 giscus_comments: true
 related_posts: true
-toc:
-  sidebar: left
 ---
 
 As the red and white flags flutter proudly across our archipelago, we come together to celebrate the 78th Independence Day of the Republic of Indonesia. This year, our theme is "Terus Melaju Untuk Indonesia Maju," which translates to "Advancing Together Towards a Progressive Nation." This theme not only reflects our collective aspiration to drive Indonesia forward but also echoes the relentless efforts of all Indonesians in contributing to the nation's progress.

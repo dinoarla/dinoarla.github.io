@@ -9,8 +9,6 @@ categories: energy-transition
 thumbnail: assets/img/blog/12-solar-power/dino-arla-solar-01.jpg
 giscus_comments: true
 related_posts: true
-toc:
-  sidebar: left
 ---
 
 In recent years, the push towards sustainable and renewable energy sources has been increasingly evident across the globe. More organizations are recognizing the importance of reducing their carbon footprints and are implementing green technology in their infrastructure. One such example can be seen in the innovative initiative of the GAIA Kubu Raya Mall in West Kalimantan, Indonesia, where they have installed Solar Power Systems on the roof of their parking area.

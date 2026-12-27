@@ -9,8 +9,6 @@ categories: data-ai
 thumbnail: assets/img/blog/15-pln-scholar-2/dino-arla-pln-scholar-2-06.jpg
 giscus_comments: true
 related_posts: true
-toc:
-  sidebar: left
 ---
 
 ## Introduction
