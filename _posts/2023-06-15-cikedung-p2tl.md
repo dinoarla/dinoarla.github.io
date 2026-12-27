@@ -6,7 +6,7 @@ author: Dino Arla
 description: Led by the dynamic Dino Arla, who serves as the Commander of Energy Transactions, the PLN Cikedung Electricity Usage Enforcement Team works tirelessly to ensure that electricity usage in the area is both efficient and fair.
 tags: cikedung indramayu acceleraterenewableenergy
 categories: pln
-thumbnail: assets/img/blog/07-ckd-p2tl/dino-arla-ckd-p2tl-08.png
+thumbnail: assets/img/blog/07-ckd-p2tl/dino-arla-ckd-p2tl-08.jpg
 giscus_comments: true
 related_posts: true
 toc:
@@ -17,16 +17,16 @@ In the quaint district of Cikedung, a remarkable team of dedicated individuals i
 
 <div class="row mt-3">
     <div class="col-sm mt-3 mt-md-0">
-        {% include figure.liquid loading="eager" path="assets/img/blog/07-ckd-p2tl/dino-arla-ckd-p2tl-08.png" class="img-fluid rounded z-depth-1" zoomable=true %}
+        {% include figure.liquid loading="eager" path="assets/img/blog/07-ckd-p2tl/dino-arla-ckd-p2tl-08.jpg" class="img-fluid rounded z-depth-1" zoomable=true %}
     </div>
 </div>
 
 <div class="row mt-3">
     <div class="col-sm mt-3 mt-md-0">
-        {% include figure.liquid loading="eager" path="assets/img/blog/07-ckd-p2tl/dino-arla-ckd-p2tl-02.png" class="img-fluid rounded z-depth-1" zoomable=true %}
+        {% include figure.liquid loading="eager" path="assets/img/blog/07-ckd-p2tl/dino-arla-ckd-p2tl-02.jpg" class="img-fluid rounded z-depth-1" zoomable=true %}
     </div>
     <div class="col-sm mt-3 mt-md-0">
-        {% include figure.liquid loading="eager" path="assets/img/blog/07-ckd-p2tl/dino-arla-ckd-p2tl-04.png" class="img-fluid rounded z-depth-1" zoomable=true %}
+        {% include figure.liquid loading="eager" path="assets/img/blog/07-ckd-p2tl/dino-arla-ckd-p2tl-04.jpg" class="img-fluid rounded z-depth-1" zoomable=true %}
     </div>
 </div>
 <div class="caption">
@@ -47,10 +47,10 @@ The job of ensuring proper electricity usage is not without its challenges. Unde
 
 <div class="row mt-3">
     <div class="col-sm mt-3 mt-md-0">
-        {% include figure.liquid loading="eager" path="assets/img/blog/07-ckd-p2tl/dino-arla-ckd-p2tl-01.png" class="img-fluid rounded z-depth-1" zoomable=true %}
+        {% include figure.liquid loading="eager" path="assets/img/blog/07-ckd-p2tl/dino-arla-ckd-p2tl-01.jpg" class="img-fluid rounded z-depth-1" zoomable=true %}
     </div>
     <div class="col-sm mt-3 mt-md-0">
-        {% include figure.liquid loading="eager" path="assets/img/blog/07-ckd-p2tl/dino-arla-ckd-p2tl-03.png" class="img-fluid rounded z-depth-1" zoomable=true %}
+        {% include figure.liquid loading="eager" path="assets/img/blog/07-ckd-p2tl/dino-arla-ckd-p2tl-03.jpg" class="img-fluid rounded z-depth-1" zoomable=true %}
     </div>
    
 </div>
@@ -68,13 +68,13 @@ The togetherness of the PLN Cikedung Electricity Usage Enforcement Team, led by 
 
 <div class="row mt-3">
     <div class="col-sm mt-3 mt-md-0">
-        {% include figure.liquid loading="eager" path="assets/img/blog/07-ckd-p2tl/dino-arla-ckd-p2tl-05.png" class="img-fluid rounded z-depth-1" zoomable=true %}
+        {% include figure.liquid loading="eager" path="assets/img/blog/07-ckd-p2tl/dino-arla-ckd-p2tl-05.jpg" class="img-fluid rounded z-depth-1" zoomable=true %}
     </div>
     <div class="col-sm mt-3 mt-md-0">
-        {% include figure.liquid loading="eager" path="assets/img/blog/07-ckd-p2tl/dino-arla-ckd-p2tl-06.png" class="img-fluid rounded z-depth-1" zoomable=true %}
+        {% include figure.liquid loading="eager" path="assets/img/blog/07-ckd-p2tl/dino-arla-ckd-p2tl-06.jpg" class="img-fluid rounded z-depth-1" zoomable=true %}
     </div>
    <div class="col-sm mt-3 mt-md-0">
-        {% include figure.liquid loading="eager" path="assets/img/blog/07-ckd-p2tl/dino-arla-ckd-p2tl-07.png" class="img-fluid rounded z-depth-1" zoomable=true %}
+        {% include figure.liquid loading="eager" path="assets/img/blog/07-ckd-p2tl/dino-arla-ckd-p2tl-07.jpg" class="img-fluid rounded z-depth-1" zoomable=true %}
     </div>
 </div>
 <div class="caption">

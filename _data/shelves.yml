@@ -1,0 +1,31 @@
+# Bookshelf shelves, in display order. Books point here via `shelf: <key>` in books.yml.
+- key: leadership
+  label: Leadership & Change
+  label_id: Kepemimpinan & Perubahan
+  short: Leadership
+  short_id: Kepemimpinan
+  color: "#2563eb"
+- key: technology
+  label: Technology & Data
+  label_id: Teknologi & Data
+  short: Technology
+  short_id: Teknologi
+  color: "#0d9488"
+- key: money
+  label: Money & Business
+  label_id: Keuangan & Bisnis
+  short: Business
+  short_id: Bisnis
+  color: "#d97706"
+- key: thinking
+  label: Thinking & Communication
+  label_id: Berpikir & Komunikasi
+  short: Thinking
+  short_id: Berpikir
+  color: "#7c3aed"
+- key: history
+  label: History & Ideas
+  label_id: Sejarah & Gagasan
+  short: History
+  short_id: Sejarah
+  color: "#b45309"

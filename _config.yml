@@ -17,7 +17,7 @@ lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: favicon.png # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
 
 url: https://dinoarla.com # the base hostname & protocol for your site
-baseurl:  # the subpath of your site, e.g. /blog/. Leave blank for root
+baseurl: # the subpath of your site, e.g. /blog/. Leave blank for root
 last_updated: true # set to true if you want to display last updated in the footer
 impressum_path: # set to path to include impressum link in the footer, use the same path as permalink in a page, helps to conform with EU GDPR
 back_to_top: true # set to false to disable the back to top button
@@ -85,7 +85,7 @@ bing_site_verification: E82A9581AA92D82B729A4A542F24EA7C
 # -----------------------------------------------------------------------------
 
 blog_name: Dino Notes # blog_name will be displayed in your blog page
-blog_description: Reflections on research, teaching, and applied machine learning in energy systems. 
+blog_description: Reflections on research, teaching, and applied machine learning in energy systems.
 lsi: false # produce an index for related posts
 
 # Pagination
@@ -175,23 +175,16 @@ kramdown:
 include: ["_pages"]
 exclude:
   - bin/
-  - CONTRIBUTING.md
-  - CUSTOMIZE.md
-  - Dockerfile
-  - docker-compose.yml
-  - docker-compose-slim.yml
-  - FAQ.md
   - Gemfile
   - Gemfile.lock
-  - INSTALL.md
   - LICENSE
-  - lighthouse_results/
+  - node_modules/
   - package.json
   - package-lock.json
-  - _pages/about_einstein.md
   - purgecss.config.js
   - README.md
-  - readme_preview/
+  - requirements.txt
+  - scripts/
   - vendor
 keep_files:
   - CNAME

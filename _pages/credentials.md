@@ -15,4 +15,5 @@ children:
   - title: Certifications
     permalink: /certifications/
     title_id: Sertifikasi
+    permalink_id: /id/certifications/
 ---

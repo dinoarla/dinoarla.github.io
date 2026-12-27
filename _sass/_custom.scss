@@ -38,7 +38,6 @@ html[data-theme="dark"] .navbar {
   box-shadow: 0 1px 0 color-mix(in srgb, #fff 6%, transparent);
 }
 
-
 // Section headings on about page
 .post h2 {
   font-size: 1.45rem;
@@ -97,9 +96,13 @@ html[data-theme="dark"] .navbar {
   padding: 0.3rem 0.65rem !important;
   border-radius: 6px;
   text-decoration: none !important;
-  transition: background 0.18s ease, color 0.18s ease !important;
+  transition:
+    background 0.18s ease,
+    color 0.18s ease !important;
 
-  &::after { display: none !important; }
+  &::after {
+    display: none !important;
+  }
 
   &:hover {
     background: color-mix(in srgb, var(--global-theme-color) 8%, transparent);
@@ -122,7 +125,9 @@ html[data-theme="dark"] .navbar {
 .toggle-container button {
   padding: 0.3rem 0.45rem !important;
   border-radius: 6px;
-  transition: background 0.18s ease, color 0.18s ease !important;
+  transition:
+    background 0.18s ease,
+    color 0.18s ease !important;
 
   &:hover {
     background: color-mix(in srgb, var(--global-theme-color) 8%, transparent);
@@ -183,7 +188,7 @@ html[data-theme="dark"] .navbar {
   .selected-pub-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.0) 55%);
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0) 55%);
     display: flex;
     align-items: flex-end;
     padding: 0.65rem 0.7rem;
@@ -232,7 +237,7 @@ html[data-theme="dark"] .navbar {
     margin: 0 0 0.55rem;
 
     &::before {
-      content: '';
+      content: "";
       display: inline-block;
       width: 18px;
       height: 2px;
@@ -278,7 +283,9 @@ html[data-theme="dark"] .navbar {
 .grid .card.hoverable {
   position: relative;
   overflow: hidden;
-  transition: box-shadow 0.3s ease, transform 0.3s ease;
+  transition:
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
 
   img.card-img-top,
   picture img {
@@ -288,7 +295,7 @@ html[data-theme="dark"] .navbar {
   }
 
   &::before {
-    content: '';
+    content: "";
     position: absolute;
     inset: 0;
     background: var(--global-theme-color);
@@ -364,9 +371,15 @@ html[data-theme="dark"] .navbar {
   }
 
   @keyframes now-pulse {
-    0%   { box-shadow: 0 0 0 0 rgba(0, 171, 55, 0.6); }
-    65%  { box-shadow: 0 0 0 7px rgba(0, 171, 55, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(0, 171, 55, 0); }
+    0% {
+      box-shadow: 0 0 0 0 rgba(0, 171, 55, 0.6);
+    }
+    65% {
+      box-shadow: 0 0 0 7px rgba(0, 171, 55, 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(0, 171, 55, 0);
+    }
   }
 }
 
@@ -406,7 +419,9 @@ html[data-theme="dark"] .navbar {
       font-size: 0.78rem;
       font-weight: 500;
       border: 1px solid currentColor;
-      transition: background 0.2s ease, color 0.2s ease;
+      transition:
+        background 0.2s ease,
+        color 0.2s ease;
       cursor: default;
 
       &:hover {
@@ -466,7 +481,9 @@ html[data-theme="dark"] .navbar {
       border: 1px solid var(--global-divider-color);
       border-radius: 10px;
       overflow: hidden;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
 
       &:hover {
         transform: translateY(-4px);
@@ -889,7 +906,15 @@ a.talk-item {
   top: 72px;
 }
 
-nav[data-toggle='toc'] {
+// on phones the sidebar stacks above the content and its sticky list
+// overlaps the page title, so leave it out there
+@media (max-width: 575.98px) {
+  #toc-sidebar {
+    display: none;
+  }
+}
+
+nav[data-toggle="toc"] {
   .nav > li > a {
     color: var(--global-text-color-light);
   }
@@ -972,7 +997,9 @@ nav[data-toggle='toc'] {
   }
 
   // Hide bullet separators
-  p { display: none !important; }
+  p {
+    display: none !important;
+  }
 
   // Style the li itself as the pill so it wraps both the icon and link text
   li {
@@ -986,7 +1013,9 @@ nav[data-toggle='toc'] {
     font-weight: 500;
     border: 1px solid var(--global-theme-color);
     color: var(--global-theme-color) !important;
-    transition: background 0.2s, color 0.2s;
+    transition:
+      background 0.2s,
+      color 0.2s;
     cursor: pointer;
 
     i {
@@ -1004,7 +1033,10 @@ nav[data-toggle='toc'] {
       background: var(--global-theme-color);
       color: #fff !important;
 
-      i, a { color: #fff !important; }
+      i,
+      a {
+        color: #fff !important;
+      }
     }
   }
 }
@@ -1031,7 +1063,9 @@ nav[data-toggle='toc'] {
   border: 1px solid var(--global-divider-color);
   color: var(--global-text-color-light) !important;
   text-decoration: none !important;
-  transition: border-color 0.2s, color 0.2s;
+  transition:
+    border-color 0.2s,
+    color 0.2s;
 
   &:hover {
     border-color: var(--global-theme-color);
@@ -1046,9 +1080,7 @@ nav[data-toggle='toc'] {
   inset: 0;
   z-index: 9990;
   // Use site background — adapts to light/dark mode automatically
-  background:
-    radial-gradient(ellipse 80% 40% at 50% -5%, rgba(0, 118, 223, 0.06) 0%, transparent 100%),
-    var(--global-bg-color);
+  background: radial-gradient(ellipse 80% 40% at 50% -5%, rgba(0, 118, 223, 0.06) 0%, transparent 100%), var(--global-bg-color);
   overflow-x: hidden;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
@@ -1058,11 +1090,13 @@ nav[data-toggle='toc'] {
   opacity: 0;
   pointer-events: none;
   transform: translateY(-10px);
-  transition: opacity 0.3s ease, transform 0.3s ease;
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
 
   // 2px gradient accent line at the top edge
   &::before {
-    content: '';
+    content: "";
     position: absolute;
     top: 0;
     left: 0;
@@ -1075,7 +1109,7 @@ nav[data-toggle='toc'] {
 
   // Faint "DA" monogram watermark — bottom-right
   &::after {
-    content: 'DA';
+    content: "DA";
     position: absolute;
     right: -0.06em;
     bottom: 1%;
@@ -1168,13 +1202,19 @@ nav[data-toggle='toc'] {
   border-bottom: 1px solid var(--global-divider-color);
   opacity: 0;
   transform: translateX(-8px);
-  transition: color 0.22s ease, border-color 0.22s ease;
+  transition:
+    color 0.22s ease,
+    border-color 0.22s ease;
 
   // Staggered entrance once the overlay opens
   .is-open & {
     opacity: 1;
     transform: translateX(0);
-    transition: color 0.22s ease, border-color 0.22s ease, opacity 0.35s ease, transform 0.35s ease;
+    transition:
+      color 0.22s ease,
+      border-color 0.22s ease,
+      opacity 0.35s ease,
+      transform 0.35s ease;
 
     @for $i from 1 through 12 {
       &:nth-child(#{$i}) {
@@ -1185,12 +1225,14 @@ nav[data-toggle='toc'] {
 
   // Arrow glyph that slides in on hover/active
   &::after {
-    content: '\2192';
+    content: "\2192";
     font-size: 0.68em;
     opacity: 0;
     flex-shrink: 0;
     transform: translateX(-6px);
-    transition: opacity 0.2s ease, transform 0.2s ease;
+    transition:
+      opacity 0.2s ease,
+      transform 0.2s ease;
   }
 
   &:last-of-type {
@@ -1268,7 +1310,9 @@ nav[data-toggle='toc'] {
   text-decoration: none !important;
   padding: 0.5rem 0 0.5rem 1.1rem;
   border-bottom: 1px solid var(--global-divider-color);
-  transition: color 0.22s ease, border-color 0.22s ease;
+  transition:
+    color 0.22s ease,
+    border-color 0.22s ease;
 
   &:last-of-type {
     border-bottom: none;
@@ -1324,7 +1368,7 @@ nav[data-toggle='toc'] {
   position: relative;
 
   &::before {
-    content: '';
+    content: "";
     position: absolute;
     left: 0;
     top: 50%;
@@ -1346,7 +1390,10 @@ nav[data-toggle='toc'] {
   border-radius: 4px;
   border: 1px solid transparent;
   line-height: 1;
-  transition: color 0.18s, border-color 0.18s, background 0.18s;
+  transition:
+    color 0.18s,
+    border-color 0.18s,
+    background 0.18s;
 
   &.lang-btn-active {
     color: var(--global-theme-color) !important;
@@ -1360,7 +1407,9 @@ nav[data-toggle='toc'] {
   }
 }
 
-.lang-divider { display: none; }
+.lang-divider {
+  display: none;
+}
 
 // Mobile overlay language switcher
 .mobile-lang-switcher {
@@ -1381,7 +1430,9 @@ nav[data-toggle='toc'] {
   border-radius: 4px;
   border: 1px solid var(--global-divider-color);
   line-height: 1;
-  transition: color 0.2s, border-color 0.2s;
+  transition:
+    color 0.2s,
+    border-color 0.2s;
 
   &.mobile-lang-active {
     color: var(--global-theme-color) !important;
@@ -1410,7 +1461,9 @@ nav[data-toggle='toc'] {
   background-color: var(--global-card-bg-color);
   text-decoration: none;
   color: var(--global-text-color);
-  transition: border-color 0.2s, transform 0.2s;
+  transition:
+    border-color 0.2s,
+    transform 0.2s;
 
   &:hover {
     border-color: var(--global-theme-color);
@@ -1442,7 +1495,6 @@ nav[data-toggle='toc'] {
   }
 }
 
-
 /* Energy Atlas card on the About page */
 .atlas-card {
   display: flex;
@@ -1454,7 +1506,9 @@ nav[data-toggle='toc'] {
   color: var(--global-text-color) !important;
   background: var(--global-card-bg-color, var(--global-bg-color));
   box-shadow: 0 4px 18px rgba(10, 60, 100, 0.08);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 
   &:hover {
     transform: translateY(-2px);
@@ -1535,7 +1589,7 @@ nav[data-toggle='toc'] {
 .pfx .pfx-stats {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 2.25rem;
+  gap: 0.6rem 1.6rem;
 }
 .pfx .pfx-stat {
   display: flex;
@@ -1634,7 +1688,12 @@ nav[data-toggle='toc'] {
     padding: 0.9rem 0.9rem 0.6rem;
     border-radius: 12px;
     border: 1px solid transparent;
-    transition: background 0.25s, border-color 0.25s, box-shadow 0.25s, transform 0.25s, opacity 0.6s;
+    transition:
+      background 0.25s,
+      border-color 0.25s,
+      box-shadow 0.25s,
+      transform 0.25s,
+      opacity 0.6s;
     &::before {
       // tap-off line from the feeder
       content: "";
@@ -1925,11 +1984,24 @@ nav[data-toggle='toc'] {
     padding: 0.65rem 0.9rem;
     border-radius: 12px;
     border: 1px solid transparent;
-    transition: background 0.25s, border-color 0.25s, box-shadow 0.25s, transform 0.25s, opacity 0.6s;
-    &.act-training { --k: var(--act-training); }
-    &.act-talk { --k: var(--act-talk); }
-    &.act-paper { --k: var(--act-paper); }
-    &.act-award { --k: var(--act-award); }
+    transition:
+      background 0.25s,
+      border-color 0.25s,
+      box-shadow 0.25s,
+      transform 0.25s,
+      opacity 0.6s;
+    &.act-training {
+      --k: var(--act-training);
+    }
+    &.act-talk {
+      --k: var(--act-talk);
+    }
+    &.act-paper {
+      --k: var(--act-paper);
+    }
+    &.act-award {
+      --k: var(--act-award);
+    }
 
     &::before {
       content: "";
@@ -1995,10 +2067,18 @@ nav[data-toggle='toc'] {
       content: "\f024";
     }
   }
-  .act-training .act-ico::before { content: "\f19d"; }
-  .act-talk .act-ico::before { content: "\f130"; }
-  .act-paper .act-ico::before { content: "\f15c"; }
-  .act-award .act-ico::before { content: "\f091"; }
+  .act-training .act-ico::before {
+    content: "\f19d";
+  }
+  .act-talk .act-ico::before {
+    content: "\f130";
+  }
+  .act-paper .act-ico::before {
+    content: "\f15c";
+  }
+  .act-award .act-ico::before {
+    content: "\f091";
+  }
 
   .act-main {
     min-width: 0;
@@ -2064,7 +2144,6 @@ nav[data-toggle='toc'] {
 // ─── Projects page (assets/js/pub-fx.js → .proj-fx) ─────────────────────────
 
 .proj-fx {
-
   .proj-chips {
     position: sticky;
     top: 56px;
@@ -2172,7 +2251,10 @@ nav[data-toggle='toc'] {
     overflow: hidden;
     border: 1px solid var(--global-divider-color) !important;
     box-shadow: none !important;
-    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    transition:
+      transform 0.3s,
+      box-shadow 0.3s,
+      border-color 0.3s;
     figure {
       margin: 0;
       overflow: hidden;
@@ -2305,7 +2387,12 @@ nav[data-toggle='toc'] {
     margin-bottom: 0.6rem;
     border-radius: 16px;
     border: 1px solid transparent;
-    transition: background 0.25s, border-color 0.25s, box-shadow 0.25s, transform 0.25s, opacity 0.6s;
+    transition:
+      background 0.25s,
+      border-color 0.25s,
+      box-shadow 0.25s,
+      transform 0.25s,
+      opacity 0.6s;
     &:hover {
       background: var(--global-card-bg-color);
       border-color: var(--global-divider-color);
@@ -2407,7 +2494,9 @@ nav[data-toggle='toc'] {
       text-align: center;
       padding: 0.55rem 0.9rem;
       background: transparent;
-      transition: background 0.2s, color 0.2s;
+      transition:
+        background 0.2s,
+        color 0.2s;
       &:hover {
         background: var(--global-card-bg-color);
         color: var(--global-theme-color);
@@ -3505,11 +3594,17 @@ nav[data-toggle='toc'] {
     padding: 1.5rem 1.75rem;
     border-radius: 16px;
     border: 1px solid color-mix(in srgb, var(--global-theme-color) 30%, var(--global-divider-color));
-    background: linear-gradient(135deg, color-mix(in srgb, var(--global-theme-color) 9%, var(--global-card-bg-color)), var(--global-card-bg-color) 70%);
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--global-theme-color) 9%, var(--global-card-bg-color)),
+      var(--global-card-bg-color) 70%
+    );
     .bk-cover {
       display: block;
       transform: rotate(-3deg);
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12), 0 14px 30px rgba(0, 0, 0, 0.2);
+      box-shadow:
+        0 2px 4px rgba(0, 0, 0, 0.12),
+        0 14px 30px rgba(0, 0, 0, 0.2);
       &:hover {
         transform: rotate(0deg) translateY(-3px);
       }
@@ -3552,7 +3647,9 @@ nav[data-toggle='toc'] {
       font-size: 0.85rem;
       font-weight: 600;
       text-decoration: none;
-      transition: transform 0.2s, box-shadow 0.2s;
+      transition:
+        transform 0.2s,
+        box-shadow 0.2s;
       &:hover {
         transform: translateY(-1px);
         box-shadow: 0 6px 16px color-mix(in srgb, var(--global-theme-color) 40%, transparent);
@@ -3599,7 +3696,10 @@ nav[data-toggle='toc'] {
     border: 1px solid var(--global-divider-color);
     border-radius: 12px;
     background: var(--global-card-bg-color);
-    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+    transition:
+      transform 0.25s,
+      box-shadow 0.25s,
+      border-color 0.25s;
     &:hover {
       transform: translateY(-2px);
       border-color: color-mix(in srgb, var(--c) 45%, var(--global-divider-color));
@@ -3615,7 +3715,9 @@ nav[data-toggle='toc'] {
     &.pfx-hide.pfx-in {
       opacity: 1;
       transform: none;
-      transition: opacity 0.5s, transform 0.5s;
+      transition:
+        opacity 0.5s,
+        transform 0.5s;
     }
     &.proj-pop {
       animation: proj-pop 0.45s both cubic-bezier(0.2, 0.7, 0.3, 1);
@@ -3628,13 +3730,21 @@ nav[data-toggle='toc'] {
     border-radius: 2px 5px 5px 2px;
     overflow: hidden;
     background: var(--global-divider-color);
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 6px 14px rgba(0, 0, 0, 0.14);
+    box-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.12),
+      0 6px 14px rgba(0, 0, 0, 0.14);
     transition: transform 0.3s;
     &::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, rgba(0, 0, 0, 0.18) 0, rgba(0, 0, 0, 0) 6%, color-mix(in srgb, #fff 14%, transparent) 8%, rgba(0, 0, 0, 0) 12%);
+      background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.18) 0,
+        rgba(0, 0, 0, 0) 6%,
+        color-mix(in srgb, #fff 14%, transparent) 8%,
+        rgba(0, 0, 0, 0) 12%
+      );
       pointer-events: none;
     }
     img {
@@ -3757,5 +3867,103 @@ nav[data-toggle='toc'] {
       display: block;
       margin: 0.7rem 0 0;
     }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Single post: meta line, "Keep reading" cards, back link
+// ---------------------------------------------------------------------------
+.post .post-meta {
+  font-size: 0.88rem;
+  color: var(--global-text-color-light);
+  .post-meta-dot {
+    margin: 0 0.35rem;
+    opacity: 0.6;
+  }
+}
+.post-next {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--global-divider-color);
+}
+.post .post-next-h {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 0 0 1rem;
+}
+.post-next-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+a.post-next-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--global-card-bg-color);
+  color: var(--global-text-color);
+  text-decoration: none;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+  &:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--global-theme-color) 45%, var(--global-divider-color));
+    box-shadow: 0 10px 24px color-mix(in srgb, #000 10%, transparent);
+    text-decoration: none;
+  }
+}
+.post-next-img {
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+  }
+}
+a.post-next-card:hover .post-next-img img {
+  transform: scale(1.04);
+}
+.post-next-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.8rem 0.95rem 1rem;
+}
+.post-next-eyebrow {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--global-theme-color);
+}
+.post-next-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.post-back {
+  margin: 1.5rem 0 0;
+  font-size: 0.9rem;
+  a {
+    color: var(--global-theme-color);
+  }
+}
+@media (max-width: 767.98px) {
+  .post-next-grid {
+    grid-template-columns: 1fr;
+  }
+  a.post-next-card {
+    flex-direction: row;
+  }
+  .post-next-img {
+    flex: 0 0 120px;
+    aspect-ratio: auto;
   }
 }

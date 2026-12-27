@@ -6,7 +6,7 @@ author: Dino Arla
 description: With deadlines looming and endless tasks on our to-do lists, maintaining a high level of energy and motivation can be a real challenge. However, there’s one simple habit that can make a significant difference, starting your day with a nutritious breakfast. Here’s why having breakfast is essential for staying motivated at work.
 tags: personal
 categories: family
-thumbnail: assets/img/blog/09-breakfast/dino-arla-breakfast-01.png
+thumbnail: assets/img/blog/09-breakfast/dino-arla-breakfast-01.jpg
 giscus_comments: true
 related_posts: true
 toc:
@@ -17,10 +17,10 @@ In our fast-paced world, work often takes precedence over everything else in our
 
 <div class="row mt-3">
     <div class="col-sm mt-3 mt-md-0">
-        {% include figure.liquid loading="eager" path="assets/img/blog/09-breakfast/dino-arla-breakfast-01.png" class="img-fluid rounded z-depth-1" zoomable=true %}
+        {% include figure.liquid loading="eager" path="assets/img/blog/09-breakfast/dino-arla-breakfast-01.jpg" class="img-fluid rounded z-depth-1" zoomable=true %}
     </div>
     <div class="col-sm mt-3 mt-md-0">
-        {% include figure.liquid loading="eager" path="assets/img/blog/09-breakfast/dino-arla-breakfast-02.png" class="img-fluid rounded z-depth-1" zoomable=true %}
+        {% include figure.liquid loading="eager" path="assets/img/blog/09-breakfast/dino-arla-breakfast-02.jpg" class="img-fluid rounded z-depth-1" zoomable=true %}
     </div>
 </div>
 <div class="caption">

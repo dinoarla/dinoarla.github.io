@@ -6,7 +6,7 @@ author: Dino Arla
 description: The year 2023 has been a remarkable one for the PLN Cikedung squad, a dedicated unit of the State Electricity Company of Indonesia (PLN) located in Indramayu. With the responsibility of serving over 70,000 customers, they have shown exceptional commitment and innovation in meeting the community's electricity needs.
 tags: cikedung indramayu acceleraterenewableenergy
 categories: pln
-thumbnail: assets/img/blog/04-cikedung-squad/dino-arla-ckd-squad-03.png
+thumbnail: assets/img/blog/04-cikedung-squad/dino-arla-ckd-squad-03.jpg
 giscus_comments: true
 related_posts: true
 toc:
@@ -17,7 +17,7 @@ The year 2023 has been a remarkable one for the PLN Cikedung squad, a dedicated 
 
 <div class="row mt-3">
     <div class="col-sm mt-3 mt-md-0">
-        {% include figure.liquid loading="eager" path="assets/img/blog/04-cikedung-squad/dino-arla-ckd-squad-01.png" class="img-fluid rounded z-depth-1" zoomable=true %}
+        {% include figure.liquid loading="eager" path="assets/img/blog/04-cikedung-squad/dino-arla-ckd-squad-01.jpg" class="img-fluid rounded z-depth-1" zoomable=true %}
     </div>
 </div>
 <div class="caption">
@@ -46,10 +46,10 @@ Despite facing challenges such as infrastructure demands and increasing energy c
 
 <div class="row mt-3">
     <div class="col-sm mt-3 mt-md-0">
-        {% include figure.liquid loading="eager" path="assets/img/blog/04-cikedung-squad/dino-arla-ckd-squad-02.png" class="img-fluid rounded z-depth-1" zoomable=true %}
+        {% include figure.liquid loading="eager" path="assets/img/blog/04-cikedung-squad/dino-arla-ckd-squad-02.jpg" class="img-fluid rounded z-depth-1" zoomable=true %}
     </div>
     <div class="col-sm mt-3 mt-md-0">
-        {% include figure.liquid loading="eager" path="assets/img/blog/04-cikedung-squad/dino-arla-ckd-squad-03.png" class="img-fluid rounded z-depth-1" zoomable=true %}
+        {% include figure.liquid loading="eager" path="assets/img/blog/04-cikedung-squad/dino-arla-ckd-squad-03.jpg" class="img-fluid rounded z-depth-1" zoomable=true %}
     </div>
 </div>
 <div class="caption">

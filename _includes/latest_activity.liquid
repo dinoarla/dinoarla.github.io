@@ -1,3 +1,4 @@
+{%- if page.lang == 'id' -%}{%- assign lp = '/id' -%}{%- else -%}{%- assign lp = '' -%}{%- endif -%}
 <div class="latest-activity-list act-timeline act-mini" id="act-mini">
   {% if site.news != blank %}
     {% assign shown_items = site.news | sort: 'date' | reverse %}
@@ -26,14 +27,19 @@
                     {%- if page.lang == 'id' -%}
                       {%- assign bln = 'Jan,Feb,Mar,Apr,Mei,Jun,Jul,Agu,Sep,Okt,Nov,Des' | split: ',' -%}
                       {%- assign mi = item.date | date: '%-m' | minus: 1 -%}
-                      {{ item.date | date: '%d' }} {{ bln[mi] }}
+                      {{ item.date | date: '%d' }}
+                      {{ bln[mi] }}
                     {%- else -%}
                       {{ item.date | date: '%b %d' }}
                     {%- endif -%}
                   </time>
                   <div class="act-body">
                     {% if item.inline %}
-                      {{ item.content | remove: '<p>' | remove: '</p>' | emojify }}
+                      {% if page.lang == 'id' and item.text_id %}
+                        {{ item.text_id | markdownify | remove: '<p>' | remove: '</p>' | emojify }}
+                      {% else %}
+                        {{ item.content | remove: '<p>' | remove: '</p>' | emojify }}
+                      {% endif %}
                     {% else %}
                       <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
                     {% endif %}
@@ -59,9 +65,9 @@
 
     <div class="notes-footer">
       {% if page.lang == 'id' %}
-        <a href="/news/" class="notes-view-all">Lihat semua aktivitas &rarr;</a>
+        <a href="/id/news/" class="notes-view-all">Lihat semua aktivitas &rarr;</a>
       {% else %}
-        <a href="{{ '/news/' | relative_url }}" class="notes-view-all">View all activity &rarr;</a>
+        <a href="{{ lp | append: '/news/' | relative_url }}" class="notes-view-all">View all activity &rarr;</a>
       {% endif %}
     </div>
   {% else %}

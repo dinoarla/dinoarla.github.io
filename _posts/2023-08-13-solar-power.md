@@ -6,7 +6,7 @@ author: Dino Arla
 description: One such example can be seen in the innovative initiative of the GAIA Kubu Raya Mall in West Kalimantan, Indonesia, where they have installed Solar Power Systems on the roof of their parking area.
 tags: personal
 categories: energy-system
-thumbnail: assets/img/blog/12-solar-power/dino-arla-solar-01.png
+thumbnail: assets/img/blog/12-solar-power/dino-arla-solar-01.jpg
 giscus_comments: true
 related_posts: true
 toc:
@@ -17,10 +17,10 @@ In recent years, the push towards sustainable and renewable energy sources has b
 
 <div class="row mt-3">
     <div class="col-sm mt-3 mt-md-0">
-        {% include figure.liquid loading="eager" path="assets/img/blog/12-solar-power/dino-arla-solar-01.png" class="img-fluid rounded z-depth-1" zoomable=true %}
+        {% include figure.liquid loading="eager" path="assets/img/blog/12-solar-power/dino-arla-solar-01.jpg" class="img-fluid rounded z-depth-1" zoomable=true %}
     </div>
     <div class="col-sm mt-3 mt-md-0">
-        {% include figure.liquid loading="eager" path="assets/img/blog/12-solar-power/dino-arla-solar-02.png" class="img-fluid rounded z-depth-1" zoomable=true %}
+        {% include figure.liquid loading="eager" path="assets/img/blog/12-solar-power/dino-arla-solar-02.jpg" class="img-fluid rounded z-depth-1" zoomable=true %}
     </div>
 </div>
 <div class="caption">
@@ -44,7 +44,7 @@ While the implementation of solar panels poses some challenges, such as the init
 
 <div class="row mt-3">
     <div class="col-sm mt-3 mt-md-0">
-        {% include figure.liquid loading="eager" path="assets/img/blog/12-solar-power/dino-arla-solar-03.png" class="img-fluid rounded z-depth-1" zoomable=true %}
+        {% include figure.liquid loading="eager" path="assets/img/blog/12-solar-power/dino-arla-solar-03.jpg" class="img-fluid rounded z-depth-1" zoomable=true %}
     </div>
 </div>
 <div class="caption">

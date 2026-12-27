@@ -1,9 +1,10 @@
+{%- if page.lang == 'id' -%}{%- assign lp = '/id' -%}{%- else -%}{%- assign lp = '' -%}{%- endif -%}
 <div class="latest-talks-list">
   {% if site.data.videos != blank %}
     {% assign talks = site.data.videos | sort: 'date' | reverse %}
     {% assign lead = talks | first %}
     <div class="talks-feature">
-      <a class="talk-lead" href="{{ '/videos/' | relative_url }}#{{ lead.slug }}">
+      <a class="talk-lead" href="{{ lp | append: '/videos/' | relative_url }}#{{ lead.slug }}">
         <span class="talk-lead-media">
           <img
             src="https://img.youtube.com/vi/{{ lead.youtube_id }}/maxresdefault.jpg"
@@ -12,19 +13,23 @@
             loading="lazy"
           >
           <span class="talk-play" aria-hidden="true"></span>
-          <span class="talk-badge">{% if page.lang == 'id' %}Terbaru{% else %}Latest{% endif %}</span>
+          <span class="talk-badge">
+            {%- if page.lang == 'id' %}Terbaru{% else %}Latest{% endif -%}
+          </span>
         </span>
         <span class="talk-lead-body">
           <span class="talk-meta">{{ lead.event }} &middot; {{ lead.date | date: '%b %Y' }}</span>
           <span class="talk-lead-title">{{ lead.title }}</span>
-          {% if lead.description %}<span class="talk-lead-desc">{{ lead.description }}</span>{% endif %}
+          {% if lead.description -%}
+            <span class="talk-lead-desc">{{ lead.description }}</span>
+          {%- endif %}
         </span>
       </a>
 
       <ol class="talk-rest">
         {% for talk in talks offset: 1 limit: 5 %}
           <li>
-            <a class="talk-item" href="{{ '/videos/' | relative_url }}#{{ talk.slug }}">
+            <a class="talk-item" href="{{ lp | append: '/videos/' | relative_url }}#{{ talk.slug }}">
               <span class="talk-thumb-wrap">
                 <img
                   class="talk-thumb"
@@ -36,7 +41,11 @@
               </span>
               <span class="talk-info">
                 <span class="talk-title">{{ talk.title }}</span>
-                {% assign yr = talk.date | date: '%Y' %}<span class="talk-event">{{ talk.event }}{% unless talk.event contains yr %} &middot; {{ yr }}{% endunless %}</span>
+                {% assign yr = talk.date | date: '%Y' -%}
+                <span class="talk-event">
+                  {{- talk.event -}}
+                  {%- unless talk.event contains yr %} &middot; {{ yr }}{% endunless -%}
+                </span>
               </span>
             </a>
           </li>
@@ -46,9 +55,9 @@
 
     <div class="talks-footer">
       {% if page.lang == 'id' %}
-        <a href="{{ '/videos/' | relative_url }}" class="talks-view-all">Lihat semua talks &rarr;</a>
+        <a href="{{ lp | append: '/videos/' | relative_url }}" class="talks-view-all">Lihat semua talks &rarr;</a>
       {% else %}
-        <a href="{{ '/videos/' | relative_url }}" class="talks-view-all">See all talks &rarr;</a>
+        <a href="{{ lp | append: '/videos/' | relative_url }}" class="talks-view-all">See all talks &rarr;</a>
       {% endif %}
     </div>
   {% else %}

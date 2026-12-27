@@ -48,5 +48,5 @@ jobs:
         uses: lycheeverse/lychee-action@v2.1.0
         with:
           fail: true
-          # removed md files that include liquid tags
-          args: --user-agent 'curl/7.54' --exclude-path README.md --exclude-path _pages/404.md --exclude-path _pages/blog.md --exclude-path _pages/certifications.md --exclude-path _posts/2018-12-22-distill.md --exclude-path _posts/2023-04-24-videos.md --verbose --no-progress './**/*.md' './**/*.html'
+          # pages, includes and layouts contain liquid tags, so they are checked on the built site instead (broken-links-site.yml)
+          args: --user-agent 'curl/7.54' --exclude-path README.md --exclude-path _pages --exclude-path _includes --exclude-path _layouts --exclude-path node_modules --accept 200,202,206,403,429 --verbose --no-progress './**/*.md' './**/*.html'

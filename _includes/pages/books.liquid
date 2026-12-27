@@ -1,0 +1,67 @@
+{%- assign t = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
+<div class="post">
+  <header class="post-header">
+    <div class="header-bar-v2">
+      <p class="header-eyebrow">{{ t.books_eyebrow }}</p>
+      <h1>{{ t.books_title }}</h1>
+      <h2>{{ t.books_lead }}</h2>
+    </div>
+  </header>
+
+  <div class="bookshelf" id="books-container">
+    {% include my_book_card.liquid %}
+    {% for s in site.data.shelves %}
+      {%- if page.lang == 'id' -%}
+        {%- assign s_label = s.label_id -%}
+        {%- assign s_short = s.short_id -%}
+      {%- else -%}
+        {%- assign s_label = s.label -%}
+        {%- assign s_short = s.short -%}
+      {%- endif %}
+      {% assign shelf_books = site.data.books | where: 'shelf', s.key %}
+      {% if shelf_books.size > 0 %}
+        <section
+          class="bk-shelf"
+          data-cat="{{ s.key }}"
+          data-label="{{ s_label }}"
+          data-short="{{ s_short | default: s_label }}"
+          style="--c:{{ s.color }}"
+        >
+          <h2 class="bk-shelf-title">
+            {{ s_label }}
+            <span>{{ shelf_books.size }}</span>
+          </h2>
+          <div class="bk-grid">
+            {% for b in shelf_books %}
+              <article class="bk">
+                <div class="bk-cover">
+                  {% if b.cover and b.cover != '' %}
+                    <img
+                      src="{{ '/assets/img/books/' | append: b.cover | relative_url }}"
+                      alt="{{ t.cover_of }} {{ b.title | escape }}"
+                      loading="lazy"
+                      width="360"
+                      height="540"
+                    >
+                  {% else %}
+                    <div class="bk-typeset" aria-hidden="true">
+                      <span class="bk-t">{{ b.title | split: ':' | first | split: '(' | first }}</span>
+                      <span class="bk-a">{{ b.author | split: ' & ' | first | split: ',' | first }}</span>
+                    </div>
+                  {% endif %}
+                </div>
+                <div class="bk-body">
+                  <h3>{{ b.title }}</h3>
+                  <p class="bk-author">{{ b.author }}</p>
+                  <p class="bk-sum">{{ b.summary }}</p>
+                </div>
+              </article>
+            {% endfor %}
+          </div>
+        </section>
+      {% endif %}
+    {% endfor %}
+  </div>
+</div>
+
+<script src="{{ '/assets/js/pub-fx.js' | relative_url }}" defer></script>

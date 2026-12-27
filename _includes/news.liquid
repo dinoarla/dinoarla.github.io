@@ -1,3 +1,5 @@
+{%- assign bulan = 'Januari,Februari,Maret,April,Mei,Juni,Juli,Agustus,September,Oktober,November,Desember' | split: ',' -%}
+{%- assign bln = 'Jan,Feb,Mar,Apr,Mei,Jun,Jul,Agu,Sep,Okt,Nov,Des' | split: ',' -%}
 <div class="news act-timeline" id="act-container">
   {% if site.news != blank %}
     {% assign news = site.news | sort: 'date' | reverse %}
@@ -40,7 +42,12 @@
           {% if item_month_key == month_key %}
             {% assign month_count = month_count | plus: 1 %}
             {% if month_label == '' %}
-              {% assign month_label = item.date | date: '%B %Y' %}
+              {% if page.lang == 'id' %}
+                {% assign mi = item.date | date: '%-m' | minus: 1 %}
+                {% assign month_label = bulan[mi] | append: ' ' | append: year_key %}
+              {% else %}
+                {% assign month_label = item.date | date: '%B %Y' %}
+              {% endif %}
             {% endif %}
           {% endif %}
         {% endfor %}
@@ -55,10 +62,23 @@
               <li class="act act-{{ act_kind }}" data-kind="{{ act_kind }}">
                 <span class="act-ico" aria-hidden="true"></span>
                 <div class="act-main">
-                  <time class="act-date" datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%b %d, %Y' }}</time>
+                  <time class="act-date" datetime="{{ item.date | date: '%Y-%m-%d' }}">
+                    {%- if page.lang == 'id' -%}
+                      {%- assign mi = item.date | date: '%-m' | minus: 1 -%}
+                      {{ item.date | date: '%d' }}
+                      {{ bln[mi] }}
+                      {{ item.date | date: '%Y' }}
+                    {%- else -%}
+                      {{ item.date | date: '%b %d, %Y' }}
+                    {%- endif -%}
+                  </time>
                   <div class="act-body">
                     {% if item.inline %}
-                      {{ item.content | remove: '<p>' | remove: '</p>' | emojify }}
+                      {% if page.lang == 'id' and item.text_id %}
+                        {{ item.text_id | markdownify | remove: '<p>' | remove: '</p>' | emojify }}
+                      {% else %}
+                        {{ item.content | remove: '<p>' | remove: '</p>' | emojify }}
+                      {% endif %}
                     {% else %}
                       <a class="news-title" href="{{ item.url | relative_url }}">{{ item.title }}</a>
                     {% endif %}
@@ -71,6 +91,8 @@
       {% endfor %}
     {% endfor %}
   {% else %}
-    <p>No news so far...</p>
+    <p>
+      {% if page.lang == 'id' %}Belum ada aktivitas.{% else %}No news so far...{% endif %}
+    </p>
   {% endif %}
 </div>

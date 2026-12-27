@@ -6,7 +6,7 @@ author: Dino Arla
 description: Today, we’re taking a closer look at the Tim Pelayanan Penyambungan or Service Connection Team in PLN Cikedung, a dedicated unit that has been making significant strides in improving customer experience and satisfaction.
 tags: cikedung indramayu acceleraterenewableenergy
 categories: pln
-thumbnail: assets/img/blog/06-ckd-yanbung/dino-arla-ckd-yanbung-03.png
+thumbnail: assets/img/blog/06-ckd-yanbung/dino-arla-ckd-yanbung-03.jpg
 giscus_comments: true
 related_posts: true
 toc:
@@ -19,10 +19,10 @@ The utility sector is a crucial backbone of modern society, providing essential 
 
 <div class="row mt-3">
     <div class="col-sm mt-3 mt-md-0">
-        {% include figure.liquid loading="eager" path="assets/img/blog/06-ckd-yanbung/dino-arla-ckd-yanbung-01.png" class="img-fluid rounded z-depth-1" zoomable=true %}
+        {% include figure.liquid loading="eager" path="assets/img/blog/06-ckd-yanbung/dino-arla-ckd-yanbung-01.jpg" class="img-fluid rounded z-depth-1" zoomable=true %}
     </div>
     <div class="col-sm mt-3 mt-md-0">
-        {% include figure.liquid loading="eager" path="assets/img/blog/06-ckd-yanbung/dino-arla-ckd-yanbung-02.png" class="img-fluid rounded z-depth-1" zoomable=true %}
+        {% include figure.liquid loading="eager" path="assets/img/blog/06-ckd-yanbung/dino-arla-ckd-yanbung-02.jpg" class="img-fluid rounded z-depth-1" zoomable=true %}
     </div>
 </div>
 <div class="caption">
@@ -52,7 +52,7 @@ Like any service-oriented team, the PLN Cikedung Service Connection Team faces c
 
 <div class="row mt-3">
     <div class="col-sm mt-3 mt-md-0">
-        {% include figure.liquid loading="eager" path="assets/img/blog/06-ckd-yanbung/dino-arla-ckd-yanbung-03.png" class="img-fluid rounded z-depth-1" zoomable=true %}
+        {% include figure.liquid loading="eager" path="assets/img/blog/06-ckd-yanbung/dino-arla-ckd-yanbung-03.jpg" class="img-fluid rounded z-depth-1" zoomable=true %}
     </div>
 </div>
 <div class="caption">

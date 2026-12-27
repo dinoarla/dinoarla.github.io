@@ -1,0 +1,96 @@
+# Interface text for pages that exist in English and Indonesian.
+# Used as: {% assign t = site.data.i18n[page.lang] | default: site.data.i18n.en %} … {{ t.key }}
+en:
+  months_short: Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec
+  # talks
+  talks_eyebrow: Media
+  talks_title: Talks & Presentations
+  talks_lead: Recordings of talks, presentations, and other appearances.
+  latest: Latest
+  watch_youtube: Watch on YouTube
+  play: Play
+  # books
+  books_eyebrow: Library
+  books_title: Bookshelf
+  books_lead: Books I have read, each with a short summary.
+  cover_of: Cover of
+  # certifications
+  cert_eyebrow: Professional Training and Certification
+  cert_title: Certifications
+  cert_lead: certifications and training credentials from PT PLN (Persero), professional certification bodies, and online learning platforms.
+  perfect_score: Perfect score
+  grade_a: Grade A
+  view_certificate: View certificate
+  # contact
+  ct_eyebrow: Get in touch
+  ct_title: Contact
+  ct_lead: Book a time to meet, send me an email, or find me across the other things I run.
+  ct_email_best: Email is best
+  ct_write: Write an email
+  ct_copy: Copy address
+  ct_based: Based in West Java, Indonesia
+  ct_topics: Happy to talk about
+  ct_topic_1: Electricity theft detection
+  ct_topic_2: Energy forecasting
+  ct_topic_3: Machine learning for utilities
+  ct_topic_4: Research collaboration
+  ct_linkedin: Work & updates
+  ct_scholar: Publications & citations
+  ct_rg: Papers & preprints
+  ct_github: Code & experiments
+  ct_youtube: Talks & videos
+  ct_book: Book a time
+  ct_book_h: Pick a slot that works for you
+  ct_step_1: Choose a date
+  ct_step_2: Pick a time
+  ct_step_3: Get an invite
+  ct_run: Things I run
+  ct_cockpit: My personal dashboard
+  ct_teknopatih: AI-driven data decision company
+  ct_bannana: Mobile marketing & free link-in-bio page
+  ct_vospera: Free financial-literacy community
+id:
+  months_short: Jan,Feb,Mar,Apr,Mei,Jun,Jul,Agu,Sep,Okt,Nov,Des
+  talks_eyebrow: Media
+  talks_title: Talks & Presentasi
+  talks_lead: Rekaman talks, presentasi, dan penampilan lainnya.
+  latest: Terbaru
+  watch_youtube: Tonton di YouTube
+  play: Putar
+  books_eyebrow: Perpustakaan
+  books_title: Rak Buku
+  books_lead: Buku yang sudah saya baca, masing-masing dengan ringkasan singkat.
+  cover_of: Sampul
+  cert_eyebrow: Pelatihan dan Sertifikasi Profesional
+  cert_title: Sertifikasi
+  cert_lead: sertifikasi dan kredensial pelatihan dari PT PLN (Persero), lembaga sertifikasi profesi, dan platform belajar daring.
+  perfect_score: Nilai sempurna
+  grade_a: Nilai A
+  view_certificate: Lihat sertifikat
+  ct_eyebrow: Hubungi saya
+  ct_title: Kontak
+  ct_lead: Jadwalkan pertemuan, kirim email, atau temukan saya di berbagai hal yang saya jalankan.
+  ct_email_best: Paling cepat lewat email
+  ct_write: Tulis email
+  ct_copy: Salin alamat
+  ct_based: Berdomisili di Jawa Barat, Indonesia
+  ct_topics: Senang berdiskusi tentang
+  ct_topic_1: Deteksi pencurian listrik
+  ct_topic_2: Prakiraan energi
+  ct_topic_3: Machine learning untuk utilitas
+  ct_topic_4: Kolaborasi riset
+  ct_linkedin: Pekerjaan & kabar
+  ct_scholar: Publikasi & sitasi
+  ct_rg: Makalah & preprint
+  ct_github: Kode & eksperimen
+  ct_youtube: Talks & video
+  ct_book: Jadwalkan waktu
+  ct_book_h: Pilih jadwal yang cocok untuk Anda
+  ct_step_1: Pilih tanggal
+  ct_step_2: Pilih jam
+  ct_step_3: Terima undangan
+  ct_run: Yang saya jalankan
+  ct_cockpit: Dasbor pribadi saya
+  ct_teknopatih: Perusahaan keputusan data berbasis AI
+  ct_bannana: Pemasaran mobile & halaman link-in-bio gratis
+  ct_vospera: Komunitas literasi keuangan gratis

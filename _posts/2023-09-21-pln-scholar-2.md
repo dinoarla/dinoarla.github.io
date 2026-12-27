@@ -6,7 +6,7 @@ author: Dino Arla
 description: In this second installment of our blog series on the PLN Scholar Project, we delve deeper into the ongoing collaboration with PLN's Division of Corporate Business and Investment. Notably, Dino, a key figure in this endeavor, has been invited back to PLN's headquarters in South Jakarta to further the initiative.
 tags: pln knowledge-sharing
 categories: pln
-thumbnail: assets/img/blog/15-pln-scholar-2/dino-arla-pln-scholar-2-06.png
+thumbnail: assets/img/blog/15-pln-scholar-2/dino-arla-pln-scholar-2-06.jpg
 giscus_comments: true
 related_posts: true
 toc:
@@ -19,10 +19,10 @@ The PLN Scholar Project has been making waves in the academic and energy sectors
 
 <div class="row mt-3">
     <div class="col-sm mt-3 mt-md-0">
-        {% include figure.liquid loading="eager" path="assets/img/blog/15-pln-scholar-2/dino-arla-pln-scholar-2-01.png" class="img-fluid rounded z-depth-1" zoomable=true %}
+        {% include figure.liquid loading="eager" path="assets/img/blog/15-pln-scholar-2/dino-arla-pln-scholar-2-01.jpg" class="img-fluid rounded z-depth-1" zoomable=true %}
     </div>
     <div class="col-sm mt-3 mt-md-0">
-        {% include figure.liquid loading="eager" path="assets/img/blog/15-pln-scholar-2/dino-arla-pln-scholar-2-02.png" class="img-fluid rounded z-depth-1" zoomable=true %}
+        {% include figure.liquid loading="eager" path="assets/img/blog/15-pln-scholar-2/dino-arla-pln-scholar-2-02.jpg" class="img-fluid rounded z-depth-1" zoomable=true %}
     </div>
 </div>
 <div class="caption">
@@ -49,10 +49,10 @@ The continuation of the PLN Scholar Project aims to achieve several objectives:
 
 <div class="row mt-3">
     <div class="col-sm mt-3 mt-md-0">
-        {% include figure.liquid loading="eager" path="assets/img/blog/15-pln-scholar-2/dino-arla-pln-scholar-2-04.png" class="img-fluid rounded z-depth-1" zoomable=true %}
+        {% include figure.liquid loading="eager" path="assets/img/blog/15-pln-scholar-2/dino-arla-pln-scholar-2-04.jpg" class="img-fluid rounded z-depth-1" zoomable=true %}
     </div>
     <div class="col-sm mt-3 mt-md-0">
-        {% include figure.liquid loading="eager" path="assets/img/blog/15-pln-scholar-2/dino-arla-pln-scholar-2-05.png" class="img-fluid rounded z-depth-1" zoomable=true %}
+        {% include figure.liquid loading="eager" path="assets/img/blog/15-pln-scholar-2/dino-arla-pln-scholar-2-05.jpg" class="img-fluid rounded z-depth-1" zoomable=true %}
     </div>
 </div>
 <div class="caption">
@@ -65,7 +65,7 @@ The PLN Scholar Project, particularly in its second installment, continues to be
 
 <div class="row mt-3">
     <div class="col-sm mt-3 mt-md-0">
-        {% include figure.liquid loading="eager" path="assets/img/blog/15-pln-scholar-2/dino-arla-pln-scholar-2-03.png" class="img-fluid rounded z-depth-1" zoomable=true %}
+        {% include figure.liquid loading="eager" path="assets/img/blog/15-pln-scholar-2/dino-arla-pln-scholar-2-03.jpg" class="img-fluid rounded z-depth-1" zoomable=true %}
     </div>
 </div>
 <div class="caption">

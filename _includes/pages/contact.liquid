@@ -1,0 +1,131 @@
+{%- assign t = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
+<div class="post contact-page" id="contact-container">
+  <div class="header-bar-v2">
+    <p class="header-eyebrow">{{ t.ct_eyebrow }}</p>
+    <h1>{{ t.ct_title }}</h1>
+    <h2>{{ t.ct_lead }}</h2>
+  </div>
+
+  <div class="ct-hero">
+    <div class="ct-mail">
+      <span class="ct-label"><i class="fa-solid fa-envelope"></i> {{ t.ct_email_best }}</span>
+      <a class="ct-addr" href="mailto:{{ site.data.socials.email }}">{{ site.data.socials.email }}</a>
+      <div class="ct-actions">
+        <a class="ct-btn ct-primary" href="mailto:{{ site.data.socials.email }}">{{ t.ct_write }}</a>
+        <button class="ct-btn ct-copy" type="button" data-copy="{{ site.data.socials.email }}">{{ t.ct_copy }}</button>
+      </div>
+      <p class="ct-clock">
+        <span class="ct-dot" aria-hidden="true"></span>
+        <span>{{ t.ct_based }} &middot; <b id="ct-time">WIB</b> (UTC+7)</span>
+      </p>
+      <div class="ct-topics">
+        <span class="ct-topics-h">{{ t.ct_topics }}</span>
+        <span>{{ t.ct_topic_1 }}</span>
+        <span>{{ t.ct_topic_2 }}</span>
+        <span>{{ t.ct_topic_3 }}</span>
+        <span>{{ t.ct_topic_4 }}</span>
+      </div>
+    </div>
+
+    <div class="ct-profiles">
+      <a
+        class="ct-tile"
+        style="--c: #0a66c2"
+        href="https://www.linkedin.com/in/{{ site.data.socials.linkedin_username }}"
+        target="_blank"
+        rel="noopener"
+      >
+        <i class="fa-brands fa-linkedin"></i
+        ><span
+          ><b>LinkedIn</b><small>{{ t.ct_linkedin }}</small></span
+        >
+      </a>
+      <a
+        class="ct-tile"
+        style="--c: #4285f4"
+        href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}"
+        target="_blank"
+        rel="noopener"
+      >
+        <i class="ai ai-google-scholar"></i
+        ><span
+          ><b>Google Scholar</b><small>{{ t.ct_scholar }}</small></span
+        >
+      </a>
+      <a
+        class="ct-tile"
+        style="--c: #00ccbb"
+        href="https://www.researchgate.net/profile/{{ site.data.socials.research_gate_profile }}"
+        target="_blank"
+        rel="noopener"
+      >
+        <i class="ai ai-researchgate"></i
+        ><span
+          ><b>ResearchGate</b><small>{{ t.ct_rg }}</small></span
+        >
+      </a>
+      <a class="ct-tile" style="--c: #6e5494" href="https://github.com/{{ site.data.socials.github_username }}" target="_blank" rel="noopener">
+        <i class="fa-brands fa-github"></i
+        ><span
+          ><b>GitHub</b><small>{{ t.ct_github }}</small></span
+        >
+      </a>
+      <a class="ct-tile" style="--c: #ff0000" href="https://www.youtube.com/@{{ site.data.socials.youtube_id }}" target="_blank" rel="noopener">
+        <i class="fa-brands fa-youtube"></i
+        ><span
+          ><b>YouTube</b><small>{{ t.ct_youtube }}</small></span
+        >
+      </a>
+    </div>
+  </div>
+
+  <section class="ct-book">
+    <div class="ct-book-head">
+      <div>
+        <p class="ct-label"><i class="fa-solid fa-calendar-days"></i> {{ t.ct_book }}</p>
+        <h2>{{ t.ct_book_h }}</h2>
+      </div>
+      <ol class="ct-steps">
+        <li>{{ t.ct_step_1 }}</li>
+        <li>{{ t.ct_step_2 }}</li>
+        <li>{{ t.ct_step_3 }}</li>
+      </ol>
+    </div>
+    <div
+      class="calendly-inline-widget"
+      data-url="https://calendly.com/dinoarla?hide_gdpr_banner=1&primary_color=0076df"
+      style="min-width: 300px; height: 700px;"
+    ></div>
+  </section>
+  <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
+
+  <h2 class="ct-h">{{ t.ct_run }}</h2>
+  <div class="ct-apps">
+    <a class="ct-app" style="--c: #1a73e8" href="https://cockpit.dinoarla.com/" target="_blank" rel="noopener">
+      <img src="https://www.google.com/s2/favicons?sz=64&domain_url=https://cockpit.dinoarla.com" alt="" loading="lazy">
+      <span
+        ><b>Cockpit</b><small>{{ t.ct_cockpit }}</small></span
+      >
+    </a>
+    <a class="ct-app" style="--c: #0f9960" href="https://teknopatih.com/" target="_blank" rel="noopener">
+      <img src="https://www.google.com/s2/favicons?sz=64&domain_url=https://teknopatih.com" alt="" loading="lazy">
+      <span
+        ><b>TEKNOPATIH (AIT)</b><small>{{ t.ct_teknopatih }}</small></span
+      >
+    </a>
+    <a class="ct-app" style="--c: #c99a06" href="https://bannana.id/" target="_blank" rel="noopener">
+      <img src="https://www.google.com/s2/favicons?sz=64&domain_url=https://bannana.id" alt="" loading="lazy">
+      <span
+        ><b>Bannana.id</b><small>{{ t.ct_bannana }}</small></span
+      >
+    </a>
+    <a class="ct-app" style="--c: #7c5cbf" href="https://bannana.id/vospera" target="_blank" rel="noopener">
+      <img src="https://www.google.com/s2/favicons?sz=64&domain_url=https://bannana.id" alt="" loading="lazy">
+      <span
+        ><b>VOSPERA Academy</b><small>{{ t.ct_vospera }}</small></span
+      >
+    </a>
+  </div>
+</div>
+
+<script src="{{ '/assets/js/pub-fx.js' | relative_url }}" defer></script>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{ site.lang }}">
+<html lang="{{ page.lang | default: site.lang }}">
   <!-- Head -->
   <head>
     {% if page.redirect %}
@@ -32,7 +32,9 @@
               <nav
                 id="toc-sidebar"
                 class="sticky-top"
-                {% if page.toc.offset %}style="margin-top: {{ page.toc.offset }};"{% endif %}
+                {% if page.toc.offset %}
+                  style="margin-top: {{ page.toc.offset }};"
+                {% endif %}
               ></nav>
             </div>
           </div>
@@ -43,7 +45,9 @@
               <nav
                 id="toc-sidebar"
                 class="sticky-top"
-                {% if page.toc.offset %}style="margin-top: {{ page.toc.offset }};"{% endif %}
+                {% if page.toc.offset %}
+                  style="margin-top: {{ page.toc.offset }};"
+                {% endif %}
               ></nav>
             </div>
             <!-- main content area -->

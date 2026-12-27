@@ -6,7 +6,7 @@ author: Dino Arla
 description: These companions from PLN (Perusahaan Listrik Negara), Indonesia's state electricity company, have grown together professionally and personally, transitioning from being fresh graduates to seasoned professionals, and now, loving husbands and proud fathers.
 tags: personal
 categories: pln
-thumbnail: assets/img/blog/08-companion-pln/dino-arla-companion-03.png
+thumbnail: assets/img/blog/08-companion-pln/dino-arla-companion-03.jpg
 giscus_comments: true
 related_posts: true
 toc:
@@ -17,10 +17,10 @@ In the ever-evolving world of power generation, a group of young, spirited indiv
 
 <div class="row mt-3">
     <div class="col-sm mt-3 mt-md-0">
-        {% include figure.liquid loading="eager" path="assets/img/blog/08-companion-pln/dino-arla-companion-01.png" class="img-fluid rounded z-depth-1" zoomable=true %}
+        {% include figure.liquid loading="eager" path="assets/img/blog/08-companion-pln/dino-arla-companion-01.jpg" class="img-fluid rounded z-depth-1" zoomable=true %}
     </div>
     <div class="col-sm mt-3 mt-md-0">
-        {% include figure.liquid loading="eager" path="assets/img/blog/08-companion-pln/dino-arla-companion-02.png" class="img-fluid rounded z-depth-1" zoomable=true %}
+        {% include figure.liquid loading="eager" path="assets/img/blog/08-companion-pln/dino-arla-companion-02.jpg" class="img-fluid rounded z-depth-1" zoomable=true %}
     </div>
 </div>
 <div class="caption">

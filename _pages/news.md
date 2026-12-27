@@ -18,7 +18,7 @@ description: "Announcements, talks, and milestones."
     </div>
   </header>
 
-  {% include news.liquid %}
+{% include news.liquid %}
 </div>
 
 <script src="{{ '/assets/js/pub-fx.js' | relative_url }}" defer></script>

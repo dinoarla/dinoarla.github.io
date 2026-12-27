@@ -11,3 +11,12 @@ _posts/2015-10-20-math.md
 _sass/font-awesome/*.scss
 _sass/tabler-icons/*.scss
 island/**
+
+# written content: formatted by hand, Prettier would reflow prose and Liquid
+_posts/**
+_projects/**
+_drafts/**
+_news/**
+# vendored / generated
+assets/js/distillpub/**
+assets/json/resume.json

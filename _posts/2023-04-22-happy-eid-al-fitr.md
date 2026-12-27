@@ -6,7 +6,7 @@ author: Dino Arla
 description: Hari Raya Idul Fitri, also known as Eid al-Fitr, is a significant celebration for Muslims around the world. Celebrated on 1 Syawal 1444 H / April 22, 2023 M, this day marks the end of Ramadan, a holy month of fasting, prayer, and reflection
 tags: personal
 categories: family
-thumbnail: assets/img/blog/01-happy-eid/dino-arla-happy-eid-2023-02.png
+thumbnail: assets/img/blog/01-happy-eid/dino-arla-happy-eid-2023-02.jpg
 giscus_comments: true
 related_posts: true
 toc:
@@ -19,10 +19,10 @@ Hari Raya Idul Fitri, also known as Eid al-Fitr, is a significant celebration fo
 
 <div class="row mt-3">
     <div class="col-sm mt-3 mt-md-0">
-        {% include figure.liquid loading="eager" path="assets/img/blog/01-happy-eid/dino-arla-happy-eid-2023-02.png" class="img-fluid rounded z-depth-1" zoomable=true %}
+        {% include figure.liquid loading="eager" path="assets/img/blog/01-happy-eid/dino-arla-happy-eid-2023-02.jpg" class="img-fluid rounded z-depth-1" zoomable=true %}
     </div>
     <div class="col-sm mt-3 mt-md-0">
-        {% include figure.liquid loading="eager" path="assets/img/blog/01-happy-eid/dino-arla-happy-eid-2023-03.png" class="img-fluid rounded z-depth-1" zoomable=true %}
+        {% include figure.liquid loading="eager" path="assets/img/blog/01-happy-eid/dino-arla-happy-eid-2023-03.jpg" class="img-fluid rounded z-depth-1" zoomable=true %}
     </div>
 </div>
 <div class="caption">
@@ -47,7 +47,7 @@ Families prepare special meals, don new clothes, and decorate their homes to mar
 
 <div class="row mt-3">
     <div class="col-sm mt-3 mt-md-0">
-        {% include figure.liquid loading="eager" path="assets/img/blog/01-happy-eid/dino-arla-happy-eid-2023-04.png" class="img-fluid rounded z-depth-1" zoomable=true %}
+        {% include figure.liquid loading="eager" path="assets/img/blog/01-happy-eid/dino-arla-happy-eid-2023-04.jpg" class="img-fluid rounded z-depth-1" zoomable=true %}
     </div>
 </div>
 <div class="caption">
@@ -78,7 +78,7 @@ In Pontianak City, West Kalimantan, Hari Raya Idul Fitri is celebrated with grea
 
 <div class="row mt-3">
     <div class="col-sm mt-3 mt-md-0">
-        {% include figure.liquid loading="eager" path="assets/img/blog/01-happy-eid/dino-arla-happy-eid-2023-01.png" class="img-fluid rounded z-depth-1" zoomable=true %}
+        {% include figure.liquid loading="eager" path="assets/img/blog/01-happy-eid/dino-arla-happy-eid-2023-01.jpg" class="img-fluid rounded z-depth-1" zoomable=true %}
     </div>
 </div>
 <div class="caption">

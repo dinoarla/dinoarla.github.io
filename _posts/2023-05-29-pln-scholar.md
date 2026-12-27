@@ -6,7 +6,7 @@ author: Dino Arla
 description: In the rapidly evolving energy sector, staying ahead of the curve is essential for any organization aiming to lead the market. PLN (Perusahaan Listrik Negara), Indonesia’s state electricity company, recognizes this necessity and has established the PLN Scholar Project, a digital archive and directory of its strategic research and development endeavors.
 tags: pln knowledge-sharing
 categories: pln
-thumbnail: assets/img/blog/14-pln-scholar/dino-arla-pln-scholar-01.png
+thumbnail: assets/img/blog/14-pln-scholar/dino-arla-pln-scholar-01.jpg
 giscus_comments: true
 related_posts: true
 toc:
@@ -17,10 +17,10 @@ In the rapidly evolving energy sector, staying ahead of the curve is essential f
 
 <div class="row mt-3">
     <div class="col-sm mt-3 mt-md-0">
-        {% include figure.liquid loading="eager" path="assets/img/blog/14-pln-scholar/dino-arla-pln-scholar-01.png" class="img-fluid rounded z-depth-1" zoomable=true %}
+        {% include figure.liquid loading="eager" path="assets/img/blog/14-pln-scholar/dino-arla-pln-scholar-01.jpg" class="img-fluid rounded z-depth-1" zoomable=true %}
     </div>
     <div class="col-sm mt-3 mt-md-0">
-        {% include figure.liquid loading="eager" path="assets/img/blog/14-pln-scholar/dino-arla-pln-scholar-04.png" class="img-fluid rounded z-depth-1" zoomable=true %}
+        {% include figure.liquid loading="eager" path="assets/img/blog/14-pln-scholar/dino-arla-pln-scholar-04.jpg" class="img-fluid rounded z-depth-1" zoomable=true %}
     </div>
 </div>
 <div class="caption">
@@ -35,13 +35,13 @@ The collaboration with the Division of Corporate Business and Investment is pivo
 
 <div class="row mt-3">
     <div class="col-sm mt-3 mt-md-0">
-        {% include figure.liquid loading="eager" path="assets/img/blog/14-pln-scholar/dino-arla-pln-scholar-02.png" class="img-fluid rounded z-depth-1" zoomable=true %}
+        {% include figure.liquid loading="eager" path="assets/img/blog/14-pln-scholar/dino-arla-pln-scholar-02.jpg" class="img-fluid rounded z-depth-1" zoomable=true %}
     </div>
     <div class="col-sm mt-3 mt-md-0">
-        {% include figure.liquid loading="eager" path="assets/img/blog/14-pln-scholar/dino-arla-pln-scholar-03.png" class="img-fluid rounded z-depth-1" zoomable=true %}
+        {% include figure.liquid loading="eager" path="assets/img/blog/14-pln-scholar/dino-arla-pln-scholar-03.jpg" class="img-fluid rounded z-depth-1" zoomable=true %}
     </div>
     <div class="col-sm mt-3 mt-md-0">
-        {% include figure.liquid loading="eager" path="assets/img/blog/14-pln-scholar/dino-arla-pln-scholar-05.png" class="img-fluid rounded z-depth-1" zoomable=true %}
+        {% include figure.liquid loading="eager" path="assets/img/blog/14-pln-scholar/dino-arla-pln-scholar-05.jpg" class="img-fluid rounded z-depth-1" zoomable=true %}
     </div>
 </div>
 <div class="caption">
@@ -60,7 +60,7 @@ Through this strategic partnership, PLN Scholar is positioned to significantly e
 
 <div class="row mt-3">
     <div class="col-sm mt-3 mt-md-0">
-        {% include figure.liquid loading="eager" path="assets/img/blog/14-pln-scholar/dino-arla-pln-scholar-06.png" class="img-fluid rounded z-depth-1" zoomable=true %}
+        {% include figure.liquid loading="eager" path="assets/img/blog/14-pln-scholar/dino-arla-pln-scholar-06.jpg" class="img-fluid rounded z-depth-1" zoomable=true %}
     </div>
 </div>
 <div class="caption">

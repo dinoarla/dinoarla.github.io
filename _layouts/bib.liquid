@@ -215,10 +215,10 @@
         {% endif %}
       {% endif %}
       {% if entry.pdf %}
-        {% if entry.abbr == "Patent" %}
-          {% assign pdf_label = "Certificate" %}
+        {% if entry.abbr == 'Patent' %}
+          {% assign pdf_label = 'Certificate' %}
         {% else %}
-          {% assign pdf_label = "PDF" %}
+          {% assign pdf_label = 'PDF' %}
         {% endif %}
         {% if entry.pdf contains '://' %}
           <a href="{{ entry.pdf }}" class="btn btn-sm z-depth-0" role="button">{{ pdf_label }}</a>
@@ -363,7 +363,7 @@
       <div class="bibtex hidden">
         {% highlight bibtex %}
         {{- entry.bibtex | hideCustomBibtex -}}
-        {% endhighlight %}
+      {% endhighlight %}
       </div>
     {% endif %}
 

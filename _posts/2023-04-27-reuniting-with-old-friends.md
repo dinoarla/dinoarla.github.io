@@ -6,7 +6,7 @@ author: Dino Arla
 description: This year, the spirit of Eid brought us together with our cherished friends from PLN Batch 7 year 2013 (King Solomon), marking a joyful reunion filled with laughter and nostalgia. 
 tags: personal friendship
 categories: friendship
-thumbnail: assets/img/blog/02-reuniting-old-friends/dino-arla-reuniting-old-friends-2023-01.png
+thumbnail: assets/img/blog/02-reuniting-old-friends/dino-arla-reuniting-old-friends-2023-01.jpg
 giscus_comments: true
 related_posts: true
 toc:
@@ -19,7 +19,7 @@ Eid al-Fitr, a significant celebration for Muslims around the world, transcends 
 
 <div class="row mt-3">
     <div class="col-sm mt-3 mt-md-0">
-        {% include figure.liquid loading="eager" path="assets/img/blog/02-reuniting-old-friends/dino-arla-reuniting-old-friends-2023-02.png" class="img-fluid rounded z-depth-1" zoomable=true %}
+        {% include figure.liquid loading="eager" path="assets/img/blog/02-reuniting-old-friends/dino-arla-reuniting-old-friends-2023-02.jpg" class="img-fluid rounded z-depth-1" zoomable=true %}
     </div>
 </div>
 <div class="caption">
@@ -38,10 +38,10 @@ One of the most endearing highlights of the reunion was the presence of our chil
 
 <div class="row mt-3">
     <div class="col-sm mt-3 mt-md-0">
-        {% include figure.liquid loading="eager" path="assets/img/blog/02-reuniting-old-friends/dino-arla-reuniting-old-friends-2023-01.png" class="img-fluid rounded z-depth-1" zoomable=true %}
+        {% include figure.liquid loading="eager" path="assets/img/blog/02-reuniting-old-friends/dino-arla-reuniting-old-friends-2023-01.jpg" class="img-fluid rounded z-depth-1" zoomable=true %}
     </div>
     <div class="col-sm mt-3 mt-md-0">
-        {% include figure.liquid loading="eager" path="assets/img/blog/02-reuniting-old-friends/dino-arla-reuniting-old-friends-2023-04.png" class="img-fluid rounded z-depth-1" zoomable=true %}
+        {% include figure.liquid loading="eager" path="assets/img/blog/02-reuniting-old-friends/dino-arla-reuniting-old-friends-2023-04.jpg" class="img-fluid rounded z-depth-1" zoomable=true %}
     </div>
 </div>
 <div class="caption">
@@ -56,7 +56,7 @@ In addition to reliving past memories, the gathering was an opportunity to expre
 
 <div class="row mt-3">
     <div class="col-sm mt-3 mt-md-0">
-        {% include figure.liquid loading="eager" path="assets/img/blog/02-reuniting-old-friends/dino-arla-reuniting-old-friends-2023-03.png" class="img-fluid rounded z-depth-1" zoomable=true %}
+        {% include figure.liquid loading="eager" path="assets/img/blog/02-reuniting-old-friends/dino-arla-reuniting-old-friends-2023-03.jpg" class="img-fluid rounded z-depth-1" zoomable=true %}
     </div>
 </div>
 <div class="caption">

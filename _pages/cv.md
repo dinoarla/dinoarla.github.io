@@ -6,7 +6,7 @@ lang: en
 nav: false
 nav_order: 4
 cv_pdf: DinoArla_Vitae.pdf # you can also use external links here
-description: 
+description:
 toc:
   sidebar: left
 ---

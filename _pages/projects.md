@@ -20,7 +20,7 @@ description: "Deployed systems and prototypes in energy analytics, automation, a
 
 {% if site.enable_project_categories and page.display_categories %}
   <!-- Display categorized projects -->
-  {% for category in page.display_categories %}
+{% for category in page.display_categories %}
   <a id="{{ category }}" href=".#{{ category }}">
     <h2 class="category">{{ category }}</h2>
   </a>

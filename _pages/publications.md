@@ -4,6 +4,7 @@ layout: default
 permalink: /publications/
 title: Publications
 title_id: Publikasi
+permalink_id: /id/publications/
 lang: en
 nav: true
 nav_order: 1
@@ -20,10 +21,8 @@ description: "Peer-reviewed research in machine learning and smart grid analytic
     <h2>Peer-reviewed research in machine learning and smart grid analytics.</h2>
   </div>
 
-
 {% bibliography --query @*[abbr!=PLN Innovation]* %}
 
 </div>
-
 
 <script src="{{ '/assets/js/pub-fx.js' | relative_url }}" defer></script>

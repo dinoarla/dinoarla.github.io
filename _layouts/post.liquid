@@ -14,7 +14,7 @@ layout: default
 
 {% assign url_beginning = page.url | slice: 0, 6 %}
 
-{% assign post_eyebrow = "Notes" %}
+{% assign post_eyebrow = 'Notes' %}
 {% if page.categories.first %}
   {% assign post_eyebrow = page.categories.first | capitalize %}
 {% endif %}
@@ -23,16 +23,24 @@ layout: default
   <header class="post-header">
     <div class="header-bar-v2">
       <p class="header-eyebrow">{{ post_eyebrow }}</p>
-      <h1>{{ page.title }}</h1>
+      <h1 data-toc-skip>{{ page.title }}</h1>
       {% if page.description %}
-        <h2>{{ page.description }}</h2>
+        <h2 data-toc-skip>{{ page.description }}</h2>
       {% endif %}
     </div>
+    {% assign read_min = content | strip_html | number_of_words | divided_by: 200 | at_least: 1 %}
     <p class="post-meta">
-      Created in {{ page.date | date: '%B %d, %Y' }}
-      {% if page.author %}by {{ page.author }}{% endif %}
-      {% if page.last_updated %}, last updated in {{ page.last_updated | date: '%B %d, %Y' }}{% endif %}
-      {% if page.meta %}• {{ page.meta }}{% endif %}
+      <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%B %-d, %Y' }}</time>
+      <span class="post-meta-dot">&middot;</span> {{ read_min }} min read
+      {% if page.author -%}
+        <span class="post-meta-dot">&middot;</span> {{ page.author -}}
+      {%- endif %}
+      {% if page.last_updated -%}
+        <span class="post-meta-dot">&middot;</span> updated {{ page.last_updated | date: '%B %-d, %Y' -}}
+      {%- endif %}
+      {% if page.meta -%}
+        <span class="post-meta-dot">&middot;</span> {{ page.meta -}}
+      {%- endif %}
     </p>
     <p class="post-tags">
       {% if url_beginning == '/blog/' %}

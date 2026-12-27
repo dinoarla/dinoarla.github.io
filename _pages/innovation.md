@@ -19,10 +19,8 @@ description: "Applied innovations and internal tools developed at PT PLN (Perser
     <h2>Applied innovations and internal tools developed at PT PLN (Persero), with measurable real-world impact.</h2>
   </div>
 
-
 {% bibliography --query @*[abbr=PLN Innovation]* %}
 
 </div>
-
 
 <script src="{{ '/assets/js/pub-fx.js' | relative_url }}" defer></script>
