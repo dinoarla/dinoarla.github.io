@@ -1,4 +1,4 @@
-# Energy Atlas Journal — writing desk (Decap CMS), served at https://dinoarla.com/contributor/
+# Lustrous — writing desk (Decap CMS), served at https://dinoarla.com/contributor/
 #
 # Every note goes through review: writers save drafts and set them to "In review";
 # only the editor (repo owner) can publish, which merges the note into main.
@@ -40,7 +40,7 @@ collections:
     label: Articles
     label_singular: Article
     description: >
-      Energy Atlas Journal. Write one idea per article, 600–1,500 words, in English or Bahasa Indonesia.
+      Lustrous. Write one idea per article, 600–1,500 words, in English or Bahasa Indonesia.
       No internal or confidential data. When it is ready, set the status to "In review".
     folder: _posts/journal
     create: true
