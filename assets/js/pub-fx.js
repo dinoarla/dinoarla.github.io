@@ -45,7 +45,6 @@
     "No credentials match that search.": "Tidak ada kredensial yang cocok.",
     Copied: "Tersalin",
     Competency: "Kompetensi",
-    Membership: "Keanggotaan",
     "Risk & Governance": "Risiko & Tata Kelola",
     "Power Systems": "Sistem Tenaga",
     "Energy Transition": "Transisi Energi",
@@ -479,7 +478,6 @@
       [{ key: "all", m: { l: "All", c: "var(--global-theme-color)" }, cards: cards }].concat(secs).forEach(function (x) {
         var SHORT = {
           "Professional Competency Certification": "Competency",
-          "Professional Membership": "Membership",
           "Metering and Revenue Protection": "Metering",
           "Risk, Fraud and Data Governance": "Risk & Governance",
           "Data, AI and Research Skills": "Data & AI",

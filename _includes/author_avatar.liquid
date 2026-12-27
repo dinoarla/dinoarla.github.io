@@ -1,0 +1,18 @@
+{% comment %} Photo, or initials on a blue disc. Usage: {% include author_avatar.liquid a=author_doc size=40 %} {% endcomment %}
+{% assign av_size = include.size | default: 40 %}
+{% if include.a.photo %}
+  <img
+    class="atl-avatar {{ include.class }}"
+    src="{{ include.a.photo | relative_url }}"
+    alt="{{ include.a.name }}"
+    width="{{ av_size }}"
+    height="{{ av_size }}"
+    loading="lazy"
+  >
+{% else %}
+  {% assign av_words = include.a.name | split: ' ' %}
+  <span class="atl-avatar is-initials {{ include.class }}" style="width:{{ av_size }}px;height:{{ av_size }}px" aria-hidden="true">
+    {{- av_words.first | slice: 0 -}}
+    {%- if av_words.size > 1 -%}{{- av_words.last | slice: 0 -}}{%- endif -%}
+  </span>
+{% endif %}

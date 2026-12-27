@@ -17,6 +17,7 @@ _posts/**
 _projects/**
 _drafts/**
 _news/**
+_authors/**
 # vendored / generated
 assets/js/distillpub/**
 assets/json/resume.json

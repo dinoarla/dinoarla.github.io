@@ -1,7 +1,7 @@
 {%- comment -%} Highlighted PII membership card on the certifications page {%- endcomment -%}
 {%- assign is_id = false -%}
 {%- if page.lang == 'id' -%}{%- assign is_id = true -%}{%- endif -%}
-<article class="pii-card">
+<article class="pii-card{% if include.compact %} is-compact{% endif %}">
   <a class="pii-visual" href="{{ '/assets/pdf/dino-arla-kta-pii.pdf' | relative_url }}" target="_blank" rel="noopener">
     <span class="pii-tilt">
       <img
@@ -28,33 +28,46 @@
         Registered as a Junior Member (Anggota Muda) of PII, the national professional body for engineers in Indonesia.
       {%- endif %}
     </p>
-    <dl class="pii-facts">
-      <div>
-        <dt>
-          {% if is_id %}Tingkat{% else %}Grade{% endif %}
-        </dt>
-        <dd>
-          {% if is_id %}Anggota Muda{% else %}Junior Member{% endif %}
-        </dd>
-      </div>
-      <div>
-        <dt>
-          {% if is_id %}No. anggota{% else %}Member no.{% endif %}
-        </dt>
-        <dd class="pii-num">2607.07.077711</dd>
-      </div>
-      <div>
-        <dt>
-          {% if is_id %}Berlaku{% else %}Valid{% endif %}
-        </dt>
-        <dd>
-          {% if is_id %}Des 2024 &ndash; Des 2026{% else %}Dec 2024 &ndash; Dec 2026{% endif %}
-        </dd>
-      </div>
-    </dl>
-    <a class="pii-cta" href="{{ '/assets/pdf/dino-arla-kta-pii.pdf' | relative_url }}" target="_blank" rel="noopener">
-      {%- if is_id %}Lihat kartu anggota{% else %}View membership card{% endif %} &rarr;</a
-    >
+    {% unless include.compact %}
+      <dl class="pii-facts">
+        <div>
+          <dt>
+            {% if is_id %}Tingkat{% else %}Grade{% endif %}
+          </dt>
+          <dd>
+            {% if is_id %}Anggota Muda{% else %}Junior Member{% endif %}
+          </dd>
+        </div>
+        <div>
+          <dt>
+            {% if is_id %}No. anggota{% else %}Member no.{% endif %}
+          </dt>
+          <dd class="pii-num">2607.07.077711</dd>
+        </div>
+        <div>
+          <dt>
+            {% if is_id %}Berlaku{% else %}Valid{% endif %}
+          </dt>
+          <dd>
+            {% if is_id %}Des 2024 &ndash; Des 2026{% else %}Dec 2024 &ndash; Dec 2026{% endif %}
+          </dd>
+        </div>
+      </dl>
+    {% endunless %}
+    {% if include.compact %}
+      <p class="pii-links">
+        <a class="pii-cta" href="{{ '/assets/pdf/dino-arla-kta-pii.pdf' | relative_url }}" target="_blank" rel="noopener">
+          {%- if is_id %}Lihat kartu anggota{% else %}View membership card{% endif %} &rarr;</a
+        >
+        <a class="pii-more" href="{{ include.lp | append: '/certifications/' | relative_url }}">
+          {%- if is_id %}Semua kredensial{% else %}All credentials{% endif %} &rarr;</a
+        >
+      </p>
+    {% else %}
+      <a class="pii-cta" href="{{ '/assets/pdf/dino-arla-kta-pii.pdf' | relative_url }}" target="_blank" rel="noopener">
+        {%- if is_id %}Lihat kartu anggota{% else %}View membership card{% endif %} &rarr;</a
+      >
+    {% endif %}
   </div>
 </article>
 <script>

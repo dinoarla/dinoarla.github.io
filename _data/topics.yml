@@ -1,0 +1,29 @@
+# Energy Atlas Journal topics. The CMS (/contributor/config.yml) offers the same slugs.
+- slug: energy-transition
+  name: Energy transition
+  name_id: Transisi energi
+  icon: fa-solar-panel
+- slug: grid-distribution
+  name: Electricity & grids
+  name_id: Kelistrikan & jaringan
+  icon: fa-bolt
+- slug: data-ai
+  name: Data & AI
+  name_id: Data & AI
+  icon: fa-microchip
+- slug: statistics
+  name: Statistics
+  name_id: Statistik
+  icon: fa-chart-line
+- slug: power-generation
+  name: Power generation
+  name_id: Pembangkitan
+  icon: fa-industry
+- slug: career-leadership
+  name: Career & leadership
+  name_id: Karier & kepemimpinan
+  icon: fa-compass
+- slug: field-stories
+  name: Field stories
+  name_id: Cerita lapangan
+  icon: fa-helmet-safety

@@ -1,0 +1,66 @@
+---
+layout: default
+---
+{% assign a = page %}
+{% assign a_posts = site.posts | where: 'journal', true | where_exp: 'p', 'p.author_id == a.slug or p.author == a.name' %}
+<div class="post atl-author">
+  <header class="atl-author-head">
+    {% include author_avatar.liquid a=a size=112 %}
+    <div>
+      <p class="header-eyebrow">
+        Energy Atlas Journal · {% if a.slug == 'dino-arla' %}Editor{% else %}Contributor{% endif %}
+      </p>
+      <h1>{{ a.name }}</h1>
+      {% if a.role %}
+        <p class="atl-author-role">{{ a.role }}</p>
+      {% endif %}
+      {% if a.organization or a.location %}
+        <p class="atl-author-org">
+          {{ a.organization -}}
+          {%- if a.organization and a.location %} · {% endif -%}
+          {{- a.location }}
+        </p>
+      {% endif %}
+      <p class="atl-author-links">
+        {% if a.linkedin %}
+          <a href="{{ a.linkedin }}" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i> LinkedIn</a>
+        {% endif %}
+        {% if a.website %}
+          <a href="{{ a.website }}" target="_blank" rel="noopener"><i class="fa-solid fa-globe"></i> Website</a>
+        {% endif %}
+      </p>
+    </div>
+  </header>
+
+  <div class="atl-author-bio">{{ content }}</div>
+
+  {% if a.expertise.size > 0 %}
+    <p class="atl-chips">
+      {% for e in a.expertise -%}
+        <span class="post-chip">{{ e }}</span>
+      {%- endfor %}
+    </p>
+  {% endif %}
+
+  <h2 class="atl-sec-title">
+    {{ a_posts.size }}
+    {% if a_posts.size == 1 %}article{% else %}articles{% endif %} by {{ a.name | split: ' ' | first }}
+  </h2>
+  <ul class="atl-list">
+    {% for post in a_posts %}
+      <li>
+        <a href="{{ post.url | relative_url }}">
+          <span class="atl-list-date">{{ post.date | date: '%b %Y' }}</span>
+          <span class="atl-list-title">{{ post.title }}</span>
+        </a>
+      </li>
+    {% else %}
+      <li class="atl-empty">First article coming soon.</li>
+    {% endfor %}
+  </ul>
+
+  <p class="atl-back">
+    <a href="{{ '/journal/authors/' | relative_url }}">&larr; All writers</a>
+    <a href="{{ '/journal/' | relative_url }}">Energy Atlas Journal &rarr;</a>
+  </p>
+</div>

@@ -1,0 +1,121 @@
+# Energy Atlas Journal — writing desk (Decap CMS), served at https://dinoarla.com/contributor/
+#
+# Every note goes through review: writers save drafts and set them to "In review";
+# only the editor (repo owner) can publish, which merges the note into main.
+# Writers without write access sign in with GitHub and work from their own fork
+# (open_authoring); their articles arrive as pull requests.
+
+backend:
+  name: github
+  repo: dinoarla/dinoarla.github.io
+  branch: main
+  open_authoring: true
+  # GitHub sign-in goes through a small OAuth helper on Netlify (free).
+  # site_domain must match the Netlify site that holds the GitHub OAuth app.
+  base_url: https://api.netlify.com
+  site_domain: dinoarla-cms.netlify.app
+  commit_messages:
+    create: "Journal: new {{collection}} “{{slug}}”"
+    update: "Journal: update {{collection}} “{{slug}}”"
+    delete: "Journal: delete {{collection}} “{{slug}}”"
+    uploadMedia: "Journal: upload “{{path}}”"
+    deleteMedia: "Journal: delete “{{path}}”"
+    openAuthoring: "{{message}} (by {{author-login}})"
+
+# Used only when the desk runs on localhost with `npx decap-server`.
+local_backend: true
+
+publish_mode: editorial_workflow
+
+site_url: https://dinoarla.com
+display_url: https://dinoarla.com/journal/
+logo_url: https://dinoarla.com/assets/img/favicon.png
+locale: en
+
+media_folder: assets/img/journal
+public_folder: /assets/img/journal
+
+collections:
+  - name: articles
+    label: Articles
+    label_singular: Article
+    description: >
+      Energy Atlas Journal. Write one idea per article, 600–1,500 words, in English or Bahasa Indonesia.
+      No internal or confidential data. When it is ready, set the status to "In review".
+    folder: _posts/journal
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    preview_path: "journal/{{year}}/{{slug}}/"
+    summary: "{{title}} · {{author_id}} · {{year}}-{{month}}-{{day}}"
+    sortable_fields: ["date", "title"]
+    fields:
+      - { name: layout, widget: hidden, default: post }
+      - { label: Title, name: title, widget: string }
+      - label: Author
+        name: author_id
+        widget: relation
+        collection: authors
+        search_fields: ["name"]
+        value_field: "{{slug}}"
+        display_fields: ["name"]
+        hint: Not listed yet? Create your profile under Writers first.
+      - label: Date
+        name: date
+        widget: datetime
+        default: "{{now}}"
+        format: "YYYY-MM-DD HH:mm:ss ZZ"
+        date_format: "D MMM YYYY"
+        time_format: "HH:mm"
+      - label: Summary
+        name: description
+        widget: text
+        hint: One or two sentences. Shown under the title and in link previews.
+      - label: Topic
+        name: categories
+        widget: select
+        options:
+          - { label: Energy transition, value: energy-transition }
+          - { label: Electricity & grids, value: grid-distribution }
+          - { label: Data & AI, value: data-ai }
+          - { label: Statistics, value: statistics }
+          - { label: Power generation, value: power-generation }
+          - { label: Career & leadership, value: career-leadership }
+          - { label: Field stories, value: field-stories }
+      - label: Tags
+        name: tags
+        widget: list
+        required: false
+        hint: A few keywords, separated by commas.
+      - label: Cover image
+        name: thumbnail
+        widget: image
+        required: false
+        hint: Landscape photo, under 1.5 MB. Use a photo you took or may share.
+      - { label: Language, name: lang, widget: select, options: ["en", "id"], default: "en" }
+      - { label: Body, name: body, widget: markdown }
+
+  - name: authors
+    label: Writers
+    label_singular: Writer
+    description: One profile per writer. Your articles and this profile appear on your writer page.
+    folder: _authors
+    create: true
+    identifier_field: name
+    slug: "{{slug}}"
+    preview_path: "journal/authors/{{slug}}/"
+    fields:
+      - { label: Full name, name: name, widget: string }
+      - { label: Role, name: role, widget: string, hint: "e.g. Engineer, Distribution Planning" }
+      - { label: Organization, name: organization, widget: string, required: false }
+      - { label: City, name: location, widget: string, required: false }
+      - label: Photo
+        name: photo
+        widget: image
+        required: false
+        media_folder: /assets/img/authors
+        public_folder: /assets/img/authors
+        hint: Square photo works best. Leave empty to show your initials.
+      - { label: Expertise, name: expertise, widget: list, required: false }
+      - { label: LinkedIn URL, name: linkedin, widget: string, required: false }
+      - { label: Website, name: website, widget: string, required: false }
+      - { label: Short bio, name: body, widget: markdown, buttons: ["bold", "italic", "link"], editor_components: [] }

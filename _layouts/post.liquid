@@ -17,7 +17,11 @@ layout: default
 {% assign post_eyebrow = 'Notes' %}
 {% if page.categories.first %}
   {% assign post_eyebrow = page.categories.first | capitalize %}
+  {% assign post_topic = site.data.topics | where: 'slug', page.categories.first | first %}
+  {% if post_topic %}{% assign post_eyebrow = post_topic.name %}{% endif %}
 {% endif %}
+{% if page.journal %}{% assign post_eyebrow = 'Energy Atlas Journal · ' | append: post_eyebrow %}{% endif %}
+{% include author_lookup.liquid post=page %}
 
 <div class="post post-v2">
   <div class="post-progress" aria-hidden="true"><span></span></div>
@@ -31,9 +35,11 @@ layout: default
     </div>
     {% assign read_min = content | strip_html | number_of_words | divided_by: 200 | at_least: 1 %}
     <div class="post-byline">
-      <img class="post-avatar" src="{{ '/assets/img/prof_pic.jpg' | relative_url }}" alt="Dino Arla" width="40" height="40" loading="lazy">
+      <a class="post-avatar-link" href="{{ author_doc.url | relative_url }}">
+        {%- include author_avatar.liquid a=author_doc size=40 class='post-avatar' -%}
+      </a>
       <div class="post-byline-text">
-        <span class="post-author">{{ page.author | default: 'Dino Arla' }}</span>
+        <a class="post-author" href="{{ author_doc.url | relative_url }}">{{ author_doc.name }}</a>
         <span class="post-meta">
           <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%B %-d, %Y' }}</time>
           <span class="post-meta-dot">&middot;</span> {{ read_min }} min read
@@ -45,9 +51,10 @@ layout: default
     </div>
     <p class="post-chips">
       {% for category in page.categories %}
-        {% if url_beginning == '/blog/' %}
+        {% if url_beginning == '/blog/' or page.journal %}
+          {% assign chip_topic = site.data.topics | where: 'slug', category | first %}
           <a class="post-chip is-cat" href="{{ category | slugify | prepend: '/blog/category/' | prepend: site.baseurl }}">
-            {{- category | capitalize -}}
+            {{- chip_topic.name | default: category | capitalize -}}
           </a>
         {% else %}
           <span class="post-chip is-cat">{{ category | capitalize }}</span>
@@ -55,7 +62,7 @@ layout: default
       {% endfor %}
       {% for tag in page.tags %}
         {% unless page.categories contains tag %}
-          {% if url_beginning == '/blog/' %}
+          {% if url_beginning == '/blog/' or page.journal %}
             <a class="post-chip" href="{{ tag | slugify | prepend: '/blog/tag/' | prepend: site.baseurl }}">#{{ tag }}</a>
           {% else %}
             <span class="post-chip">#{{ tag }}</span>
@@ -119,15 +126,26 @@ layout: default
       </button>
     </div>
     <div class="post-author-card">
-      <img src="{{ '/assets/img/prof_pic.jpg' | relative_url }}" alt="Dino Arla" width="64" height="64" loading="lazy">
+      <a href="{{ author_doc.url | relative_url }}" tabindex="-1">
+        {%- include author_avatar.liquid a=author_doc size=64 -%}
+      </a>
       <div>
-        <p class="pac-name">Written by Dino Arla</p>
-        <p class="pac-bio">
-          Engineer at PLN working on machine learning for electricity utilities: theft detection, forecasting and smart grid analytics.
-        </p>
-        <a class="pac-link" href="{{ '/' | relative_url }}">More about me &rarr;</a>
+        <p class="pac-name">Written by {{ author_doc.name }}</p>
+        {% if author_doc.role %}
+          <p class="pac-role">{{ author_doc.role }}</p>
+        {% endif %}
+        <p class="pac-bio">{{ author_doc.content | strip_html | strip | truncatewords: 40 }}</p>
+        <a class="pac-link" href="{{ author_doc.url | relative_url }}">More from {{ author_doc.name | split: ' ' | first }} &rarr;</a>
       </div>
     </div>
+    {% if page.journal %}
+      <p class="post-disclaimer">
+        <i class="fa-solid fa-circle-info"></i>
+        Views are the author's own and do not represent PLN or any employer. Published in
+        <a href="{{ '/journal/' | relative_url }}">Energy Atlas Journal</a>, reviewed by the editor before publication.
+        <a href="{{ '/journal/write/' | relative_url }}">Write with us &rarr;</a>
+      </p>
+    {% endif %}
   </footer>
 
   {% if site.related_blog_posts.enabled %}

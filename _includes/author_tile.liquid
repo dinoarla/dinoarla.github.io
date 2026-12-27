@@ -1,0 +1,12 @@
+{% assign t_posts = site.posts | where: 'journal', true | where_exp: 'p', 'p.author_id == include.a.slug or p.author == include.a.name' %}
+<a class="atl-writer" href="{{ include.a.url | relative_url }}">
+  {% include author_avatar.liquid a=include.a size=72 %}
+  <span class="atl-writer-name">{{ include.a.name }}</span>
+  {% if include.a.role -%}
+    <span class="atl-writer-role">{{ include.a.role }}</span>
+  {%- endif %}
+  <span class="atl-writer-count">
+    {{- t_posts.size }}
+    {% if t_posts.size == 1 %}article{% else %}articles{% endif -%}
+  </span>
+</a>

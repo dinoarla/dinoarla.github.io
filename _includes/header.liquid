@@ -86,7 +86,7 @@
                     aria-haspopup="true"
                     aria-expanded="false"
                   >
-                    {%- if is_id and p.title_id %}{{ p.title_id }}{% else %}{{ p.title }}{% endif %}
+                    {%- if is_id and p.title_id %}{{ p.title_id }}{% else %}{{ p.nav_title | default: p.title }}{% endif %}
                     {% if page.title == p.title or has_active_child %}
                       <span class="sr-only">(current)</span>
                     {% endif %}
@@ -121,7 +121,7 @@
                     {%- assign url = p.url -%}
                   {%- endif %}
                   <a class="nav-link" href="{{ url | relative_url }}">
-                    {%- if is_id and p.title_id %}{{ p.title_id }}{% else %}{{ p.title }}{% endif %}
+                    {%- if is_id and p.title_id %}{{ p.title_id }}{% else %}{{ p.nav_title | default: p.title }}{% endif %}
                     {% if page.url contains p.url %}
                       <span class="sr-only">(current)</span>
                     {% endif %}
@@ -198,7 +198,7 @@
               {% endif %}
             >
               <summary class="mobile-nav-link mobile-nav-dropdown-toggle {% if has_active_child %}active{% endif %}">
-                {%- if is_id and p.title_id %}{{ p.title_id }}{% else %}{{ p.title }}{% endif -%}
+                {%- if is_id and p.title_id %}{{ p.title_id }}{% else %}{{ p.nav_title | default: p.title }}{% endif -%}
                 <i class="ti ti-chevron-down mobile-nav-dropdown-icon"></i>
               </summary>
               <div class="mobile-nav-dropdown-content">
@@ -233,7 +233,7 @@
               class="mobile-nav-link {% if page.url contains parent_link %}active{% endif %}"
               onclick="closeMobileNav()"
             >
-              {%- if is_id and p.title_id %}{{ p.title_id }}{% else %}{{ p.title }}{% endif -%}
+              {%- if is_id and p.title_id %}{{ p.title_id }}{% else %}{{ p.nav_title | default: p.title }}{% endif -%}
             </a>
           {% endif %}
         {% endif %}

@@ -12,12 +12,12 @@
 {% include pii_card.liquid %}
 
 <div class="cert-wall" id="cert-container">
-  {% assign category_order = 'Professional Competency Certification|Professional Membership|Metering and Revenue Protection|Risk, Fraud and Data Governance|Data, AI and Research Skills|Power Systems Planning and Asset Management|Energy Transition and Sustainability|Management and Professional Development|PLN Pre-Service Programme|Online Courses'
+  {% assign category_order = 'Professional Competency Certification|Metering and Revenue Protection|Risk, Fraud and Data Governance|Data, AI and Research Skills|Power Systems Planning and Asset Management|Energy Transition and Sustainability|Management and Professional Development|PLN Pre-Service Programme|Online Courses'
     | split: '|'
   %}
-  {% assign cat_slugs = 'competency|membership|metering|risk|data-ai|power-systems|energy-transition|management|pre-service|online' | split: '|' %}
-  {% assign cat_icons = 'f559|f2c2|f625|f3ed|f5dc|f0e7|f06c|f0b1|f19d|f109' | split: '|' %}
-  {% assign cat_names_id = 'Sertifikasi Kompetensi Profesi|Keanggotaan Profesi|Metering dan Pengamanan Pendapatan|Risiko, Fraud dan Tata Kelola Data|Data, AI dan Keterampilan Riset|Perencanaan Sistem Tenaga dan Manajemen Aset|Transisi Energi dan Keberlanjutan|Manajemen dan Pengembangan Profesional|Program Prajabatan PLN|Kursus Daring'
+  {% assign cat_slugs = 'competency|metering|risk|data-ai|power-systems|energy-transition|management|pre-service|online' | split: '|' %}
+  {% assign cat_icons = 'f559|f625|f3ed|f5dc|f0e7|f06c|f0b1|f19d|f109' | split: '|' %}
+  {% assign cat_names_id = 'Sertifikasi Kompetensi Profesi|Metering dan Pengamanan Pendapatan|Risiko, Fraud dan Tata Kelola Data|Data, AI dan Keterampilan Riset|Perencanaan Sistem Tenaga dan Manajemen Aset|Transisi Energi dan Keberlanjutan|Manajemen dan Pengembangan Profesional|Program Prajabatan PLN|Kursus Daring'
     | split: '|'
   %}
   {% assign cat_colors = '#b7791f|#e8590c|#1a73e8|#d14343|#7c5cbf|#c99a06|#0f9960|#c2650a|#0b7285|#d6336c' | split: '|' %}

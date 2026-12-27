@@ -148,6 +148,9 @@ collections:
   projects:
     output: true
     permalink: /:collection/:title/
+  authors:
+    output: true
+    permalink: /journal/authors/:name/
 
 announcements:
   enabled: true
@@ -215,6 +218,21 @@ defaults:
       path: "assets"
     values:
       sitemap: false
+  # Energy Atlas Journal: articles written in the CMS (/contributor/) land in _posts/journal
+  - scope:
+      path: "_posts/journal"
+      type: posts
+    values:
+      layout: post
+      journal: true
+      permalink: /journal/:year/:title/
+      giscus_comments: true
+      related_posts: true
+  - scope:
+      path: ""
+      type: authors
+    values:
+      layout: author
 
 sass:
   style: compressed
@@ -224,7 +242,7 @@ sass:
 # -----------------------------------------------------------------------------
 
 jekyll-minifier:
-  exclude: ["robots.txt", "assets/js/search/*.js", "assets/libs/**/*", "island/**/*"]
+  exclude: ["robots.txt", "assets/js/search/*.js", "assets/libs/**/*", "island/**/*", "contributor/**/*"]
   uglifier_args:
     harmony: true
 

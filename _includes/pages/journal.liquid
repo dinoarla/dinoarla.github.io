@@ -1,0 +1,173 @@
+{% comment %} Energy Atlas Journal index. include.lang = 'id' for the Indonesian page. {% endcomment %}
+{% assign is_id = include.lang == 'id' %}
+{% if is_id %}{% assign px = '/id' %}{% else %}{% assign px = '' %}{% endif %}
+{% assign articles = site.posts | where: 'journal', true %}
+{% assign writers = site.authors %}
+
+<div class="jr" id="journal">
+  <section class="jr-hero">
+    <div class="jr-hero-text">
+      <p class="jr-eyebrow">Energy Atlas Journal</p>
+      <h1>
+        {% if is_id -%}
+          Ilmu praktis tentang energi, ditulis oleh mereka yang mengerjakannya.
+        {%- else -%}
+          Practical knowledge on energy, written by the people who do the work.
+        {%- endif %}
+      </h1>
+      <p class="jr-lead">
+        {% if is_id -%}
+          Kelistrikan, pembangkitan, statistik, data, dan transisi energi: dijelaskan dengan jelas oleh para insinyur, peneliti, dan sahabat dari
+          lapangan.
+        {%- else -%}
+          Electricity, generation, statistics, data and the energy transition, explained clearly by engineers, researchers and friends from the field.
+        {%- endif %}
+      </p>
+      <p class="jr-hero-cta">
+        <a class="atl-btn" href="{{ '/journal/write/' | prepend: px | relative_url }}">
+          <i class="fa-solid fa-pen-nib"></i>
+          {% if is_id %}Menulis bersama{% else %}Write with us{% endif %}
+        </a>
+        <a class="atl-btn is-ghost" href="{{ '/journal/authors/' | relative_url }}">
+          {%- if is_id %}Kenali para penulis{% else %}Meet the writers{% endif -%}
+        </a>
+      </p>
+    </div>
+    <div class="jr-hero-side">
+      <div class="jr-stat">
+        <strong>{{ articles.size }}</strong
+        ><span>
+          {%- if is_id %}artikel{% else %}articles{% endif -%}
+        </span>
+      </div>
+      <div class="jr-stat">
+        <strong>{{ writers.size }}</strong
+        ><span>
+          {%- if is_id %}penulis{% else %}writers{% endif -%}
+        </span>
+      </div>
+      <div class="jr-stat">
+        <strong>{{ site.data.topics.size }}</strong
+        ><span>
+          {%- if is_id %}topik{% else %}topics{% endif -%}
+        </span>
+      </div>
+      <a class="jr-stack" href="{{ '/journal/authors/' | relative_url }}" aria-label="Writers">
+        {% for a in writers limit: 7 -%}
+          {%- include author_avatar.liquid a=a size=38 -%}
+        {%- endfor %}
+      </a>
+    </div>
+  </section>
+
+  <nav class="jr-topics" aria-label="Topics">
+    <button type="button" class="jr-topic is-on" data-topic="all">
+      {%- if is_id %}Semua{% else %}All{% endif %}
+      <span>{{ articles.size }}</span>
+    </button>
+    {% for t in site.data.topics %}
+      {% assign t_n = articles | where_exp: 'p', 'p.categories contains t.slug' | size %}
+      <button type="button" class="jr-topic" data-topic="{{ t.slug }}">
+        <i class="fa-solid {{ t.icon }}"></i>
+        {% if is_id %}{{ t.name_id }}{% else %}{{ t.name }}{% endif %}
+        <span>{{ t_n }}</span>
+      </button>
+    {% endfor %}
+  </nav>
+
+  <div class="jr-grid">
+    {% for post in articles %}
+      {% include author_lookup.liquid post=post %}
+      {% assign p_topic = site.data.topics | where: 'slug', post.categories.first | first %}
+      {% assign read_time = post.content | number_of_words | divided_by: 200 | at_least: 1 %}
+      <a class="jr-card{% if forloop.first %} is-lead{% endif %}" href="{{ post.url | relative_url }}" data-topic="{{ post.categories.first }}">
+        <span class="jr-cover">
+          {% if post.thumbnail %}
+            <img src="{{ post.thumbnail | relative_url }}" alt="" loading="lazy">
+          {% else %}
+            <i class="fa-solid {{ p_topic.icon | default: 'fa-bolt' }}"></i>
+          {% endif %}
+        </span>
+        <span class="jr-body">
+          <span class="jr-kicker">
+            {%- if p_topic -%}
+              {%- if is_id %}{{ p_topic.name_id }}{% else %}{{ p_topic.name }}{% endif -%}
+            {%- else -%}
+              Journal
+            {%- endif -%}
+            {%- if post.lang == 'id' %} · ID{% endif -%}
+          </span>
+          <span class="jr-title">{{ post.title }}</span>
+          <span class="jr-sum">{{ post.description }}</span>
+          <span class="jr-meta">
+            {% include author_avatar.liquid a=author_doc size=26 %}
+            <span>
+              <strong>{{ author_doc.name }}</strong>
+              {{ post.date | date: '%b %-d, %Y' }} · {{ read_time }}
+              {% if is_id %}mnt{% else %}min{% endif %}
+            </span>
+          </span>
+        </span>
+      </a>
+    {% endfor %}
+  </div>
+  <p class="jr-empty" hidden>
+    {% if is_id -%}
+      Belum ada artikel di topik ini. <a href="{{ '/journal/write/' | prepend: px | relative_url }}">Jadilah yang pertama menulis &rarr;</a>
+    {%- else -%}
+      No articles in this topic yet. <a href="{{ '/journal/write/' | relative_url }}">Be the first to write one &rarr;</a>
+    {%- endif %}
+  </p>
+
+  <section class="jr-join">
+    <div>
+      <h2>
+        {% if is_id %}Punya ilmu yang layak dibagikan?{% else %}Know something worth sharing?{% endif %}
+      </h2>
+      <p>
+        {% if is_id -%}
+          Tulis dari mana saja, kapan saja. Setiap artikel ditinjau editor sebelum tayang, dan nama Anda tercantum di atasnya.
+        {%- else -%}
+          Write from anywhere, any time. Every article is reviewed by the editor before it goes live, with your name on it.
+        {%- endif %}
+      </p>
+    </div>
+    <a class="atl-btn" href="{{ '/journal/write/' | prepend: px | relative_url }}">
+      {%- if is_id %}Mulai menulis{% else %}Start writing{% endif %} &rarr;</a
+    >
+  </section>
+
+  <p class="jr-archive">
+    {% if is_id -%}
+      Mencari catatan pribadi Dino? <a href="{{ '/id/blog/' | relative_url }}">Arsip catatan &rarr;</a>
+    {%- else -%}
+      Looking for Dino's personal notes? <a href="{{ '/blog/' | relative_url }}">Notes archive &rarr;</a>
+    {%- endif %}
+  </p>
+</div>
+
+<script>
+  (function () {
+    var root = document.getElementById('journal');
+    if (!root) return;
+    var btns = root.querySelectorAll('.jr-topic'),
+      cards = root.querySelectorAll('.jr-card'),
+      empty = root.querySelector('.jr-empty');
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var t = b.dataset.topic,
+          n = 0;
+        btns.forEach(function (x) {
+          x.classList.toggle('is-on', x === b);
+        });
+        cards.forEach(function (c) {
+          var show = t === 'all' || c.dataset.topic === t;
+          c.hidden = !show;
+          if (show) n++;
+        });
+        root.classList.toggle('is-filtered', t !== 'all');
+        empty.hidden = n > 0;
+      });
+    });
+  })();
+</script>

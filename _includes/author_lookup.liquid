@@ -1,0 +1,16 @@
+{% comment %}
+  Sets `author_doc` for a post: by author_id (set by the CMS), then by author name, then Dino.
+  Usage: {% include author_lookup.liquid post=page %}
+{% endcomment %}
+{% assign author_doc = null %}
+{% if include.post.author_id %}
+  {% assign author_doc = site.authors | where: 'slug', include.post.author_id | first %}
+{% endif %}
+{% unless author_doc %}
+  {% if include.post.author %}
+    {% assign author_doc = site.authors | where: 'name', include.post.author | first %}
+  {% endif %}
+{% endunless %}
+{% unless author_doc %}
+  {% assign author_doc = site.authors | where: 'slug', 'dino-arla' | first %}
+{% endunless %}

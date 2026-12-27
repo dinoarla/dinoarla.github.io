@@ -2,8 +2,8 @@
 layout: default
 permalink: /work-notes/
 redirect: /news/
-title: Work & Notes
-title_id: Karya & Catatan
+title: Work
+title_id: Karya
 lang: en
 nav: true
 nav_order: 2
@@ -21,10 +21,6 @@ children:
     permalink: /projects/
     title_id: Proyek
     permalink_id: /id/projects/
-  - title: Notes
-    permalink: /blog/
-    title_id: Catatan
-    permalink_id: /id/blog/
   - title: Talks & Presentations
     permalink: /videos/
     title_id: Talks & Presentasi
