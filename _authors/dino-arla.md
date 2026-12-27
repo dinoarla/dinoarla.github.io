@@ -11,4 +11,4 @@ linkedin: https://www.linkedin.com/in/dino-arla/
 website: https://dinoarla.com
 ---
 
-Engineer at PLN working on machine learning for electricity utilities: theft detection, forecasting and smart grid analytics. Dino founded Energy Atlas Journal and, as editor-in-chief, reads every piece before it goes live.
+Engineer at PLN working on machine learning for electricity utilities: theft detection, forecasting and smart grid analytics. Dino founded Lustrous and, as editor-in-chief, reads every piece before it goes live.

@@ -1524,7 +1524,7 @@ nav[data-toggle="toc"] {
   }
 }
 
-/* Energy Atlas card on the About page */
+/* Atlas card on the About page */
 .atlas-card {
   display: flex;
   margin: 1.8rem 0 0.5rem;
@@ -4427,7 +4427,7 @@ a.post-next-card:hover .post-next-img img {
   }
 }
 
-// ─── Energy Atlas Journal: writers, author pages, write-with-us ──────────────────────
+// ─── Lustrous: writers, author pages, write-with-us ──────────────────────
 
 .atl-avatar {
   border-radius: 50%;
@@ -4943,55 +4943,12 @@ a.post-next-card:hover .post-next-img img {
   }
 }
 
-// ─── Energy Atlas Journal index (/journal/) ─────────────────────────────────
+// ─── Lustrous index (/journal/) ─────────────────────────────────
 
 .jr {
   --jr-ink: #0b1f3a;
   margin-top: 1rem;
 }
-.jr-hero {
-  padding: 2rem 2rem 1.8rem;
-  border-radius: 20px;
-  background:
-    radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--global-theme-color) 16%, transparent), transparent 60%),
-    var(--global-card-bg-color);
-  border: 1px solid var(--global-divider-color);
-  h1 {
-    font-size: 1.9rem;
-    font-weight: 700;
-    line-height: 1.25;
-    letter-spacing: -0.01em;
-    max-width: 40rem;
-    margin: 0.4rem 0 0.7rem;
-  }
-}
-.jr-eyebrow {
-  margin: 0;
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--global-theme-color);
-}
-.jr .jr-lead {
-  font-size: 1.05rem;
-  line-height: 1.7;
-  max-width: 44rem;
-  margin: 0 0 1.2rem;
-}
-.jr-hero-cta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.6rem;
-  margin: 0;
-}
-.jr-stats {
-  margin-left: 0.6rem;
-  font-size: 0.86rem;
-  color: var(--global-text-color-light);
-}
-
 .jr-topics {
   display: flex;
   flex-wrap: wrap;
@@ -5227,16 +5184,6 @@ a.post-next-card:hover .post-next-img img {
   }
 }
 @media (max-width: 767.98px) {
-  .jr-hero {
-    padding: 1.5rem 1.25rem;
-    h1 {
-      font-size: 1.5rem;
-    }
-  }
-  .jr-stats {
-    flex-basis: 100%;
-    margin: 0.3rem 0 0;
-  }
   .jr-grid {
     grid-template-columns: 1fr;
   }
@@ -5308,33 +5255,148 @@ a.post-next-card:hover .post-next-img img {
   }
 }
 
-// About page: Energy Atlas Journal card (same family as the write-with-us card)
+// Lustrous card (About + /journal/ hero), same look as the contact email card
 .jb {
-  margin: 1.75rem 0 0.5rem;
-  padding: 1.5rem 1.6rem 1.4rem;
-  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9rem;
+  margin: 1.5rem 0;
+  padding: 1.7rem 1.8rem 1.5rem;
+  border-radius: 18px;
+  border: 1px solid color-mix(in srgb, var(--global-theme-color) 25%, transparent);
   background:
-    radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--global-theme-color) 16%, transparent), transparent 60%),
-    var(--global-card-bg-color);
-  border: 1px solid var(--global-divider-color);
+    radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--global-theme-color) 14%, transparent), transparent 60%),
+    var(--global-card-bg-color, var(--global-bg-color));
+  &::after {
+    content: "\f518";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    position: absolute;
+    right: -0.8rem;
+    top: -1.4rem;
+    font-size: 8rem;
+    color: var(--global-theme-color);
+    opacity: 0.06;
+    transform: rotate(-12deg);
+    pointer-events: none;
+  }
+  > * {
+    position: relative;
+    z-index: 1;
+  }
+  &.is-hero {
+    margin-top: 0.5rem;
+  }
 }
-.jb-eyebrow {
-  margin: 0;
-  font-size: 0.74rem;
+.jb-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.7rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--global-theme-color);
 }
-.jb .jb-lead {
-  font-size: 1.05rem;
-  line-height: 1.7;
-  margin: 0.45rem 0 1.1rem;
-  max-width: 46rem;
+.jb .jb-title {
+  margin: 0;
+  font-size: clamp(1.35rem, 3.2vw, 1.85rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--global-text-color);
+  max-width: 40rem;
 }
-.jb-cta {
+.jb .jb-lead {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.65;
+  max-width: 44rem;
+  color: var(--global-text-color);
+}
+.jb-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem;
-  margin: 0;
+  gap: 0.5rem;
+}
+.jb-btn {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.45rem 1.05rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid var(--global-theme-color);
+  text-decoration: none !important;
+  transition: all 0.2s;
+}
+.jb-primary {
+  background: var(--global-theme-color);
+  color: #fff !important;
+  &:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+  }
+}
+.jb-ghost {
+  background: transparent;
+  color: var(--global-theme-color) !important;
+  &:hover {
+    background: color-mix(in srgb, var(--global-theme-color) 10%, transparent);
+  }
+}
+.jb .jb-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0.1rem 0 0;
+  font-size: 0.85rem;
+  color: var(--global-text-color-light);
+  b {
+    color: var(--global-text-color);
+  }
+}
+.jb-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #0f9960;
+}
+.jb-topics {
+  align-self: stretch;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding-top: 0.9rem;
+  border-top: 1px dashed var(--global-divider-color);
+  a {
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 0.2rem 0.7rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--global-theme-color) 8%, transparent);
+    color: var(--global-text-color) !important;
+    text-decoration: none !important;
+    transition: background 0.2s;
+    &:hover {
+      background: color-mix(in srgb, var(--global-theme-color) 16%, transparent);
+    }
+  }
+}
+.jb-topics-h {
+  flex-basis: 100%;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--global-text-color-light);
+}
+@media (max-width: 575.98px) {
+  .jb {
+    padding: 1.4rem 1.2rem 1.25rem;
+  }
 }

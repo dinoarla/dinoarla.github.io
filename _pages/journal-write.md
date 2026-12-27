@@ -3,13 +3,13 @@ og_image: https://dinoarla.com/assets/img/og/journal-write.jpg
 layout: default
 permalink: /journal/write/
 title: Write with us
-description: "Write for Energy Atlas Journal: practical knowledge on energy, electricity, statistics and data."
+description: "Write for Lustrous: practical knowledge on energy, electricity, statistics and data."
 nav: false
 ---
 
 <div class="post atl-write">
 <div class="header-bar-v2">
-  <p class="header-eyebrow">Energy Atlas Journal</p>
+  <p class="header-eyebrow">Lustrous</p>
   <h1>Write with us</h1>
   <h2>Share what you know about energy, with your name on it.</h2>
 </div>

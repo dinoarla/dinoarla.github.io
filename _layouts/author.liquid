@@ -14,7 +14,7 @@ layout: default
   <header class="atl-profile">
     {% include author_avatar.liquid a=a size=128 %}
     <div class="atl-profile-text">
-      <p class="atl-profile-eyebrow">Energy Atlas Journal</p>
+      <p class="atl-profile-eyebrow">Lustrous</p>
       <h1>{{ a.name }}</h1>
       {% if a.role %}
         <p class="atl-author-role">{{ a.role }}</p>
@@ -77,10 +77,7 @@ layout: default
             {% if post.thumbnail %}
               <img src="{{ post.thumbnail | relative_url }}" alt="" loading="lazy">
             {% else %}
-              <span class="jr-cover-mark"
-                >Energy Atlas<br>
-                Journal</span
-              >
+              <span class="jr-cover-mark">Lustrous</span>
             {% endif %}
           </span>
           <span class="atl-article-body">
@@ -96,6 +93,6 @@ layout: default
 
   <p class="atl-back">
     <a href="{{ '/journal/authors/' | relative_url }}">&larr; All writers</a>
-    <a href="{{ '/journal/' | relative_url }}">Energy Atlas Journal &rarr;</a>
+    <a href="{{ '/journal/' | relative_url }}">Lustrous &rarr;</a>
   </p>
 </div>

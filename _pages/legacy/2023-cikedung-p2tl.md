@@ -7,4 +7,4 @@ sitemap: false
 nav: false
 ---
 
-This note moved to <a href="/journal/2023/cikedung-p2tl/">Energy Atlas Journal</a>.
+This note moved to <a href="/journal/2023/cikedung-p2tl/">Lustrous</a>.

@@ -20,7 +20,7 @@ layout: default
   {% assign post_topic = site.data.topics | where: 'slug', page.categories.first | first %}
   {% if post_topic %}{% assign post_eyebrow = post_topic.name %}{% endif %}
 {% endif %}
-{% if page.journal %}{% assign post_eyebrow = 'Energy Atlas Journal · ' | append: post_eyebrow %}{% endif %}
+{% if page.journal %}{% assign post_eyebrow = 'Lustrous · ' | append: post_eyebrow %}{% endif %}
 {% include author_lookup.liquid post=page %}
 
 <div class="post post-v2">
@@ -134,7 +134,7 @@ layout: default
       <p class="post-disclaimer">
         <i class="fa-solid fa-circle-info"></i>
         Views are the author's own and do not represent PLN or any employer. Published in
-        <a href="{{ '/journal/' | relative_url }}">Energy Atlas Journal</a>, reviewed by the editor before publication.
+        <a href="{{ '/journal/' | relative_url }}">Lustrous</a>, reviewed by the editor before publication.
         <a href="{{ '/journal/write/' | relative_url }}">Write with us &rarr;</a>
       </p>
     {% endif %}

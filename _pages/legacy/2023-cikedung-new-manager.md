@@ -7,4 +7,4 @@ sitemap: false
 nav: false
 ---
 
-This note moved to <a href="/journal/2023/cikedung-new-manager/">Energy Atlas Journal</a>.
+This note moved to <a href="/journal/2023/cikedung-new-manager/">Lustrous</a>.

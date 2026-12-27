@@ -4,13 +4,13 @@ layout: default
 permalink: /id/journal/write/
 title: Menulis bersama
 lang: id
-description: "Menulis untuk Energy Atlas Journal: ilmu praktis tentang energi, kelistrikan, statistik, dan data."
+description: "Menulis untuk Lustrous: ilmu praktis tentang energi, kelistrikan, statistik, dan data."
 nav: false
 ---
 
 <div class="post atl-write">
 <div class="header-bar-v2">
-  <p class="header-eyebrow">Energy Atlas Journal</p>
+  <p class="header-eyebrow">Lustrous</p>
   <h1>Menulis bersama</h1>
   <h2>Bagikan ilmu Anda tentang energi, dengan nama Anda di atasnya.</h2>
 </div>

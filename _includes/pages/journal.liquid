@@ -1,4 +1,4 @@
-{% comment %} Energy Atlas Journal index. include.lang = 'id' for the Indonesian page. {% endcomment %}
+{% comment %} Lustrous index. include.lang = 'id' for the Indonesian page. {% endcomment %}
 {% assign is_id = false -%}
 {%- if include.lang == 'id' %}{% assign is_id = true %}{% endif %}
 {% if is_id %}{% assign px = '/id' %}{% else %}{% assign px = '' %}{% endif %}
@@ -6,39 +6,7 @@
 {% assign writers = site.authors %}
 
 <div class="jr" id="journal">
-  <section class="jr-hero">
-    <p class="jr-eyebrow">Energy Atlas Journal</p>
-    <h1>
-      {% if is_id -%}
-        Ilmu praktis tentang energi, ditulis oleh mereka yang mengerjakannya.
-      {%- else -%}
-        Practical knowledge on energy, written by the people who do the work.
-      {%- endif %}
-    </h1>
-    <p class="jr-lead">
-      {% if is_id -%}
-        Kelistrikan, pembangkitan, statistik, data, dan transisi energi, dijelaskan dengan jelas oleh para insinyur, peneliti, dan sahabat dari
-        lapangan. Terbuka untuk siapa saja yang ingin membaca atau ikut menulis.
-      {%- else -%}
-        Electricity, generation, statistics, data and the energy transition, explained clearly by engineers, researchers and friends from the field.
-        Open to anyone who wants to read or write.
-      {%- endif %}
-    </p>
-    <p class="jr-hero-cta">
-      <a class="atl-btn" href="{{ '/journal/write/' | prepend: px | relative_url }}">
-        {%- if is_id %}Menulis bersama{% else %}Write with us{% endif -%}
-      </a>
-      <a class="atl-btn is-ghost" href="{{ '/journal/authors/' | relative_url }}">
-        {%- if is_id %}Kenali para penulis{% else %}Meet the writers{% endif -%}
-      </a>
-      <span class="jr-stats">
-        {{ articles.size }}
-        {% if is_id %}artikel{% else %}articles{% endif %} · {{ writers.size }}
-        {% if is_id %}penulis{% elsif writers.size == 1 %}writer{% else %}writers{% endif %} · {{ site.data.topics.size }}
-        {% if is_id %}topik{% else %}topics{% endif %}
-      </span>
-    </p>
-  </section>
+  {% include journal_banner.liquid hero=true lang=include.lang %}
 
   <nav class="jr-topics" aria-label="Topics">
     <button type="button" class="jr-topic is-on" data-topic="all">
@@ -77,10 +45,7 @@
           {% if post.thumbnail %}
             <img src="{{ post.thumbnail | relative_url }}" alt="" loading="lazy">
           {% else %}
-            <span class="jr-cover-mark"
-              >Energy Atlas<br>
-              Journal</span
-            >
+            <span class="jr-cover-mark">Lustrous</span>
           {% endif %}
         </span>
         <span class="jr-body">

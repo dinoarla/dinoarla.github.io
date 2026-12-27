@@ -218,7 +218,7 @@ defaults:
       path: "assets"
     values:
       sitemap: false
-  # Energy Atlas Journal: articles written in the CMS (/contributor/) land in _posts/journal
+  # Lustrous: articles written in the CMS (/contributor/) land in _posts/journal
   - scope:
       path: "_posts/journal"
       type: posts

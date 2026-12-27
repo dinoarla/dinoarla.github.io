@@ -45,9 +45,6 @@ layout: default
 
     <div class="clearfix">{{ content }}</div>
 
-    <!-- Energy Atlas Journal banner -->
-    {% include journal_banner.liquid lp=lp %}
-
     <hr>
 
     <!-- Selected Publications Thumbnails -->
@@ -61,6 +58,11 @@ layout: default
       </h2>
       {% include selected_papers_thumbnails.liquid %}
     </div>
+
+    <hr>
+
+    <!-- Lustrous banner -->
+    {% include journal_banner.liquid lp=lp %}
 
     <hr>
 

@@ -1,23 +1,69 @@
-{% comment %} About page: simple card inviting readers to Energy Atlas Journal. {% endcomment %}
+{% comment %}
+  Lustrous card, styled like the contact page's email card.
+  Used on About (include.lp) and as the hero of /journal/ (include.hero=true, include.lang).
+{% endcomment %}
 {% assign is_id = false -%}
-{%- if include.lp == '/id' %}{% assign is_id = true %}{% endif %}
-<section class="jb">
-  <p class="jb-eyebrow">Energy Atlas Journal</p>
+{%- if include.lp == '/id' or include.lang == 'id' %}{% assign is_id = true %}{% endif %}
+{% if is_id %}{% assign jb_px = '/id' %}{% else %}{% assign jb_px = '' %}{% endif %}
+{% assign jb_articles = site.posts | where: 'journal', true %}
+<section class="jb{% if include.hero %} is-hero{% endif %}">
+  <span class="jb-label"><i class="fa-solid fa-book-open"></i> Lustrous</span>
+  {% if include.hero %}
+    <h1 class="jb-title">
+      {%- if is_id %}Ilmu praktis tentang energi, ditulis bersama.{% else %}Practical knowledge on energy, written together.{% endif -%}
+    </h1>
+  {% else %}
+    <h2 class="jb-title">
+      {%- if is_id %}Ilmu praktis tentang energi, ditulis bersama.{% else %}Practical knowledge on energy, written together.{% endif -%}
+    </h2>
+  {% endif %}
   <p class="jb-lead">
     {% if is_id -%}
       Jurnal terbuka tempat saya dan rekan-rekan menulis tentang kelistrikan, statistik, data, dan transisi energi. Konsep yang dijelaskan sederhana,
-      pelajaran dari lapangan, dan cerita karier, untuk siapa saja yang ingin belajar.
+      pelajaran dari lapangan, dan cerita karier.
     {%- else -%}
       An open journal where colleagues and I write about electricity, statistics, data and the energy transition. Concepts explained simply, lessons
-      from the field and career stories, for anyone who wants to learn.
+      from the field and career stories.
     {%- endif %}
   </p>
-  <p class="jb-cta">
-    <a class="atl-btn" href="{{ include.lp | append: '/journal/' | relative_url }}">
-      {%- if is_id %}Baca Journal{% else %}Read the Journal{% endif -%}
-    </a>
-    <a class="atl-btn is-ghost" href="{{ include.lp | append: '/journal/write/' | relative_url }}">
-      {%- if is_id %}Menulis bersama{% else %}Write with us{% endif -%}
-    </a>
+  <div class="jb-actions">
+    {% if include.hero %}
+      <a class="jb-btn jb-primary" href="{{ '/journal/write/' | prepend: jb_px | relative_url }}">
+        {%- if is_id %}Menulis bersama{% else %}Write with us{% endif -%}
+      </a>
+      <a class="jb-btn jb-ghost" href="{{ '/journal/authors/' | relative_url }}">
+        {%- if is_id %}Kenali para penulis{% else %}Meet the writers{% endif -%}
+      </a>
+    {% else %}
+      <a class="jb-btn jb-primary" href="{{ '/journal/' | prepend: jb_px | relative_url }}">
+        {%- if is_id %}Baca Journal{% else %}Read the Journal{% endif -%}
+      </a>
+      <a class="jb-btn jb-ghost" href="{{ '/journal/write/' | prepend: jb_px | relative_url }}">
+        {%- if is_id %}Menulis bersama{% else %}Write with us{% endif -%}
+      </a>
+    {% endif %}
+  </div>
+  <p class="jb-meta">
+    <span class="jb-dot" aria-hidden="true"></span>
+    <span>
+      {%- if is_id -%}
+        Terbuka untuk semua &middot; <b>{{ jb_articles.size }} artikel</b> &middot; {{ site.authors.size }} penulis
+      {%- else -%}
+        Open to everyone &middot; <b>{{ jb_articles.size }} articles</b> &middot; {{ site.authors.size }}
+        {% if site.authors.size == 1 %}writer{% else %}writers{% endif %}
+      {%- endif -%}
+    </span>
   </p>
+  {% unless include.hero %}
+    <div class="jb-topics">
+      <span class="jb-topics-h">
+        {%- if is_id %}Topik yang kami tulis{% else %}What we write about{% endif -%}
+      </span>
+      {% for t in site.data.topics %}
+        <a href="{{ '/journal/' | prepend: jb_px | append: '?topic=' | append: t.slug | relative_url }}">
+          {%- if is_id %}{{ t.name_id }}{% else %}{{ t.name }}{% endif -%}
+        </a>
+      {% endfor %}
+    </div>
+  {% endunless %}
 </section>

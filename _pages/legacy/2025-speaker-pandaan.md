@@ -7,4 +7,4 @@ sitemap: false
 nav: false
 ---
 
-This note moved to <a href="/journal/2025/speaker-pandaan/">Energy Atlas Journal</a>.
+This note moved to <a href="/journal/2025/speaker-pandaan/">Lustrous</a>.

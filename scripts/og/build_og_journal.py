@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the Energy Atlas Journal share cards in assets/img/og/ (1200x630 JPEG).
+"""Build the Lustrous share cards in assets/img/og/ (1200x630 JPEG).
 
 Usage (from the repo root):
     python3 scripts/og/build_og_journal.py
@@ -114,12 +114,12 @@ CARDS = {
         pill="Terbuka untuk publik", url="dinoarla.com/id/journal", vis=stack_id),
     "journal-write": dict(
         h1="Know something about energy? <em>Write with us.</em>",
-        desc="Write for Energy Atlas Journal from your phone or laptop. Every article is reviewed, with your name on it.",
+        desc="Write for Lustrous from your phone or laptop. Every article is reviewed, with your name on it.",
         pill="Open for collaboration", url="dinoarla.com/journal/write",
         vis=desk("What I learned fixing losses", "Your name", "Send for review", "✓ Reviewed, then live")),
     "journal-write-id": dict(
         h1="Punya ilmu energi? <em>Tulis bersama kami.</em>",
-        desc="Menulis untuk Energy Atlas Journal dari HP atau laptop. Setiap artikel ditinjau, lengkap dengan nama Anda.",
+        desc="Menulis untuk Lustrous dari HP atau laptop. Setiap artikel ditinjau, lengkap dengan nama Anda.",
         pill="Terbuka untuk kolaborasi", url="dinoarla.com/id/journal/write",
         vis=desk("Belajar dari susut jaringan", "Nama Anda", "Kirim untuk review", "✓ Ditinjau, lalu tayang")),
     "journal-writers": dict(
@@ -133,7 +133,7 @@ for k, c in CARDS.items():
     doc = f"""<!doctype html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body><div class="grid"></div><div class="wrap">
-<div class="left"><div class="brand"><span class="logo">DA</span>Energy Atlas Journal</div>
+<div class="left"><div class="brand"><span class="logo">DA</span>Lustrous</div>
 <h1>{c["h1"]}</h1><p class="desc">{html.escape(c["desc"])}</p>
 <div class="foot"><span class="pill">{html.escape(c["pill"])}</span><span class="url">{c["url"]}</span></div></div>
 <div class="right">{c["vis"]}</div></div></body></html>"""

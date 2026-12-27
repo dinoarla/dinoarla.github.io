@@ -3,19 +3,19 @@ og_image: https://dinoarla.com/assets/img/og/journal-writers.jpg
 layout: default
 permalink: /journal/authors/
 title: Writers
-description: The engineers, researchers and friends who write Energy Atlas Journal.
+description: The engineers, researchers and friends who write Lustrous.
 nav: false
 ---
 
 <div class="post">
 <div class="header-bar-v2">
-  <p class="header-eyebrow">Energy Atlas Journal</p>
+  <p class="header-eyebrow">Lustrous</p>
   <h1>Writers</h1>
   <h2>The engineers, researchers and friends behind the journal.</h2>
 </div>
 
 <div class="atl-writers-intro">
-  <p>Energy Atlas Journal is written by people who work on energy every day: at power plants, on the grid, in control rooms, in research labs. Each writer brings a different corner of the field. Get to know them.</p>
+  <p>Lustrous is written by people who work on energy every day: at power plants, on the grid, in control rooms, in research labs. Each writer brings a different corner of the field. Get to know them.</p>
 </div>
 
 {% assign editors = site.authors | where: 'slug', 'dino-arla' %}
