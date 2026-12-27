@@ -32,9 +32,9 @@ Trained as an engineer and working among engineers, I approach energy-system pro
 Beyond research, I am actively involved in [teaching](/journal/?tag=teaching) and collaborative [knowledge sharing](/journal/?tag=knowledge-sharing), including co-supervising undergraduate research at ITS, delivering [guest lectures](/journal/2025/guest-lecture-its/) on applied machine learning, and speaking at industry forums such as [Enlit Asia 2026](https://youtu.be/QLDBPihK8CI?si=KiyOLD3lIKYI--Wu). I am broadly interested in collaborations at the intersection of machine learning, energy systems, and large-scale infrastructure analytics. Further details on my work can be found in my [CV](https://dinoarla.com/assets/pdf/DinoArla_Vitae.pdf) and [publications](https://dinoarla.com/publications/) below.
 
 <a class="atlas-card" href="/island/">
-  <img src="/assets/img/energy-atlas.jpg" alt="Atlas, a 3D low-poly island that maps my work" loading="lazy" width="1200" height="630">
+  <img src="/assets/img/energy-atlas.jpg" alt="The Odyssey, a 3D low-poly island that maps my work" loading="lazy" width="1200" height="630">
   <span class="atlas-body">
-    <span class="atlas-kicker">Atlas · interactive 3D</span>
+    <span class="atlas-kicker">The Odyssey · interactive 3D</span>
     <span class="atlas-title">Walk through my journey, from PLTD Siantan to Glasgow</span>
     <span class="atlas-desc">Each landmark on the island is a piece of my work: the diesel plant where I started, the village feeder behind my theft-detection research, the rice mills of Indramayu, and a PhD offer from the University of Glasgow. Best viewed on a desktop.</span>
     <span class="atlas-cta">Explore the island →</span>

@@ -1,16 +1,54 @@
-<div class="selected-pub-grid">
-  {% for pub in site.data.selected_pubs %}
-    <a href="{{ pub.url }}" target="_blank" rel="noopener noreferrer">
-      <div class="selected-pub-thumb">
-        <img
-          src="{{ pub.preview | prepend: '/assets/img/publication_preview/' | relative_url }}"
-          alt="{{ pub.title }}"
-          loading="lazy"
-        />
-        <div class="selected-pub-overlay">
-          <span>{{ pub.title }}</span>
-        </div>
-      </div>
+{% comment %} About: Selected Publications. First entry of _data/selected_pubs.yml is the featured card, the rest a compact list. {% endcomment %}
+{% assign sp_id = false -%}
+{%- if page.lang == 'id' %}{% assign sp_id = true %}{% endif %}
+{% assign sp_feat = site.data.selected_pubs | first %}
+<div class="sp">
+  <article class="sp-feat">
+    <a class="sp-feat-img" href="{{ sp_feat.url }}" target="_blank" rel="noopener">
+      <img src="{{ sp_feat.preview | prepend: '/assets/img/publication_preview/' | relative_url }}" alt="" loading="lazy">
     </a>
-  {% endfor %}
+    <div class="sp-feat-body">
+      <span class="sp-kicker">
+        {%- if sp_id %}Riset utama{% else %}Featured research{% endif %} · {{ sp_feat.venue }}
+        {{ sp_feat.year -}}
+      </span>
+      <h3 class="sp-feat-title">
+        <a href="{{ sp_feat.url }}" target="_blank" rel="noopener">{{ sp_feat.title }}</a>
+      </h3>
+      {% if sp_feat.authors %}
+        <p class="sp-authors">{{ sp_feat.authors }}</p>
+      {% endif %}
+      <p class="sp-sum">
+        {% if sp_id and sp_feat.summary_id %}{{ sp_feat.summary_id }}{% else %}{{ sp_feat.summary }}{% endif %}
+      </p>
+      <p class="sp-actions">
+        <a class="jb-btn jb-primary" href="{{ sp_feat.url }}" target="_blank" rel="noopener">
+          {%- if sp_id %}Baca paper{% else %}Read paper{% endif -%}
+        </a>
+        <a class="jb-btn jb-ghost" href="{{ lp | append: '/publications/' | relative_url }}">
+          {%- if sp_id %}Semua publikasi{% else %}All publications{% endif -%}
+        </a>
+      </p>
+    </div>
+  </article>
+
+  <div class="sp-list">
+    {% for pub in site.data.selected_pubs offset: 1 %}
+      <a
+        class="sp-item"
+        href="{{ pub.url }}"
+        {% if pub.url contains '://' %}
+          target="_blank" rel="noopener"
+        {% endif %}
+      >
+        <span class="sp-thumb">
+          <img src="{{ pub.preview | prepend: '/assets/img/publication_preview/' | relative_url }}" alt="" loading="lazy">
+        </span>
+        <span class="sp-item-body">
+          <span class="sp-kicker">{{ pub.kind }} · {{ pub.venue }} · {{ pub.year }}</span>
+          <span class="sp-item-title">{{ pub.title }}</span>
+        </span>
+      </a>
+    {% endfor %}
+  </div>
 </div>

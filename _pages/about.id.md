@@ -35,9 +35,9 @@ Penelitian saya berfokus pada penerapan machine learning dalam analitik smart gr
 Di luar penelitian, saya aktif terlibat dalam [pengajaran](/id/journal/?tag=teaching) dan berbagi [pengetahuan secara kolaboratif](/id/journal/?tag=knowledge-sharing), termasuk membimbing proyek penelitian mahasiswa sarjana dan menyampaikan [kuliah tamu](/journal/2025/guest-lecture-its/) tentang machine learning terapan dan analitik data. Saya secara luas tertarik pada kolaborasi di persimpangan machine learning, sistem energi, dan analitik infrastruktur berskala besar. Informasi lebih lanjut tentang pekerjaan saya dapat ditemukan di [CV](https://dinoarla.com/assets/pdf/DinoArla_Vitae.pdf) dan [publikasi](https://dinoarla.com/publications/) di bawah ini.
 
 <a class="atlas-card" href="/island/">
-  <img src="/assets/img/energy-atlas.jpg" alt="Atlas, pulau 3D low-poly yang memetakan karya saya" loading="lazy" width="1200" height="630">
+  <img src="/assets/img/energy-atlas.jpg" alt="The Odyssey, pulau 3D low-poly yang memetakan karya saya" loading="lazy" width="1200" height="630">
   <span class="atlas-body">
-    <span class="atlas-kicker">Atlas · 3D interaktif</span>
+    <span class="atlas-kicker">The Odyssey · 3D interaktif</span>
     <span class="atlas-title">Telusuri perjalanan saya, dari PLTD Siantan sampai Glasgow</span>
     <span class="atlas-desc">Setiap landmark di pulau ini adalah satu karya: PLTD tempat saya memulai, penyulang desa di balik riset deteksi pencurian listrik, penggilingan padi di Indramayu, hingga tawaran PhD dari University of Glasgow. Paling nyaman dibuka di desktop.</span>
     <span class="atlas-cta">Jelajahi pulau →</span>

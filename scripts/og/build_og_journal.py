@@ -100,7 +100,8 @@ def desk(title, author, button, badge):
 wall = (
     '<div class="wall">'
     f'<span class="me"><img src="{A("assets/img/prof_pic.jpg")}"></span>'
-    '<span>+</span><span class="q">?</span><span class="q">?</span><span>+</span><span>+</span></div>'
+    f'<span class="me"><img src="{A("assets/img/authors/reza-wahyu-firdaus.jpg")}"></span>'
+    '<span>+</span><span class="q">?</span><span>+</span><span>+</span></div>'
 )
 
 CARDS = {

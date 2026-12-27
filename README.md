@@ -17,7 +17,7 @@ Deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push to `mai
 | `_data/`                            | YAML data: `i18n.yml` (UI strings), `books.yml`, `shelves.yml`, `venues.yml`, socials, CV |
 | `_layouts/`, `_includes/`, `_sass/` | Templates and styles (custom styles live in `_sass/_custom.scss`)                         |
 | `assets/`                           | Images, PDFs, JS (`assets/js/pub-fx.js`), Open Graph cards in `assets/img/og/`            |
-| `island/`                           | Atlas, the 3D portfolio at `/island/`                                                     |
+| `island/`                           | The Odyssey, the 3D portfolio at `/island/`                                               |
 | `scripts/og/`                       | Open Graph card generator (`python3 scripts/og/build_og.py [card…]`)                      |
 
 ## Local build
