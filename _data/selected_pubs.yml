@@ -1,20 +1,17 @@
 # Selected Publications on About. The first entry is shown as the featured card.
 - title: "Machine Learning-based Electricity Theft Detection Considering Customer Consumption Pattern and Geographical Condition"
   preview: "dino-arla-ml-theft-1.png"
+  stats:
+    - { value: "6.7M", label: "inspection records", label_id: "data pemeriksaan" }
+    - { value: "15", label: "models compared", label_id: "model dibandingkan" }
+    - { value: "0.92", label: "F1-score", label_id: "F1-score" }
   url: "https://doi.org/10.1109/ICoDSA67155.2025.11157579"
   kind: Paper
   venue: IEEE ICoDSA
   year: 2025
   authors: Dino Arla, Achmad Choiruddin
-  summary: "Combines customer consumption patterns with transformer-level fraud rates and district poverty data. Trained on 6.7 million real PLN inspection records, the best model (gradient boosting) reaches an F1-score of 0.92 for targeting theft inspections."
-  summary_id: "Menggabungkan pola konsumsi pelanggan dengan tingkat pencurian per trafo dan data kemiskinan per kecamatan. Dilatih dengan 6,7 juta data pemeriksaan nyata PLN, model terbaik (gradient boosting) mencapai F1-score 0,92 untuk menentukan target pemeriksaan."
-
-- title: "Eco En Liza: Utilization of Diesel Engine Coolant Waste Energy as a Source of Electricity for Micro Hydroelectric Power Plants"
-  preview: "dino-arla-econliza.png"
-  url: "https://doi.org/10.1109/ICT-PEP67281.2025.11232224"
-  kind: Paper
-  venue: IEEE ICT-PEP
-  year: 2025
+  summary: "Where is electricity most likely being stolen? The model combines customer consumption patterns with transformer-level fraud rates and district poverty data, using only real PLN field inspections."
+  summary_id: "Di mana pencurian listrik paling mungkin terjadi? Model ini menggabungkan pola konsumsi pelanggan dengan tingkat pencurian per trafo dan data kemiskinan per kecamatan, hanya dari data pemeriksaan lapangan nyata PLN."
 
 - title: "AQORTA: Air Quality and Noise Real Time Data Acquisition"
   preview: "dino-arla-paten-aqorta.png"
@@ -22,6 +19,13 @@
   kind: Patent
   venue: Granted, IDP000108127
   year: 2026
+
+- title: "Eco En Liza: Utilization of Diesel Engine Coolant Waste Energy as a Source of Electricity for Micro Hydroelectric Power Plants"
+  preview: "dino-arla-econliza.png"
+  url: "https://doi.org/10.1109/ICT-PEP67281.2025.11232224"
+  kind: Paper
+  venue: IEEE ICT-PEP
+  year: 2025
 
 - title: "VOLTASE: Online Visualization for Mapping Public Electrical Hazards and Occupational Safety"
   preview: "dino-arla-voltase.png"

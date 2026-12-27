@@ -1,4 +1,5 @@
 ---
+og_image: https://dinoarla.com/assets/img/og/odyssey.jpg
 layout: default
 permalink: /atlas/
 redirect: /island/

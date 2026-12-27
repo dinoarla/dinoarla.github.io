@@ -4,8 +4,12 @@
 {% assign sp_feat = site.data.selected_pubs | first %}
 <div class="sp">
   <article class="sp-feat">
-    <a class="sp-feat-img" href="{{ sp_feat.url }}" target="_blank" rel="noopener">
-      <img src="{{ sp_feat.preview | prepend: '/assets/img/publication_preview/' | relative_url }}" alt="" loading="lazy">
+    <a class="sp-feat-img" href="{{ sp_feat.url }}" target="_blank" rel="noopener" aria-label="{{ sp_feat.title }}">
+      <img
+        src="{{ sp_feat.feature_image | default: sp_feat.preview | prepend: '/assets/img/publication_preview/' | relative_url }}"
+        alt=""
+        loading="lazy"
+      >
     </a>
     <div class="sp-feat-body">
       <span class="sp-kicker">
@@ -21,6 +25,20 @@
       <p class="sp-sum">
         {% if sp_id and sp_feat.summary_id %}{{ sp_feat.summary_id }}{% else %}{{ sp_feat.summary }}{% endif %}
       </p>
+      {% if sp_feat.stats %}
+        <dl class="sp-stats">
+          {% for st in sp_feat.stats %}
+            <div>
+              <dd>
+                {% if sp_id %}{{ st.value | replace: '.', ',' | replace: 'M', ' jt' }}{% else %}{{ st.value }}{% endif %}
+              </dd>
+              <dt>
+                {% if sp_id %}{{ st.label_id }}{% else %}{{ st.label }}{% endif %}
+              </dt>
+            </div>
+          {% endfor %}
+        </dl>
+      {% endif %}
       <p class="sp-actions">
         <a class="jb-btn jb-primary" href="{{ sp_feat.url }}" target="_blank" rel="noopener">
           {%- if sp_id %}Baca paper{% else %}Read paper{% endif -%}
@@ -32,23 +50,26 @@
     </div>
   </article>
 
-  <div class="sp-list">
+  <ol class="sp-list">
     {% for pub in site.data.selected_pubs offset: 1 %}
-      <a
-        class="sp-item"
-        href="{{ pub.url }}"
-        {% if pub.url contains '://' %}
-          target="_blank" rel="noopener"
-        {% endif %}
-      >
-        <span class="sp-thumb">
-          <img src="{{ pub.preview | prepend: '/assets/img/publication_preview/' | relative_url }}" alt="" loading="lazy">
-        </span>
-        <span class="sp-item-body">
-          <span class="sp-kicker">{{ pub.kind }} · {{ pub.venue }} · {{ pub.year }}</span>
-          <span class="sp-item-title">{{ pub.title }}</span>
-        </span>
-      </a>
+      <li>
+        <a
+          class="sp-row"
+          href="{{ pub.url }}"
+          {% if pub.url contains '://' %}
+            target="_blank" rel="noopener"
+          {% endif %}
+        >
+          <span class="sp-year">{{ pub.year }}</span>
+          <span class="sp-row-body">
+            <span class="sp-row-title">{{ pub.title }}</span>
+            <span class="sp-row-meta"
+              ><span class="sp-tag">{{ pub.kind }}</span> {{ pub.venue -}}
+            </span>
+          </span>
+          <span class="sp-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </li>
     {% endfor %}
-  </div>
+  </ol>
 </div>
