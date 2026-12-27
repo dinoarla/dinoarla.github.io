@@ -1,4 +1,5 @@
 ---
+og_image: https://dinoarla.com/assets/img/og/journal-id.jpg
 layout: default
 permalink: /id/journal/
 title: Energy Atlas Journal

@@ -51,22 +51,14 @@ layout: default
     </div>
     <p class="post-chips">
       {% for category in page.categories %}
-        {% if url_beginning == '/blog/' or page.journal %}
-          {% assign chip_topic = site.data.topics | where: 'slug', category | first %}
-          <a class="post-chip is-cat" href="{{ category | slugify | prepend: '/blog/category/' | prepend: site.baseurl }}">
-            {{- chip_topic.name | default: category | capitalize -}}
-          </a>
-        {% else %}
-          <span class="post-chip is-cat">{{ category | capitalize }}</span>
-        {% endif %}
+        {% assign chip_topic = site.data.topics | where: 'slug', category | first %}
+        <a class="post-chip is-cat" href="{{ '/journal/?topic=' | append: category | relative_url }}">
+          {{- chip_topic.name | default: category | capitalize -}}
+        </a>
       {% endfor %}
       {% for tag in page.tags %}
         {% unless page.categories contains tag %}
-          {% if url_beginning == '/blog/' or page.journal %}
-            <a class="post-chip" href="{{ tag | slugify | prepend: '/blog/tag/' | prepend: site.baseurl }}">#{{ tag }}</a>
-          {% else %}
-            <span class="post-chip">#{{ tag }}</span>
-          {% endif %}
+          <a class="post-chip" href="{{ '/journal/?tag=' | append: tag | relative_url }}">#{{ tag }}</a>
         {% endunless %}
       {% endfor %}
       <span class="post-chip is-year">{{ year }}</span>

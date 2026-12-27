@@ -233,6 +233,7 @@ defaults:
       type: authors
     values:
       layout: author
+      og_image: https://dinoarla.com/assets/img/og/journal-writers.jpg
 
 sass:
   style: compressed

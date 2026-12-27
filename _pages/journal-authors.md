@@ -1,4 +1,5 @@
 ---
+og_image: https://dinoarla.com/assets/img/og/journal-writers.jpg
 layout: default
 permalink: /journal/authors/
 title: Writers

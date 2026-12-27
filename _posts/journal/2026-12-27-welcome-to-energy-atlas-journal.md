@@ -1,4 +1,5 @@
 ---
+og_image: https://dinoarla.com/assets/img/og/journal.jpg
 layout: post
 title: Welcome to Energy Atlas Journal
 author_id: dino-arla
@@ -11,7 +12,7 @@ lang: en
 
 Most of what I know about running an electricity network I did not learn from a book. I learned it from people: an operator who showed me how to read a feeder at 2 a.m., a meter technician who could spot tampering from across the street, a planner who explained why a load forecast missed by ten percent. Almost none of that knowledge is written down anywhere public.
 
-**Energy Atlas Journal** is my attempt to change that, a little. It is a shared journal, open to colleagues and friends who work on energy and want to explain what they know, clearly enough that a student, a new engineer or a curious reader can learn from it.
+**Energy Atlas Journal** is my attempt to change that, a little. It is an open journal: free for anyone to read, and open to any colleague or friend who wants to collaborate and explain what they know, clearly enough that a student, a new engineer or a curious reader can learn from it. My earlier notes from the field now live here too.
 
 ## What we write about
 

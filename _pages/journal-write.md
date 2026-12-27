@@ -1,4 +1,5 @@
 ---
+og_image: https://dinoarla.com/assets/img/og/journal-write.jpg
 layout: default
 permalink: /journal/write/
 title: Write with us

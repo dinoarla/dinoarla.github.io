@@ -1,0 +1,52 @@
+{% comment %} About page: banner inviting readers to Energy Atlas Journal. {% endcomment %}
+{% assign is_id = false -%}
+{%- if include.lp == '/id' %}{% assign is_id = true %}{% endif %}
+{% assign jb_latest = site.posts | where: 'journal', true | first %}
+<section class="jb">
+  <div class="jb-text">
+    <p class="jb-eyebrow">
+      <span class="jb-new">
+        {%- if is_id %}Baru{% else %}New{% endif -%}
+      </span>
+      Energy Atlas Journal
+    </p>
+    <h2>
+      {% if is_id -%}
+        Ilmu praktis tentang energi, ditulis bersama.
+      {%- else -%}
+        Practical knowledge on energy, written together.
+      {%- endif %}
+    </h2>
+    <p class="jb-lead">
+      {% if is_id -%}
+        Jurnal terbuka tempat saya dan rekan-rekan menulis tentang kelistrikan, statistik, data, dan transisi energi, untuk siapa saja yang ingin
+        belajar.
+      {%- else -%}
+        An open journal where colleagues and I write about electricity, statistics, data and the energy transition, for anyone who wants to learn.
+      {%- endif %}
+    </p>
+    <p class="jb-cta">
+      <a class="jb-btn" href="{{ include.lp | append: '/journal/' | relative_url }}">
+        {%- if is_id %}Baca Journal{% else %}Read the Journal{% endif %} &rarr;</a
+      >
+      <a class="jb-link" href="{{ include.lp | append: '/journal/write/' | relative_url }}">
+        {%- if is_id %}Menulis bersama{% else %}Write with us{% endif -%}
+      </a>
+    </p>
+  </div>
+  <div class="jb-side" aria-hidden="true">
+    <div class="jb-icons">
+      {% for t in site.data.topics limit: 6 -%}
+        <span><i class="fa-solid {{ t.icon }}"></i></span>
+      {%- endfor %}
+    </div>
+    {% if jb_latest %}
+      <a class="jb-latest" href="{{ jb_latest.url | relative_url }}" tabindex="-1">
+        <small>
+          {%- if is_id %}Terbaru{% else %}Latest{% endif -%}
+        </small>
+        {{ jb_latest.title }}
+      </a>
+    {% endif %}
+  </div>
+</section>

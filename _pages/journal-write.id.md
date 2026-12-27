@@ -1,4 +1,5 @@
 ---
+og_image: https://dinoarla.com/assets/img/og/journal-write-id.jpg
 layout: default
 permalink: /id/journal/write/
 title: Menulis bersama

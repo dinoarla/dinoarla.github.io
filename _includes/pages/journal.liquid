@@ -1,5 +1,6 @@
 {% comment %} Energy Atlas Journal index. include.lang = 'id' for the Indonesian page. {% endcomment %}
-{% assign is_id = include.lang == 'id' %}
+{% assign is_id = false -%}
+{%- if include.lang == 'id' %}{% assign is_id = true %}{% endif %}
 {% if is_id %}{% assign px = '/id' %}{% else %}{% assign px = '' %}{% endif %}
 {% assign articles = site.posts | where: 'journal', true %}
 {% assign writers = site.authors %}
@@ -7,7 +8,12 @@
 <div class="jr" id="journal">
   <section class="jr-hero">
     <div class="jr-hero-text">
-      <p class="jr-eyebrow">Energy Atlas Journal</p>
+      <p class="jr-eyebrow">
+        Energy Atlas Journal
+        <span class="jr-open">
+          {%- if is_id %}Terbuka untuk publik &amp; kolaborasi{% else %}Open to everyone &amp; collaborators{% endif -%}
+        </span>
+      </p>
       <h1>
         {% if is_id -%}
           Ilmu praktis tentang energi, ditulis oleh mereka yang mengerjakannya.
@@ -75,12 +81,25 @@
     {% endfor %}
   </nav>
 
+  <p class="jr-tagbar" hidden>
+    <span>
+      {%- if is_id %}Tag{% else %}Tagged{% endif -%}
+    </span>
+    <strong class="jr-tagname"></strong>
+    <button type="button" class="jr-tagclear" aria-label="Clear tag">&times;</button>
+  </p>
+
   <div class="jr-grid">
     {% for post in articles %}
       {% include author_lookup.liquid post=post %}
       {% assign p_topic = site.data.topics | where: 'slug', post.categories.first | first %}
       {% assign read_time = post.content | number_of_words | divided_by: 200 | at_least: 1 %}
-      <a class="jr-card{% if forloop.first %} is-lead{% endif %}" href="{{ post.url | relative_url }}" data-topic="{{ post.categories.first }}">
+      <a
+        class="jr-card{% if forloop.first %} is-lead{% endif %}"
+        href="{{ post.url | relative_url }}"
+        data-topic="{{ post.categories.first }}"
+        data-tags=" {{ post.tags | join: ' ' }} "
+      >
         <span class="jr-cover">
           {% if post.thumbnail %}
             <img src="{{ post.thumbnail | relative_url }}" alt="" loading="lazy">
@@ -136,14 +155,6 @@
       {%- if is_id %}Mulai menulis{% else %}Start writing{% endif %} &rarr;</a
     >
   </section>
-
-  <p class="jr-archive">
-    {% if is_id -%}
-      Mencari catatan pribadi Dino? <a href="{{ '/id/blog/' | relative_url }}">Arsip catatan &rarr;</a>
-    {%- else -%}
-      Looking for Dino's personal notes? <a href="{{ '/blog/' | relative_url }}">Notes archive &rarr;</a>
-    {%- endif %}
-  </p>
 </div>
 
 <script>
@@ -152,22 +163,43 @@
     if (!root) return;
     var btns = root.querySelectorAll('.jr-topic'),
       cards = root.querySelectorAll('.jr-card'),
-      empty = root.querySelector('.jr-empty');
+      empty = root.querySelector('.jr-empty'),
+      bar = root.querySelector('.jr-tagbar'),
+      state = { topic: 'all', tag: '' };
+    function apply(push) {
+      var n = 0;
+      btns.forEach(function (x) {
+        x.classList.toggle('is-on', x.dataset.topic === state.topic);
+      });
+      cards.forEach(function (c) {
+        var show = (state.topic === 'all' || c.dataset.topic === state.topic) && (!state.tag || c.dataset.tags.indexOf(' ' + state.tag + ' ') > -1);
+        c.hidden = !show;
+        if (show) n++;
+      });
+      bar.hidden = !state.tag;
+      root.querySelector('.jr-tagname').textContent = '#' + state.tag;
+      root.classList.toggle('is-filtered', state.topic !== 'all' || !!state.tag);
+      empty.hidden = n > 0;
+      if (push) {
+        var q = [];
+        if (state.topic !== 'all') q.push('topic=' + encodeURIComponent(state.topic));
+        if (state.tag) q.push('tag=' + encodeURIComponent(state.tag));
+        history.replaceState(null, '', location.pathname + (q.length ? '?' + q.join('&') : ''));
+      }
+    }
     btns.forEach(function (b) {
       b.addEventListener('click', function () {
-        var t = b.dataset.topic,
-          n = 0;
-        btns.forEach(function (x) {
-          x.classList.toggle('is-on', x === b);
-        });
-        cards.forEach(function (c) {
-          var show = t === 'all' || c.dataset.topic === t;
-          c.hidden = !show;
-          if (show) n++;
-        });
-        root.classList.toggle('is-filtered', t !== 'all');
-        empty.hidden = n > 0;
+        state.topic = b.dataset.topic;
+        apply(true);
       });
     });
+    root.querySelector('.jr-tagclear').addEventListener('click', function () {
+      state.tag = '';
+      apply(true);
+    });
+    var p = new URLSearchParams(location.search);
+    if (p.get('topic') && root.querySelector('.jr-topic[data-topic="' + p.get('topic') + '"]')) state.topic = p.get('topic');
+    if (p.get('tag')) state.tag = p.get('tag').toLowerCase();
+    apply(false);
   })();
 </script>
