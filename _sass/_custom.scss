@@ -4797,7 +4797,7 @@ a.post-next-card:hover .post-next-img img {
   }
   .atl-btn.is-ghost {
     color: #fff !important;
-    box-shadow: inset 0 0 0 1.5px #ffffff8c;
+    box-shadow: inset 0 0 0 1.5px color-mix(in srgb, #fff 55%, transparent);
   }
 }
 .jr-eyebrow {
@@ -4827,8 +4827,8 @@ a.post-next-card:hover .post-next-img img {
   gap: 0.75rem 0.5rem;
   padding: 1.1rem 1rem;
   border-radius: 18px;
-  background: #ffffff0f;
-  border: 1px solid #ffffff1a;
+  background: color-mix(in srgb, #fff 6%, transparent);
+  border: 1px solid color-mix(in srgb, #fff 10%, transparent);
 }
 .jr-stat {
   text-align: center;
@@ -4850,7 +4850,7 @@ a.post-next-card:hover .post-next-img img {
   display: flex;
   justify-content: center;
   padding-top: 0.6rem;
-  border-top: 1px solid #ffffff1a;
+  border-top: 1px solid color-mix(in srgb, #fff 10%, transparent);
   .atl-avatar {
     box-shadow: 0 0 0 2px var(--jr-ink);
     font-size: 0.75rem;
@@ -4900,7 +4900,7 @@ a.post-next-card:hover .post-next-img img {
     color: #fff;
     i,
     span {
-      color: #ffffffd9;
+      color: color-mix(in srgb, #fff 85%, transparent);
     }
   }
 }
@@ -4943,7 +4943,7 @@ a.post-next-card:hover .post-next-img img {
     linear-gradient(135deg, #0b1f3a, #123a6b);
   font-size: 2.2rem;
   i {
-    color: #ffffffe0 !important;
+    color: color-mix(in srgb, #fff 88%, transparent) !important;
   }
   img {
     width: 100%;
