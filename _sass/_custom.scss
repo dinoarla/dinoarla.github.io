@@ -4236,3 +4236,164 @@ a.post-next-card:hover .post-next-img img {
     }
   }
 }
+
+// ---------------------------------------------------------------------------
+// Certifications: highlighted PII membership card, in PII orange
+// ---------------------------------------------------------------------------
+.pii-card {
+  --pii: #e8590c;
+  --pii-2: #f59f00;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 330px) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: center;
+  margin: 0.25rem 0 2rem;
+  padding: 1.75rem 2rem;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--pii) 35%, var(--global-divider-color));
+  background:
+    radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--pii-2) 16%, transparent), transparent 60%),
+    linear-gradient(135deg, color-mix(in srgb, var(--pii) 10%, var(--global-card-bg-color)), var(--global-card-bg-color) 72%);
+
+  // a soft orange wave in the corner, echoing the card design
+  &::after {
+    content: "";
+    position: absolute;
+    right: -80px;
+    bottom: -120px;
+    width: 340px;
+    height: 240px;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--pii) 18%, transparent), transparent);
+    pointer-events: none;
+  }
+
+  .pii-visual {
+    display: block;
+    perspective: 900px;
+  }
+  .pii-tilt {
+    --sx: 30%;
+    position: relative;
+    display: block;
+    border-radius: 14px;
+    overflow: hidden;
+    transform: rotate(-4deg);
+    transition: transform 0.25s ease-out;
+    box-shadow:
+      0 2px 4px color-mix(in srgb, #000 14%, transparent),
+      0 18px 36px -8px color-mix(in srgb, var(--pii) 45%, transparent);
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+  }
+  .pii-visual:hover .pii-tilt {
+    transform: rotate(0deg) translateY(-4px);
+  }
+  .pii-shine {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      105deg,
+      transparent calc(var(--sx) - 18%),
+      color-mix(in srgb, #fff 38%, transparent) var(--sx),
+      transparent calc(var(--sx) + 18%)
+    );
+    mix-blend-mode: soft-light;
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  .pii-visual:hover .pii-shine {
+    opacity: 1;
+  }
+
+  .pii-body {
+    position: relative;
+    z-index: 1;
+  }
+  .pii-kicker {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pii);
+    margin: 0 0 0.45rem;
+  }
+  h2 {
+    font-size: 1.4rem;
+    font-weight: 800;
+    line-height: 1.25;
+    margin: 0;
+  }
+  .pii-sub {
+    font-size: 0.88rem;
+    color: var(--global-text-color-light);
+    margin: 0.2rem 0 0.8rem;
+  }
+  .pii-sum {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin: 0 0 1rem;
+  }
+  .pii-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.6rem;
+    margin: 0 0 1.1rem;
+    div {
+      min-width: 0;
+    }
+    dt {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--global-text-color-light);
+    }
+    dd {
+      margin: 0.1rem 0 0;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .pii-num {
+      color: var(--pii);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+    }
+  }
+  .pii-cta {
+    display: inline-block;
+    padding: 0.5rem 1.1rem;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--pii), var(--pii-2));
+    color: #fff !important;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none !important;
+    transition:
+      transform 0.2s,
+      box-shadow 0.2s;
+    &:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 18px color-mix(in srgb, var(--pii) 40%, transparent);
+    }
+  }
+}
+
+@media (max-width: 767.98px) {
+  .pii-card {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    padding: 1.25rem;
+    .pii-visual {
+      max-width: 340px;
+    }
+    h2 {
+      font-size: 1.2rem;
+    }
+  }
+}

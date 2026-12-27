@@ -1,0 +1,76 @@
+{%- comment -%} Highlighted PII membership card on the certifications page {%- endcomment -%}
+{%- assign is_id = false -%}
+{%- if page.lang == 'id' -%}{%- assign is_id = true -%}{%- endif -%}
+<article class="pii-card">
+  <a class="pii-visual" href="{{ '/assets/pdf/dino-arla-kta-pii.pdf' | relative_url }}" target="_blank" rel="noopener">
+    <span class="pii-tilt">
+      <img
+        src="{{ '/assets/img/kta-pii.jpg' | relative_url }}"
+        alt="{% if is_id %}Kartu Tanda Anggota PII Dino Arla{% else %}Dino Arla's PII membership card{% endif %}"
+        width="960"
+        height="585"
+        loading="lazy"
+      >
+      <span class="pii-shine" aria-hidden="true"></span>
+    </span>
+  </a>
+  <div class="pii-body">
+    <p class="pii-kicker">
+      {% if is_id %}Keanggotaan profesi{% else %}Professional membership{% endif %} &middot;
+      {% if is_id %}sejak 2024{% else %}since 2024{% endif %}
+    </p>
+    <h2>Persatuan Insinyur Indonesia</h2>
+    <p class="pii-sub">The Institution of Engineers Indonesia (PII)</p>
+    <p class="pii-sum">
+      {% if is_id -%}
+        Terdaftar sebagai Anggota Muda PII, organisasi profesi insinyur nasional di Indonesia.
+      {%- else -%}
+        Registered as a Junior Member (Anggota Muda) of PII, the national professional body for engineers in Indonesia.
+      {%- endif %}
+    </p>
+    <dl class="pii-facts">
+      <div>
+        <dt>
+          {% if is_id %}Tingkat{% else %}Grade{% endif %}
+        </dt>
+        <dd>
+          {% if is_id %}Anggota Muda{% else %}Junior Member{% endif %}
+        </dd>
+      </div>
+      <div>
+        <dt>
+          {% if is_id %}No. anggota{% else %}Member no.{% endif %}
+        </dt>
+        <dd class="pii-num">2607.07.077711</dd>
+      </div>
+      <div>
+        <dt>
+          {% if is_id %}Berlaku{% else %}Valid{% endif %}
+        </dt>
+        <dd>
+          {% if is_id %}Des 2024 &ndash; Des 2026{% else %}Dec 2024 &ndash; Dec 2026{% endif %}
+        </dd>
+      </div>
+    </dl>
+    <a class="pii-cta" href="{{ '/assets/pdf/dino-arla-kta-pii.pdf' | relative_url }}" target="_blank" rel="noopener">
+      {%- if is_id %}Lihat kartu anggota{% else %}View membership card{% endif %} &rarr;</a
+    >
+  </div>
+</article>
+<script>
+  (function () {
+    var v = document.querySelector('.pii-visual');
+    if (!v || matchMedia('(prefers-reduced-motion: reduce)').matches || matchMedia('(hover: none)').matches) return;
+    var t = v.querySelector('.pii-tilt');
+    v.addEventListener('mousemove', function (e) {
+      var r = v.getBoundingClientRect(),
+        x = (e.clientX - r.left) / r.width - 0.5,
+        y = (e.clientY - r.top) / r.height - 0.5;
+      t.style.transform = 'rotateY(' + (x * 14).toFixed(2) + 'deg) rotateX(' + (-y * 12).toFixed(2) + 'deg) translateY(-4px)';
+      t.style.setProperty('--sx', ((x + 0.5) * 100).toFixed(1) + '%');
+    });
+    v.addEventListener('mouseleave', function () {
+      t.style.transform = '';
+    });
+  })();
+</script>
