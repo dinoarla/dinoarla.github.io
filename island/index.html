@@ -219,9 +219,9 @@ const ZONES = [
            ['2022','PLN innovation','KINEMATICS 4DX: risk-based performance monitoring with an artificial neural network'],
            ['2020','PLN innovation','TX-Cent: transaction energy execution centre to raise distribution revenue']],
     links:[['innov','https://dinoarla.com/innovation/']] },
-  { id:'plant', at:[-30,5,-11], off:[-22,18,16],
+  { id:'plant', at:[-30,5,-11], off:[30,46,40], aim:[-11,2.55],
     items:[['2025','ICT-PEP','Eco En Liza: diesel engine coolant waste heat as the source for a micro hydro plant'],
-           ['2017','PLN innovation','SIMBA: fuel oil information system with an interactive GUI'],
+           ['2017','PLN innovation','SIMBA: fuel oil management for deliveries by sea (barge) and by land (tanker truck)'],
            ['2014','PLN innovation','HI-TEQ: power plant asset data application in Borland Delphi 7']],
     links:[['innov','https://dinoarla.com/innovation/']] },
   { id:'line', at:[24,20,-23], off:[-30,18,64],
@@ -278,7 +278,7 @@ en:{ mExplore:'Explore', mView:'View & settings', tap:'Tap to read', ov:'Overvie
   z:{
    village:{name:'Village feeder',eye:'Electricity theft detection',h:'Finding the losses the meters hide',p:'My day job and my thesis meet on this feeder. Models flag suspicious consumption from usage patterns and geography, then rank which homes the P2TL field team should inspect first. The pulsing red rings and P2TL tags mark the top-ranked homes, in order of priority. I learned that accuracy matters less than knowing when a model can be trusted and what a wrong call costs.'},
    office:{name:'ULP office',eye:'Revenue integrity at PLN',h:'Internal tools built for the people who run the grid',p:'At PLN I\'m responsible for revenue integrity in a distribution unit of the West Java division. Most of my internal tools started in an office like this one, built for the teams who read meters, chase losses and plan field work.'},
-   plant:{name:'Siantan diesel plant',eye:'Siantan, Pontianak, West Kalimantan',h:'Where I was born, and where my career began',p:'Siantan, on the equator in Pontianak, is where I was born, and PLTD Siantan, its diesel power plant, is where I started at PLN. In front of the plant lies a large pond for its closed water cooling system, fed by the Kapuas River. That is where I built Eco En Liza, a micro hydro plant driven by the cooling water. My first tools, for plant assets and fuel oil, started here too.'},
+   plant:{name:'Siantan diesel plant',eye:'Siantan, Pontianak, West Kalimantan',h:'Where I was born, and where my career began',p:'Siantan, on the equator in Pontianak, is where I was born, and PLTD Siantan, its diesel power plant, is where I started at PLN. In front of the plant lies a large pond for its closed water cooling system, fed by the Kapuas River. That is where I built Eco En Liza, a micro hydro plant driven by the cooling water. My first tools started here too: HI-TEQ for plant asset data, and SIMBA to manage the fuel oil, which arrives by sea, from a barge moored at the fuel jetty and pumped through the pipeline into the plant tanks, and by land in tanker trucks.'},
    line:{name:'70 kV line',eye:'Lightning protection',h:'Tuning arresters against real lightning',p:'This line carries the offshore wind and solar power to the substation. On a 70 kV transmission line in a high-lightning area, I used particle swarm optimisation to set the air gap of externally gapped line arresters, using lightning data measured in the field. Switch the weather to Storm to see why it matters.'},
    aqorta:{name:'AQORTA junction',eye:'Urban air quality, Pontianak',h:'A solar-powered sensor at the city\'s crossroads',p:'A telemetry station on a busy city junction that streams air quality and noise in real time and runs on its own solar power. It was implemented by the Pontianak City Environment Agency (BLH Kota Pontianak). It started as my undergraduate thesis and became a granted patent, a journal paper and a book.'},
    wind:{name:'Wind & solar farm',eye:'Forecasting research',h:'Forecasting what the weather puts on the grid',p:'Weather drives both sides of the grid: what wind and sun supply, and what people demand. My PhD supervisor, Prof. Jethro Browell, works on forecasting wind power and solar PV. The offshore wind farm and floating PV here feed the 70 kV line on the hill, and the screen on the platform shows the kind of probabilistic forecast I already build: a central estimate with honest uncertainty bands.'},
@@ -301,7 +301,7 @@ id:{ mExplore:'Jelajahi', mView:'Tampilan & pengaturan', tap:'Ketuk untuk membac
   z:{
    village:{name:'Penyulang desa',eye:'Deteksi pencurian listrik',h:'Menemukan susut yang tersembunyi di balik meter',p:'Pekerjaan harian dan tesis saya bertemu di penyulang ini. Model menandai pemakaian mencurigakan dari pola konsumsi dan kondisi geografis, lalu mengurutkan rumah mana yang perlu didatangi tim P2TL lebih dulu. Cincin merah berdenyut dan label P2TL menandai rumah dengan peringkat teratas, berurutan sesuai prioritas. Pelajaran terbesarnya: akurasi tidak sepenting mengetahui kapan model bisa dipercaya dan berapa biaya dari keputusan yang salah.'},
    office:{name:'Kantor ULP',eye:'Revenue integrity di PLN',h:'Aplikasi internal untuk orang-orang yang menjalankan jaringan',p:'Di PLN saya bertanggung jawab atas revenue integrity di sebuah unit distribusi wilayah Jawa Barat. Sebagian besar aplikasi internal saya lahir di kantor seperti ini, dibuat untuk tim baca meter, penekanan susut, dan perencanaan pekerjaan lapangan.'},
-   plant:{name:'PLTD Siantan',eye:'Siantan, Pontianak, Kalimantan Barat',h:'Tempat saya lahir dan memulai karier',p:'Siantan, di garis khatulistiwa Kota Pontianak, adalah tempat saya lahir, dan PLTD Siantan adalah tempat saya memulai karier di PLN. Di depan pembangkit ada kolam besar untuk sistem pendingin air tertutup (close water cooling system) yang airnya bersumber dari Sungai Kapuas. Di sanalah saya membangun Eco En Liza, PLTMH yang digerakkan oleh aliran air pendingin. Aplikasi pertama saya untuk aset pembangkit dan bahan bakar minyak juga lahir di sini.'},
+   plant:{name:'PLTD Siantan',eye:'Siantan, Pontianak, Kalimantan Barat',h:'Tempat saya lahir dan memulai karier',p:'Siantan, di garis khatulistiwa Kota Pontianak, adalah tempat saya lahir, dan PLTD Siantan adalah tempat saya memulai karier di PLN. Di depan pembangkit ada kolam besar untuk sistem pendingin air tertutup (close water cooling system) yang airnya bersumber dari Sungai Kapuas. Di sanalah saya membangun Eco En Liza, PLTMH yang digerakkan oleh aliran air pendingin. Aplikasi pertama saya juga lahir di sini: HI-TEQ untuk data aset pembangkit, dan SIMBA untuk mengelola BBM yang datang lewat laut, dari tongkang yang bersandar di dermaga lalu dipompa melalui pipa ke tangki PLTD, maupun lewat darat dengan mobil tangki.'},
    line:{name:'Saluran 70 kV',eye:'Proteksi petir',h:'Menyetel arrester terhadap petir sungguhan',p:'Saluran ini membawa daya angin dan surya lepas pantai ke gardu induk. Pada saluran transmisi 70 kV di daerah dengan hari guruh tinggi, saya memakai particle swarm optimization untuk menentukan jarak sela udara EGLA berdasarkan data petir hasil pengukuran lapangan. Ubah cuaca ke Badai untuk melihat alasannya.'},
    aqorta:{name:'Simpang AQORTA',eye:'Kualitas udara perkotaan, Pontianak',h:'Sensor bertenaga surya di simpang kota',p:'Stasiun telemetri di simpang lalu lintas yang ramai, mengirim data kualitas udara dan kebisingan secara real time dengan tenaga surya sendiri. Sistem ini diimplementasikan oleh BLH Kota Pontianak. Berawal dari tugas akhir S1, lalu menjadi paten, paper jurnal, dan buku.'},
    wind:{name:'Ladang angin & surya',eye:'Riset prakiraan',h:'Memprakirakan daya yang dikirim cuaca ke jaringan',p:'Cuaca menggerakkan dua sisi jaringan: pasokan dari angin dan matahari, serta permintaan dari masyarakat. Pembimbing PhD saya, Prof. Jethro Browell, meneliti prakiraan daya angin dan PV. Ladang angin lepas pantai dan PV terapung di sini menyalurkan daya ke saluran 70 kV di bukit, dan layar di platform menampilkan prakiraan probabilistik seperti yang sudah saya buat: estimasi tengah dengan pita ketidakpastian yang jujur.'},
@@ -368,7 +368,7 @@ const skyDome = new THREE.Mesh(new THREE.SphereGeometry(1300, 32, 16), skyMat); 
 const HILL = { x:26, z:-24 };
 const rad = a => 52 + 4 * Math.sin(3 * a + .5) + 2.5 * Math.cos(5 * a + 1.3);
 const dn = (x, z) => Math.hypot(x, z) / rad(Math.atan2(z, x));
-const POND = [-38, -25, -7.4, -1.6], SPILL = [-25.5, -22.6, -5.3, -3.7], RIVER = [-38.5, -4.5, -52, -2.5];
+const POND = [-38, -25, -7.4, -1.6], SPILL = [-25.5, -20.6, -5.3, -1.9], RIVER = [-38.5, -4.5, -52, -2.5];
 const CITY = [[-64, 8, 2.5, 62]], cityW = (x, z) => Math.max(...CITY.map(r => Math.max(0, Math.min(1, 1 - rectD(x, z, r) / 2.5))));
 const rectD = (x, z, [x1, x2, z1, z2]) => Math.hypot(Math.max(x1 - x, 0, x - x2), Math.max(z1 - z, 0, z - z2));
 const segD = (x, z, [a, b, c, d]) => { const t = Math.max(0, Math.min(1, ((x - a) * (c - a) + (z - b) * (d - b)) / ((c - a) ** 2 + (d - b) ** 2))); return Math.hypot(x - a - t * (c - a), z - b - t * (d - b)); };
@@ -505,7 +505,7 @@ const roadGap = (x, z) => { let best = 1e9; ROADS.forEach(([pts, w = 3]) => { fo
 { const c = new THREE.Mesh(new THREE.CircleGeometry(1.6, 20), capMat); c.rotation.x = -Math.PI / 2; c.position.set(-33, gh(-33, 9) + .14, 9); scene.add(c); }
 
 /* ---------------- trees, rocks ---------------- */
-const KEEP = [[-38, -24, -20, -6], [-18, -32, -5, -20], [-6, 8, 6, 20], [8, 2, 36, 26], [32, -19, 47, 16], [-43, 0, -23, 18], [-25, -9, -14, 1], [-39, -9, -24, 0], [-54, -9, -36, 1], [8, -47, 18, -37], [-34, 20, -16, 36], [16, -32, 34, -14], [20.5, -22.5, 34, -5]];
+const KEEP = [[-38, -24, -20, -6], [-46, -23, -36, -8], [-38, -23, -22, -19], [-18, -32, -5, -20], [-6, 8, 6, 20], [8, 2, 36, 26], [32, -19, 47, 16], [-43, 0, -23, 18], [-25, -9, -14, 1], [-39, -9, -24, 0], [-54, -9, -36, 1], [8, -47, 18, -37], [-34, 20, -16, 36], [16, -32, 34, -14], [20.5, -22.5, 34, -5]];
 const CAFE = (() => { const a = 1.1, r = rad(a) * .89; return { a, x:Math.cos(a) * r, z:Math.sin(a) * r }; })();
 KEEP.push([CAFE.x - 8, CAFE.z - 7, CAFE.x + 8, CAFE.z + 7]);
 const nearRoad = (x, z) => { const segs = [...MAIN.slice(1).map((p, i) => [MAIN[i], p]), [[8, 2], [-14, 16]], [[-14, 16], [-22, 22]], [[-25, 9], [-14, 16]]]; return segs.some(([[a, b], [c, d]]) => { const t = Math.max(0, Math.min(1, ((x - a) * (c - a) + (z - b) * (d - b)) / ((c - a) ** 2 + (d - b) ** 2))); return Math.hypot(x - a - t * (c - a), z - b - t * (d - b)) < 3.2; }); };
@@ -669,7 +669,7 @@ function plnLogo(g, x, y, w, h) {
 }
 
 /* ---------------- diesel plant ---------------- */
-const SMOKE = []; let WHEEL;
+const SMOKE = []; let WHEEL, ELIZA;
 {
   const x0 = -30, z0 = -14, y = gh(x0, z0) - .2;
   box(16, .4, 12, '#c9c6bd', x0, y, z0);
@@ -706,17 +706,87 @@ const waterMat = new THREE.MeshStandardMaterial({ color:'#3a9ec2', roughness:.15
   const kx = -44.5, kz = -7.6; ks.position.set(kx, gh(kx, kz) + 2.1, kz); scene.add(ks); cyl(.06, .06, 1.8, '#5a4632', kx, gh(kx, kz) - .1, kz - .05, 5);
   /* water flowing: river -> pond -> spillway */
   flow([new THREE.LineCurve3(V(ex, .45, ez), V(ra, 1.05, rb)), new THREE.LineCurve3(V(ra, 1.05, rb), V(x2 - .5, 1.05, -4.5)), new THREE.LineCurve3(V(x2 - .5, 1.05, -4.5), V(-23.2, .95, -4.5))], 18, 4, '#e9fbff');
-  /* spillway and wheel */
+  /* spillway channel below the pond */
   const [s1, s2, s3, s4] = SPILL;
   box(s2 - s1, .1, s4 - s3 - .3, waterMat, (s1 + s2) / 2, .82, (s3 + s4) / 2);
-  box(s2 - s1, .7, .25, rim, (s1 + s2) / 2, .3, s3); box(s2 - s1, .7, .25, rim, (s1 + s2) / 2, .3, s4);
-  const wheel = new THREE.Group(); wheel.position.set(-23.6, 1.5, -4.5); scene.add(wheel);
-  add(new THREE.Mesh(new THREE.TorusGeometry(.9, .1, 4, 14), mat('#9b6b3d')), wheel);
-  for (let i = 0; i < 6; i++) { const pd = box(.14, 1.8, .6, '#9b6b3d', 0, -.9, 0, wheel); pd.rotation.z = i / 6 * Math.PI; }
-  cyl(.06, .06, 1.4, '#555', -23.6, .8, -4.5, 5);
+  box(s2 - s1, .7, .25, rim, (s1 + s2) / 2, .3, s3); box(s2 - s1, .7, .25, rim, (s1 + s2) / 2, .3, s4); box(.25, .7, s4 - s3, rim, s2, .3, (s3 + s4) / 2);
+  /* Eco En Liza, as built: the green coolant discharge pipe feeds a yellow steel waterway with two gate valves,
+     an undershot steel water wheel, a two-stage belt drive on red, yellow and green pulleys, and the generator,
+     all under an open steel frame with a walkway */
+  const EL = new THREE.Group(); EL.position.set(-24.2, 0, -4.5); scene.add(EL);
+  const green = '#1f9d57', yel = '#f5c518', red = '#d8342c', steel = '#9aa3ab';
+  box(1.5, .25, 1.45, green, -.65, .35, 0, EL);
+  box(1.3, 1.5, 1.2, yel, -.65, .6, 0, EL); box(1.34, .1, 1.24, green, -.65, 2.1, 0, EL);
+  box(.06, .7, .8, '#3a3f45', .02, .62, 0, EL);
+  for (const [gx, hc] of [[-1.12, red], [-.2, yel]]) {
+    cyl(.035, .035, .8, '#5b636c', gx, 2.2, .3, 5, EL);
+    const hw = add(new THREE.Mesh(new THREE.TorusGeometry(.17, .035, 5, 14), mat(hc)), EL); hw.position.set(gx, 3.0, .3); hw.rotation.x = Math.PI / 2;
+    for (let k = 0; k < 3; k++) { const sp = box(.32, .025, .025, hc, gx, 2.99, .3, EL); sp.rotation.y = k * Math.PI / 3; }
+  }
+  /* undershot wheel: hub, two lattice rims, twelve paddles */
+  const wheel = new THREE.Group(); wheel.position.set(.8, 1.6, 0); EL.add(wheel);
+  const hub = add(new THREE.Mesh(new THREE.CylinderGeometry(.42, .42, .5, 16), mat('#b9c2ca')), wheel); hub.rotation.x = Math.PI / 2;
+  for (const rz of [-.42, .42]) { const rr = add(new THREE.Mesh(new THREE.TorusGeometry(1.02, .03, 4, 24), mat(steel)), wheel); rr.position.z = rz; }
+  for (let i = 0; i < 12; i++) {
+    const an = i / 12 * Math.PI * 2, pv = new THREE.Group(); pv.rotation.z = an; wheel.add(pv);
+    box(.72, .04, .86, '#d7dee4', .8, -.02, 0, pv);
+    box(.6, .03, .03, steel, .72, 0, -.42, pv); box(.6, .03, .03, steel, .72, 0, .42, pv);
+  }
+  const shaft = add(new THREE.Mesh(new THREE.CylinderGeometry(.06, .06, 2.5, 6), mat('#4b5058')), EL); shaft.rotation.x = Math.PI / 2; shaft.position.set(.8, 1.6, .45);
+  for (const bz of [-.82, .82]) { box(.34, 1.3, .34, yel, .8, .3, bz, EL); box(.42, .16, .42, '#3a3f45', .8, 1.52, bz, EL); }
+  /* pulleys: A on the wheel shaft, B and C on a jackshaft, D on the generator */
+  const PUL = [];
+  const pulley = (r, x, y, z, rim, spoke, ratio) => {
+    const g = new THREE.Group(); g.position.set(x, y, z); EL.add(g);
+    add(new THREE.Mesh(new THREE.TorusGeometry(r, Math.max(.04, r * .1), 5, 22), mat(rim)), g);
+    for (let k = 0; k < 6; k++) { const sp = box(r * 1.9, .05, .05, spoke[k % spoke.length], 0, -.025, 0, g); sp.rotation.z = k * Math.PI / 6; }
+    add(new THREE.Mesh(new THREE.CylinderGeometry(r * .22, r * .22, .14, 10), mat('#f5c518')), g).rotation.x = Math.PI / 2;
+    PUL.push({ g, ratio }); return g;
+  };
+  const rA = .62, rB = .24, rC = .46, rD = .17;
+  const PA = [.8, 1.6, 1.55], PB = [2.05, 1.9, 1.55], PC = [2.05, 1.9, 1.85], PD = [3.05, 1.8, 1.85];
+  pulley(rA, ...PA, green, [red, yel, green], 1);
+  pulley(rB, ...PB, red, [yel], rA / rB);
+  pulley(rC, ...PC, red, [green, yel, red], rA / rB);
+  pulley(rD, ...PD, green, [red], rA / rB * rC / rD);
+  const belt = (P, rp, Q, rq) => {
+    const dx = Q[0] - P[0], dy = Q[1] - P[1], L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, nx = -uy, ny = ux;
+    for (const sd of [1, -1]) rod(V(P[0] + nx * rp * sd, P[1] + ny * rp * sd, P[2]), V(Q[0] + nx * rq * sd, Q[1] + ny * rq * sd, Q[2]), .025, '#1c1c1c', EL);
+  };
+  belt(PA, rA, PB, rB); belt(PC, rC, PD, rD);
+  /* steel deck, jackshaft bearings, generator */
+  box(2.3, .1, 1.3, '#6b737b', 2.45, 1.0, 1.75, EL);
+  for (const [lx, lz] of [[1.4, 1.2], [3.5, 1.2], [1.4, 2.3], [3.5, 2.3]]) box(.1, 1.0, .1, steel, lx, 0, lz, EL);
+  box(.22, .8, .22, yel, 2.05, 1.1, 1.3, EL); box(.22, .8, .22, yel, 2.05, 1.1, 2.15, EL);
+  const js = add(new THREE.Mesh(new THREE.CylinderGeometry(.045, .045, 1.0, 6), mat('#4b5058')), EL); js.rotation.x = Math.PI / 2; js.position.set(2.05, 1.9, 1.72);
+  box(.7, .45, .55, yel, 3.05, 1.1, 2.15, EL);
+  const gen = add(new THREE.Mesh(new THREE.CylinderGeometry(.27, .27, .62, 14), mat('#8e969d')), EL); gen.rotation.x = Math.PI / 2; gen.position.set(3.05, 1.8, 2.2);
+  const gcap = add(new THREE.Mesh(new THREE.CylinderGeometry(.28, .28, .12, 14), mat(red)), EL); gcap.rotation.x = Math.PI / 2; gcap.position.set(3.05, 1.8, 2.56);
+  for (let k = 0; k < 5; k++) box(.04, .5, .62, '#6f777e', 3.05 - .2 + k * .1, 1.55, 2.2, EL);
+  /* walkway with railing along the south side, open steel frame over the whole unit */
+  box(4.9, .08, .8, '#7a828a', .95, 1.78, -1.45, EL);
+  for (let lx = -1.45; lx <= 3.4; lx += .97) { box(.05, .95, .05, '#eef0f2', lx, 1.86, -1.82, EL); box(.06, 1.5, .06, steel, lx, .3, -1.45, EL); }
+  for (const hy of [2.35, 2.78]) box(4.9, .04, .04, '#eef0f2', .95, hy, -1.82, EL);
+  const fx = [-1.55, .95, 3.45], fz = [-1.85, 2.55], top = 3.7;
+  for (const x of [fx[0], fx[2]]) for (const z of fz) box(.12, top - .2, .12, steel, x, .2, z, EL);
+  for (const z of fz) box(5.1, .1, .1, steel, .95, top, z, EL);
+  for (const x of fx) box(.1, .1, 4.5, steel, x, top, .35, EL);
+  for (const z of fz) for (const [x0, x1] of [[fx[0], fx[1]], [fx[1], fx[2]]]) rod(V(x0, top, z), V(x1, top - .6, z), .03, steel, EL);
+  /* white water where the paddles bite, and foam downstream */
+  const SPLASH = [], spM = new THREE.MeshBasicMaterial({ color:'#ffffff', transparent:true, opacity:.8, depthWrite:false });
+  for (let i = 0; i < 16; i++) { const d = new THREE.Mesh(new THREE.SphereGeometry(.07 + (i % 3) * .03, 6, 4), spM.clone()); EL.add(d); SPLASH.push({ d, ph:i / 16, z:(hash2(i, 5) - .5) * .8, sx:hash2(i, 9) }); }
+  const foam = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 1.1), new THREE.MeshBasicMaterial({ color:'#f4fbff', transparent:true, opacity:.4, depthWrite:false }));
+  foam.rotation.x = -Math.PI / 2; foam.position.set(1.55, .94, 0); EL.add(foam);
+  ELIZA = { wheel, PUL, SPLASH, foam };
   WHEEL = wheel;
+  /* green coolant discharge pipe from the radiators to the waterway */
+  const gp = [V(-30.8, 2.3, -9.4), V(-24.85, 2.3, -9.4), V(-24.85, 2.3, -4.75), V(-24.85, 2.05, -4.75)];
+  for (let i = 0; i < gp.length - 1; i++) rod(gp[i], gp[i + 1], .26, green);
+  for (const v of gp.slice(1, 3)) { const el = add(new THREE.Mesh(new THREE.SphereGeometry(.27, 10, 8), mat(green))); el.position.copy(v); }
+  for (const v of [gp[1], gp[2]]) { const fl = add(new THREE.Mesh(new THREE.CylinderGeometry(.33, .33, .1, 12), mat('#167a43'))); fl.position.copy(v); }
+  for (const [x, z] of [[-27.8, -9.4], [-24.85, -7.1]]) box(.12, 2.3 - .26 - (gh(x, z) - .2), .12, steel, x, gh(x, z) - .2, z);
   /* powerhouse */
-  const hx = -21.6, hz = -4.5, hy = gh(hx, hz) - .15;
+  const hx = -19.6, hz = -6.6, hy = gh(hx, hz) - .15;
   box(2.2, 2.2, 2.2, '#e9e4d8', hx, hy, hz); box(2.6, .25, 2.6, '#2f6f9f', hx, hy + 2.2, hz);
   box(.8, 1.3, .1, '#4b6475', hx + .4, hy, hz + 1.11);
   const es = new THREE.Mesh(new THREE.PlaneGeometry(2, .5), new THREE.MeshBasicMaterial({ map:label('Eco En Liza', 400, 100, '#ffd23f', '#1b1a10', 56) })); es.position.set(hx, hy + 1.65, hz + 1.13); scene.add(es);
@@ -1375,6 +1445,90 @@ function evTanker() {
   sideText(g, label('BBM untuk PLTD Siantan', 640, 112, '#ffffff', '#0a6fb0', 56), 3, 1.45, -1.1, .74);
   wheels(g, [1.9, -1.3, -2.3]); return g;
 }
+/* ---------------- SIMBA: fuel oil by sea, a barge at the fuel jetty pumping into the plant's tanks ---------------- */
+let FUEL;
+{
+  const a = -2.9, r0 = rad(a) * .85, JX = Math.cos(a) * r0, JZ = Math.sin(a) * r0, ux = [Math.sin(a), -Math.cos(a)], uz = [Math.cos(a), Math.sin(a)];
+  const J = new THREE.Group(); J.position.set(JX, 0, JZ); J.rotation.y = Math.atan2(Math.cos(a), Math.sin(a)); scene.add(J);
+  /* a design-space point at jetty-local (lx, y, lz), so flows land on the jetty after the layout spreads */
+  const jp = (lx, y, lz) => att(JX, 0, JZ, lx * ux[0] + lz * uz[0], y, lx * ux[1] + lz * uz[1]);
+  const L = 24, dy = 1.6, con = '#cfcac0', pile = '#a8a296';
+  box(2.4, .3, L, con, 0, dy - .3, L / 2, J);
+  for (let t = 2; t <= L; t += 3) for (const sx of [-.9, .9]) cyl(.2, .2, 7, pile, sx, dy - 7.3, t, 8, J);
+  box(7, .4, 5.4, con, -1.6, dy - .4, L + 2.5, J);
+  for (const [px, pz] of [[-4.6, L + .2], [-4.6, L + 4.8], [1.4, L + .2], [1.4, L + 4.8], [-1.6, L + 2.5]]) cyl(.26, .26, 7, pile, px, dy - 7.4, pz, 8, J);
+  for (const sx of [-1.15, 1.15]) { for (let t = 1; t < L; t += 2) box(.05, .8, .05, '#eef0f2', sx, dy, t, J); box(.05, .05, L - 1, '#eef0f2', sx, dy + .8, L / 2, J); }
+  for (const pz of [L + .6, L + 4.4]) cyl(.18, .22, .4, '#2f3439', -4.75, dy, pz, 8, J);
+  for (const pz of [L + 1.4, L + 2.5, L + 3.6]) cyl(.28, .28, 1.4, '#1c1c1c', -5.38, dy - 1.2, pz, 10, J);
+  /* breasting dolphins fore and aft of the head */
+  for (const pz of [L - 4, L + 9]) { cyl(.9, .9, 7.5, pile, -5.0, dy - 7.4, pz, 10, J); box(2, .4, 2, con, -5.0, dy - .3, pz, J); cyl(.2, .2, 1.3, '#1c1c1c', -5.92, dy - 1.1, pz, 10, J); cyl(.17, .2, .4, '#2f3439', -5.0, dy + .1, pz, 8, J); }
+  /* manifold with valves, a small hose crane and a lamp */
+  const pipeY = dy + .45;
+  box(.5, .55, .5, '#2f6f9f', -3.6, dy, L + 2.5, J);
+  for (const pz of [L + 2.1, L + 2.9]) { const hw = add(new THREE.Mesh(new THREE.TorusGeometry(.16, .035, 5, 12), mat('#d8342c')), J); hw.position.set(-3.6, dy + .8, pz); hw.rotation.x = Math.PI / 2; cyl(.03, .03, .25, '#5b636c', -3.6, dy + .55, pz, 5, J); }
+  box(.25, 3.2, .25, '#f5c518', -2.6, dy, L + 4.2, J); const jib = box(2.4, .18, .18, '#f5c518', -3.7, dy + 3.1, L + 4.2, J); jib.rotation.z = -.12;
+  rod(V(-4.8, dy + 3.2, L + 4.2), V(-4.8, dy + 1.4, L + 3.2), .02, '#333', J);
+  cyl(.05, .06, 3.4, '#3a3f45', 1, dy, L + 4.8, 5, J); box(.5, .12, .25, '#3d434a', 1, dy + 3.4, L + 4.8, J);
+  const sg = new THREE.Mesh(new THREE.PlaneGeometry(3, .6), new THREE.MeshBasicMaterial({ map:label('Dermaga BBM', 512, 102, '#0a6fb0', '#ffffff', 58) }));
+  sg.position.set(1.6, dy + 1.9, 1.2); sg.rotation.y = Math.PI; J.add(sg); box(.08, 1.6, .08, '#5b636c', 1.6, dy, 1.25, J);
+  rod(V(-.7, pipeY, 0), V(-.7, pipeY, L + 2.5), .14, '#e8e2d0', J); rod(V(-.7, pipeY, L + 2.5), V(-3.35, pipeY, L + 2.5), .14, '#e8e2d0', J);
+  for (let t = 1.5; t < L + 2; t += 2.5) box(.12, .35, .3, '#6b737b', -.7, dy, t, J);
+  /* the barge, moored alongside, with a tug at its stern */
+  const BG = new THREE.Group(); BG.position.set(-8.4, 0, L + 2.5); J.add(BG);
+  const hl = 13.5, hw = 4.6;
+  box(hw, 1.9, hl - 1.6, '#2d3238', 0, -1.1, 0, BG); box(hw + .04, .45, hl - 1.56, '#a0322a', 0, -1.1, 0, BG);
+  for (const sd of [-1, 1]) { const rk = box(hw, 1.2, 1.6, '#2d3238', 0, -.2, sd * (hl / 2 - .55), BG); rk.rotation.x = sd * .55; }
+  box(hw - .1, .08, hl - 1.2, '#7a3b2e', 0, .8, 0, BG);
+  for (const sd of [-1, 1]) box(.12, .3, hl - 1.4, '#2d3238', sd * (hw / 2 - .06), .85, 0, BG);
+  box(3, .5, 8.6, '#3b4148', 0, .85, -.4, BG);
+  for (const hz of [-3.6, -1.2, 1.2, 3.4]) cyl(.36, .36, .16, '#e0782b', -.4, 1.35, hz, 10, BG);
+  rod(V(1.15, 1.45, -4.4), V(1.15, 1.45, 3.8), .09, '#c9ced3', BG); rod(V(1.15, 1.45, 0), V(2.0, 1.45, 0), .09, '#c9ced3', BG);
+  const mv = add(new THREE.Mesh(new THREE.TorusGeometry(.14, .03, 5, 12), mat('#d8342c')), BG); mv.position.set(1.6, 1.75, 0); mv.rotation.x = Math.PI / 2;
+  for (const bz of [-5.4, 5.4]) cyl(.12, .14, .35, '#1c1c1c', 2.0, .85, bz, 6, BG);
+  sideText(BG, label('TONGKANG BBM', 640, 112, '#2d3238', '#ffffff', 64), 4.6, .15, -1.5, hw / 2 + .02);
+  const TG = new THREE.Group(); TG.position.set(-hw / 2 - 1.45, 0, -1.2); BG.add(TG);
+  box(2.6, 1.5, 4.4, '#1f4e79', 0, -.9, 0, TG); const bow = box(1.84, 1.5, 1.84, '#1f4e79', 0, -.9, 2.2, TG); bow.rotation.y = Math.PI / 4;
+  box(2.62, .3, 4.42, '#a0322a', 0, -.9, 0, TG); box(2.5, .08, 4.3, '#c9ced3', 0, .6, 0, TG);
+  box(1.8, 1.1, 2.2, '#f4f6f7', 0, .68, -.5, TG); box(1.5, .7, 1.4, '#f4f6f7', 0, 1.78, -.2, TG); box(1.52, .32, 1.42, winMat, 0, 2.05, -.2, TG); box(1.7, .1, 1.6, '#1f4e79', 0, 2.48, -.2, TG);
+  cyl(.2, .22, 1.1, '#e0782b', 0, 1.78, -1.4, 8, TG); cyl(.21, .21, .2, '#1c1c1c', 0, 2.85, -1.4, 8, TG);
+  for (let k = 0; k < 5; k++) { const ty = add(new THREE.Mesh(new THREE.TorusGeometry(.2, .08, 5, 10), mat('#1c1c1c')), TG); ty.position.set(1.36, .2, -1.6 + k * .8); ty.rotation.y = Math.PI / 2; }
+  /* mooring lines and the cargo hose */
+  for (const [b, d] of [[[-6.4, 1.0, L - 2.9], [-4.75, dy + .3, L + .6]], [[-6.4, 1.0, L + 7.9], [-4.75, dy + .3, L + 4.4]]]) rod(V(...b), V(...d), .03, '#e8d9a8', J);
+  const hose = new THREE.QuadraticBezierCurve3(V(-6.4, 1.45, L + 2.5), V(-5.0, .7, L + 2.5), V(-3.6, dy + .4, L + 2.5));
+  add(new THREE.Mesh(new THREE.TubeGeometry(hose, 12, .12, 6), mat('#1c1c1c')), J);
+  /* onshore pipeline on sleepers, round the south of the plant, to the pump by the tanks */
+  const PY = gh(-30, -14) - .2, onPad = (x, z) => x > -38 && x < -22 && z > -20 && z < -8;
+  const yAt = (x, z) => onPad(x, z) ? PY + .85 : gh(x, z) + .45;
+  const root = jp(-.7, pipeY, 0), RUN = [[-40.9, -11.6], [-40.9, -20.5], [-39.3, -20.5], [-25.6, -20.5], [-25.6, -19.2], [-24.45, -19.2]];
+  const pts = [root];
+  RUN.forEach(([x, z], i) => { const [px, pz] = i ? RUN[i - 1] : [root.x, root.z], n = Math.max(1, Math.round(Math.hypot(x - px, z - pz) / 2.5));
+    for (let k = 1; k <= n; k++) { const qx = px + (x - px) * k / n, qz = pz + (z - pz) * k / n; pts.push(V(qx, yAt(qx, qz), qz)); } });
+  const CUR = [];
+  for (let i = 0; i < pts.length - 1; i++) {
+    const c = new THREE.LineCurve3(pts[i].clone(), pts[i + 1].clone()); CUR.push(new THREE.LineCurve3(pts[i].clone(), pts[i + 1].clone()));
+    const m = add(new THREE.Mesh(new THREE.TubeGeometry(c, 1, .14, 6), mat('#e8e2d0'))); m.userData.cv = [c, 1, .14, 6];
+    if (i) { const v = pts[i]; if (!onPad(v.x, v.z)) box(.14, v.y - gh(v.x, v.z) + .1, .5, '#6b737b', v.x, gh(v.x, v.z) - .2, v.z); }
+  }
+  /* pump skid: suction from the west, motor to the east, discharge up and into tank 1 */
+  const pz = -19.2;
+  box(2.4, .15, 1.2, '#9aa3ab', -23.6, PY + .4, pz);
+  const vol = add(new THREE.Mesh(new THREE.CylinderGeometry(.38, .38, .34, 14), mat('#c23b2f'))); vol.rotation.z = Math.PI / 2; vol.position.set(-24.2, PY + .95, pz);
+  box(.45, .4, .5, '#f5c518', -23.75, PY + .7, pz);
+  const mot = add(new THREE.Mesh(new THREE.CylinderGeometry(.3, .3, .8, 14), mat('#2f6f9f'))); mot.rotation.z = Math.PI / 2; mot.position.set(-23.1, PY + .95, pz);
+  const fan = new THREE.Group(); fan.position.set(-22.62, PY + .95, pz); scene.add(fan);
+  for (let k = 0; k < 3; k++) { const bg = new THREE.Group(); bg.rotation.x = k * Math.PI * 2 / 3; fan.add(bg); box(.04, .42, .12, '#e9edf0', 0, 0, 0, bg); }
+  const dis = [V(-24.2, PY + 1.3, pz), V(-24.2, PY + 3.4, pz), V(-24.6, PY + 3.4, -17.6), V(-24.6, PY + 3.0, -17.6)];
+  for (let i = 0; i < dis.length - 1; i++) { rod(dis[i], dis[i + 1], .14, '#e8e2d0'); CUR.push(new THREE.LineCurve3(dis[i].clone(), dis[i + 1].clone())); }
+  const pl = new THREE.Mesh(new THREE.PlaneGeometry(2, .45), new THREE.MeshBasicMaterial({ map:label('Pompa BBM', 400, 90, '#ffffff', '#0a6fb0', 52) })); pl.position.set(-23.6, PY + 1.75, pz - .62); pl.rotation.y = Math.PI; scene.add(pl);
+  /* fuel moving: barge manifold, hose, jetty, pipeline, pump, tank */
+  const head = [jp(-6.4, 1.6, L + 2.5), jp(-5.0, 1.05, L + 2.5), jp(-3.6, dy + .55, L + 2.5), jp(-3.35, pipeY + .02, L + 2.5), jp(-.7, pipeY + .02, L + 2.5), jp(-.7, pipeY + .02, 0)];
+  const seq = [];
+  for (let i = 0; i < head.length - 1; i++) seq.push(new THREE.LineCurve3(head[i], head[i + 1]));
+  seq.push(...CUR);
+  flow(seq, 46, 5, '#ffb020');
+  FUEL = { BG, fan };
+}
+
 const LOOP = [[-41, 9], [-44.5, 14], [-45, 22], [-40.5, 30], [-38, 36.5], [-28, 41], [-16, 41.5], [4, 40.2], [8.5, 35.5], [10, 29], [10, 19], [10, 8], [8, 2], [-14, 16], [-25, 9], [-33, 9], [-41, 9]];
 const RT = { A:[[34, 8], [10, 8], [8, 2], [2, -10], [-14, -18], [-21, -11]], D:[[-33, 2.5], [-33, 17]], E:[[34, 8], [10, 8], [10, 19], [32, 19]], L:LOOP, R:[...LOOP].reverse() };
 const mkR = (pts, loop) => { let L = 0; const segs = pts.slice(1).map((b, i) => { const a = pts[i], len = Math.hypot(b[0] - a[0], b[1] - a[1]), q = { a, b, len, s0:L }; L += len; return q; }); return { segs, L, loop }; };
@@ -1890,7 +2044,7 @@ function go(id) {
   else {
     const Z = ZONES.find(z => z.id === id), tg = mapV(V(...Z.at)); tg.y -= 2;
     const off = V(...Z.off); if (mobile()) { off.multiplyScalar(1.45); tg.add(off.clone().setY(0).normalize().multiplyScalar(off.length() * .1)); }
-    if (!mobile()) { const right = new THREE.Vector3().crossVectors(off.clone().setY(0).normalize(), UP).multiplyScalar(-9); tg.add(right); }
+    if (!mobile()) { const right = new THREE.Vector3().crossVectors(off.clone().setY(0).normalize(), UP).multiplyScalar(-9); tg.add(right); if (Z.aim) tg.add(V(Z.aim[0], 0, Z.aim[1])); }
     flyTo(tg.clone().add(off), tg);
   }
   PINS.forEach(p => p.el.classList.toggle('on', p.id === id));
@@ -1996,7 +2150,9 @@ function frame() {
   FLAGGED.forEach(({ m, r }, i) => { m.rotation.y = T0 * 1.5; m.position.y = m.userData.y + Math.sin(T0 * 2 + i) * .3; const s = 1 + (T0 * .8 + i * .3) % 1 * .7; r.scale.set(s, s, s); r.material.opacity = .7 * (1 - (T0 * .8 + i * .3) % 1); });
   CLOUDS.forEach(c => { c.position.x += c.userData.v * dt * 2; if (c.position.x > 340) c.position.x = -340; });
   puffs.forEach(p => { const u = (p.userData.t + T0 * .12) % 1; p.position.copy(p.userData.s).add(V(u * 4, u * 7, -u * 2)); mapV(p.position); p.scale.setScalar(.6 + u * 1.8); p.material.opacity = .6 * (1 - u); });
-  WHEEL.rotation.z = -T0 * 2.5;
+  { const w = T0 * 1.6; ELIZA.wheel.rotation.z = w; ELIZA.PUL.forEach(p => { p.g.rotation.z = w * p.ratio; });
+    ELIZA.SPLASH.forEach(s => { const u = (T0 * 1.3 + s.ph) % 1; s.d.position.set(.45 + u * (1.1 + s.sx * .6), .92 + Math.sin(u * Math.PI) * (.35 + s.sx * .35), s.z); s.d.material.opacity = .85 * (1 - u); });
+    ELIZA.foam.material.opacity = .32 + Math.sin(T0 * 5) * .06; }
   aqLed.visible = (T0 % 1.4) < .7;
   ROTORS.forEach(r => r.rot.rotation.z -= dt * r.v * (1 + storm * .8 + wet * .3));
   FLOATS.forEach(f => { f.g.position.y = wave(f.g.position.x, f.g.position.z, T0, amp) + .25; f.g.rotation.x = Math.sin(T0 + f.x) * .03 * amp; });
@@ -2004,6 +2160,7 @@ function frame() {
   drive(dt, ph); stepAgents(dt); animLife(T0); animPort(T0); animGlasgow(T0, dt);
   SIGNALS.forEach(s => { const go = s.ns ? ph === 0 : ph === 1; s.r.material.color.set(go ? '#3a1210' : '#ff3b30'); s.gr.material.color.set(go ? '#34c759' : '#0f2a17'); });
   if (SHIP) { SHIP.position.y = Math.sin(T0 * .7) * .1 * amp; SHIP.rotation.x = Math.sin(T0 * .5) * .006 * amp; }
+  FUEL.BG.position.y = Math.sin(T0 * .8) * .07 * amp; FUEL.BG.rotation.z = Math.sin(T0 * .6) * .012 * amp; FUEL.fan.rotation.x = T0 * 14;
   boat.position.y = Math.sin(T0 * 1.2) * .25 * amp; boat.rotation.z = Math.sin(T0 * .9) * .04 * amp;
   /* snow */
   snowP.visible = snow > .02; snowP.material.opacity = Math.min(1, snow * 1.2) * (1 - night * .3);
