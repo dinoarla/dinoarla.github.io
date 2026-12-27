@@ -19,64 +19,50 @@ layout: default
   {% assign post_eyebrow = page.categories.first | capitalize %}
 {% endif %}
 
-<div class="post">
+<div class="post post-v2">
+  <div class="post-progress" aria-hidden="true"><span></span></div>
   <header class="post-header">
     <div class="header-bar-v2">
       <p class="header-eyebrow">{{ post_eyebrow }}</p>
       <h1 data-toc-skip>{{ page.title }}</h1>
       {% if page.description %}
-        <h2 data-toc-skip>{{ page.description }}</h2>
+        <p class="post-dek">{{ page.description | truncatewords: 30 }}</p>
       {% endif %}
     </div>
     {% assign read_min = content | strip_html | number_of_words | divided_by: 200 | at_least: 1 %}
-    <p class="post-meta">
-      <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%B %-d, %Y' }}</time>
-      <span class="post-meta-dot">&middot;</span> {{ read_min }} min read
-      {% if page.author -%}
-        <span class="post-meta-dot">&middot;</span> {{ page.author -}}
-      {%- endif %}
-      {% if page.last_updated -%}
-        <span class="post-meta-dot">&middot;</span> updated {{ page.last_updated | date: '%B %-d, %Y' -}}
-      {%- endif %}
-      {% if page.meta -%}
-        <span class="post-meta-dot">&middot;</span> {{ page.meta -}}
-      {%- endif %}
-    </p>
-    <p class="post-tags">
-      {% if url_beginning == '/blog/' %}
-        <a href="{{ year | prepend: '/blog/' | prepend: site.baseurl}}"> <i class="fa-solid fa-calendar fa-sm"></i> {{ year }} </a>
-      {% else %}
-        <i class="fa-solid fa-calendar fa-sm"></i> {{ year }}
-      {% endif %}
-      {% if tags != '' %}
-        &nbsp; &middot; &nbsp;
-        {% for tag in page.tags %}
+    <div class="post-byline">
+      <img class="post-avatar" src="{{ '/assets/img/prof_pic.jpg' | relative_url }}" alt="Dino Arla" width="40" height="40" loading="lazy">
+      <div class="post-byline-text">
+        <span class="post-author">{{ page.author | default: 'Dino Arla' }}</span>
+        <span class="post-meta">
+          <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%B %-d, %Y' }}</time>
+          <span class="post-meta-dot">&middot;</span> {{ read_min }} min read
+          {% if page.last_updated -%}
+            <span class="post-meta-dot">&middot;</span> updated {{ page.last_updated | date: '%B %-d, %Y' -}}
+          {%- endif %}
+        </span>
+      </div>
+    </div>
+    <p class="post-chips">
+      {% for category in page.categories %}
+        {% if url_beginning == '/blog/' %}
+          <a class="post-chip is-cat" href="{{ category | slugify | prepend: '/blog/category/' | prepend: site.baseurl }}">
+            {{- category | capitalize -}}
+          </a>
+        {% else %}
+          <span class="post-chip is-cat">{{ category | capitalize }}</span>
+        {% endif %}
+      {% endfor %}
+      {% for tag in page.tags %}
+        {% unless page.categories contains tag %}
           {% if url_beginning == '/blog/' %}
-            <a href="{{ tag | slugify | prepend: '/blog/tag/' | prepend: site.baseurl}}"> <i class="fa-solid fa-hashtag fa-sm"></i> {{ tag }}</a>
+            <a class="post-chip" href="{{ tag | slugify | prepend: '/blog/tag/' | prepend: site.baseurl }}">#{{ tag }}</a>
           {% else %}
-            <i class="fa-solid fa-hashtag fa-sm"></i> {{ tag }}
+            <span class="post-chip">#{{ tag }}</span>
           {% endif %}
-          {% unless forloop.last %}
-            &nbsp;
-          {% endunless %}
-        {% endfor %}
-      {% endif %}
-
-      {% if categories != '' %}
-        &nbsp; &middot; &nbsp;
-        {% for category in page.categories %}
-          {% if url_beginning == '/blog/' %}
-            <a href="{{ category | slugify | prepend: '/blog/category/' | prepend: site.baseurl}}">
-              <i class="fa-solid fa-tag fa-sm"></i> {{ category -}}
-            </a>
-          {% else %}
-            <i class="fa-solid fa-tag fa-sm"></i> {{ category }}
-          {% endif %}
-          {% unless forloop.last %}
-            &nbsp;
-          {% endunless %}
-        {% endfor %}
-      {% endif %}
+        {% endunless %}
+      {% endfor %}
+      <span class="post-chip is-year">{{ year }}</span>
     </p>
   </header>
 
@@ -103,6 +89,47 @@ layout: default
     </div>
   {% endif %}
 
+  {% assign share_url = page.url | absolute_url %}
+  <footer class="post-end">
+    <div class="post-share">
+      <span class="post-share-label">Share</span>
+      <a
+        href="https://www.linkedin.com/sharing/share-offsite/?url={{ share_url | url_encode }}"
+        target="_blank"
+        rel="noopener"
+        aria-label="Share on LinkedIn"
+        ><i class="fa-brands fa-linkedin-in"></i
+      ></a>
+      <a
+        href="https://wa.me/?text={{ page.title | append: ' ' | append: share_url | url_encode }}"
+        target="_blank"
+        rel="noopener"
+        aria-label="Share on WhatsApp"
+        ><i class="fa-brands fa-whatsapp"></i
+      ></a>
+      <a
+        href="https://twitter.com/intent/tweet?url={{ share_url | url_encode }}&text={{ page.title | url_encode }}"
+        target="_blank"
+        rel="noopener"
+        aria-label="Share on X"
+        ><i class="fa-brands fa-x-twitter"></i
+      ></a>
+      <button type="button" class="post-copy" data-url="{{ share_url }}" aria-label="Copy link">
+        <i class="fa-solid fa-link"></i><span>Copy link</span>
+      </button>
+    </div>
+    <div class="post-author-card">
+      <img src="{{ '/assets/img/prof_pic.jpg' | relative_url }}" alt="Dino Arla" width="64" height="64" loading="lazy">
+      <div>
+        <p class="pac-name">Written by Dino Arla</p>
+        <p class="pac-bio">
+          Engineer at PLN working on machine learning for electricity utilities: theft detection, forecasting and smart grid analytics.
+        </p>
+        <a class="pac-link" href="{{ '/' | relative_url }}">More about me &rarr;</a>
+      </div>
+    </div>
+  </footer>
+
   {% if site.related_blog_posts.enabled %}
     {% if page.related_posts == null or page.related_posts %}
       {% include related_posts.liquid %}
@@ -116,3 +143,34 @@ layout: default
     {% include giscus.liquid %}
   {% endif %}
 </div>
+
+<script>
+  (function () {
+    var bar = document.querySelector('.post-progress span');
+    var art = document.querySelector('.post-v2 .post-content');
+    if (bar && art) {
+      var tick = function () {
+        var r = art.getBoundingClientRect(),
+          h = r.height - window.innerHeight * 0.6;
+        var p = h > 0 ? Math.min(1, Math.max(0, -r.top / h)) : 1;
+        bar.style.transform = 'scaleX(' + p + ')';
+      };
+      window.addEventListener('scroll', tick, { passive: true });
+      window.addEventListener('resize', tick);
+      tick();
+    }
+    var cp = document.querySelector('.post-copy');
+    if (cp) {
+      cp.addEventListener('click', function () {
+        navigator.clipboard &&
+          navigator.clipboard.writeText(cp.dataset.url).then(function () {
+            var t = cp.querySelector('span');
+            t.textContent = 'Copied';
+            setTimeout(function () {
+              t.textContent = 'Copy link';
+            }, 1600);
+          });
+      });
+    }
+  })();
+</script>

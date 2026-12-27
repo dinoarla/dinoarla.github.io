@@ -22,7 +22,8 @@
 
     <!-- Content -->
     <div class="container mt-5" role="main">
-      {% if page.toc and page.toc.sidebar %}
+      {% assign toc_n = content | split: '<h2 id=' | size | minus: 1 %}
+      {% if page.toc and page.toc.sidebar and toc_n >= 3 %}
         {% if page.toc.sidebar == 'right' %}
           <div class="row">
             <!-- main content area -->

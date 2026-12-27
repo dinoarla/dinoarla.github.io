@@ -53,7 +53,7 @@
               </span>
               <span class="cert-title">{{ cert.title | replace: 'Certificate of Competency - ', '' }}</span>
               <span class="cert-foot">
-                {% if g contains 'Competent' %}
+                {% if g contains 'Competent' or g contains 'Member' %}
                   <span class="cert-grade g-k">{{ g }}</span>
                 {% elsif g1 == 'A' %}
                   {% if g contains '100' -%}
