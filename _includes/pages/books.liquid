@@ -53,6 +53,12 @@
                 <div class="bk-body">
                   <h3>{{ b.title }}</h3>
                   <p class="bk-author">{{ b.author }}</p>
+                  {% if b.pages %}
+                    <p class="bk-pages">
+                      {{ b.pages }}
+                      {% if page.lang == 'id' %}halaman{% else %}pages{% endif %}
+                    </p>
+                  {% endif %}
                   <p class="bk-sum">{{ b.summary }}</p>
                 </div>
               </article>

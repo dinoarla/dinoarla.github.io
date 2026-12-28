@@ -18,148 +18,201 @@
   author: "Chris McChesney, Sean Covey & Jim Huling"
   shelf: leadership
   cover: 4dx.jpg
+  pages: 352
   summary: "Strategy fails in the whirlwind of daily work, not in the plan. The book's answer is four habits: focus on one or two wildly important goals, act on lead measures, keep a compelling scoreboard, and hold a weekly cadence of accountability."
 
 - title: "First, Break All the Rules"
   author: "Marcus Buckingham & Curt Coffman"
   shelf: leadership
   cover: first-break-all-the-rules.jpg
+  pages: 271
   summary: "Drawn from Gallup interviews with more than 80,000 managers. Great managers select for talent, define the right outcomes, and build on each person's strengths instead of trying to fix weaknesses."
 
 - title: "Influencer: The Power to Change Anything"
   author: "Kerry Patterson, Joseph Grenny et al."
   shelf: leadership
   cover: influencer.jpg
+  pages: 288
   summary: "Lasting change comes from finding a few vital behaviours and then working on six sources of influence at once: personal motivation and ability, social pressure and support, and the incentives and environment around people."
 
 - title: "Agility: Bukan Singa yang Mengembik"
   author: "Rhenald Kasali"
   shelf: leadership
   cover: agility.jpg
+  pages: 254
   summary: "Opening with Talleyrand's line that a hundred goats led by a lion are more dangerous than a hundred lions led by a goat, Kasali uses Angkasa Pura II as a case study of how organisations at the edge of chaos stay agile: quicker, more flexible and more resilient in the face of change."
 
 - title: "19 Tahun Inovasi Ketenagalistrikan Indonesia: PLN Berinovasi untuk Indonesia"
   author: "Avanti Fontana & Zainal Arifin"
   shelf: leadership
   cover: 19-tahun-inovasi-pln.jpg
+  pages: 436
   summary: "A record of how innovation grew inside PLN over nineteen years: the programmes, the people and the culture that turned employees' ideas into improvements for the national electricity company."
 
 - title: "The Fourth Industrial Revolution"
   author: "Klaus Schwab"
   shelf: technology
   cover: fourth-industrial-revolution.jpg
+  pages: 192
   summary: "Physical, digital and biological technologies are fusing faster than any earlier industrial shift. Schwab maps what this means for economies, business, government and society, and argues that the outcome depends on how we shape it."
 
 - title: "Revolusi Industri 4.0"
   author: "Astrid Savitri"
   shelf: technology
   cover: revolusi-industri-4.jpg
+  pages: 198
   summary: "An Indonesian introduction to Industry 4.0: automation, the internet of things and big data, and how individuals and companies can turn the disruption into opportunity."
 
 - title: "Artificial Intelligence in Practice"
   author: "Bernard Marr & Matt Ward"
   shelf: technology
   cover: ai-in-practice.jpg
+  pages: 358
   summary: "Fifty case studies of companies using AI to solve real problems, from retail and media to energy and healthcare, each showing the challenge, the data and technology used, and the results."
 
 - title: "Future Skills"
   author: "Bernard Marr"
   shelf: technology
   cover: future-skills.jpg
+  pages: 272
   summary: "The twenty skills and competencies people need in a digital world, from data literacy and tech savvy to creativity, emotional intelligence and adaptability."
 
 - title: "Data Mining dan Machine Learning"
   author: "Rahmadya Trias Handayanto & Herlawati"
   shelf: technology
   cover:
+  pages: 314
   summary: "An Indonesian textbook on data mining and machine learning: preparing data, then classification, clustering and prediction methods, illustrated with worked examples."
 
 - title: "How to Build a Billion Dollar App"
   author: "George Berkowski"
   shelf: technology
   cover: billion-dollar-app.jpg
+  pages: 480
   summary: "A playbook drawn from the world's most successful app companies: finding the idea, building and testing the product, growing users and revenue, and scaling the team."
 
 - title: "The Psychology of Money"
   author: "Morgan Housel"
   shelf: money
   cover: psychology-of-money.jpg
+  pages: 256
   summary: "Doing well with money depends more on behaviour than on intelligence. Short stories on compounding, luck and risk, room for error, and knowing when you have enough."
 
 - title: "Anak Muda Miliarder Saham"
   author: "Andika Sutoro Putra"
   shelf: money
   cover: anak-muda-miliarder-saham.jpg
+  pages: 144
   summary: "A young Indonesian investor's guide to the stock market: why start early, how to read a company's fundamentals, and the discipline and patience long-term investing needs."
 
 - title: "The Diary of a CEO"
   author: "Steven Bartlett"
   shelf: money
   cover: diary-of-a-ceo.jpg
+  pages: 368
   summary: "Thirty-three laws of business and life distilled from Bartlett's own companies and his podcast conversations, grouped around the self, the story, the philosophy and the team."
 
 - title: "Building a Second Brain"
   author: "Tiago Forte"
   shelf: thinking
   cover: building-a-second-brain.jpg
+  pages: 272
   summary: "A method for organising digital notes so ideas are not lost: Capture, Organise, Distil, Express (CODE), with the PARA system of projects, areas, resources and archives."
 
 - title: "The Charisma Myth"
   author: "Olivia Fox Cabane"
   shelf: thinking
   cover: charisma-myth.jpg
+  pages: 272
   summary: "Charisma is a set of learnable behaviours, not an inborn trait. It rests on presence, power and warmth, and the book gives practical exercises for each."
 
 - title: "Bicara Itu Ada Seninya"
   author: "Oh Su Hyang"
   shelf: thinking
   cover: bicara-itu-ada-seninya.jpg
+  pages: 238
   summary: "A Korean communication expert on the art of speaking well: listen first, show empathy, structure the message, and choose words that move people."
 
 - title: "Hidden Genius"
   author: "Polina Marinova Pompliano"
   shelf: thinking
   cover: hidden-genius.jpg
+  pages: 336
   summary: "Profiles of high achievers, from athletes and founders to investors and scientists, revealing the unconventional ways of thinking behind their success."
 
 - title: "Matinya Kepakaran (The Death of Expertise)"
   author: "Tom Nichols"
   shelf: thinking
   cover: matinya-kepakaran.jpg
+  pages: 320
   summary: "Why public distrust of experts and established knowledge has grown in the internet age, and why that is dangerous for good decisions and for democracy."
 
 - title: "Sejarah Ilmu Pengetahuan"
   author: "Abdul Halim Muntashir"
   shelf: history
   cover: sejarah-ilmu-pengetahuan.jpg
+  pages: 434
   summary: "The contributions of Muslim scholars to science during the Islamic Golden Age, from mathematics and astronomy to medicine and chemistry."
 
 - title: "The Interpretation of Financial Statements"
   author: "Benjamin Graham & Spencer B. Meredith"
   shelf: money
   cover: interpretation-of-financial-statements.jpg
+  pages: 165
   summary: "Benjamin Graham's short classic on reading a company's balance sheet and income statement, and on the few ratios that show whether a business is sound and fairly valued."
 
 - title: "Il Principe (The Prince)"
   author: "Niccolò Machiavelli"
   shelf: history
   cover: il-principe.jpg
+  pages: 184
   summary: "Machiavelli's 1513 handbook on how rulers win and keep power. It judges leadership by results rather than ideals, and it gave the word 'Machiavellian' to the language."
 
 - title: "Untuk Negeriku 1: Bukittinggi–Rotterdam lewat Betawi"
   author: "Mohammad Hatta"
   shelf: history
   cover: untuk-negeriku-1.jpg
+  pages: 324
   summary: "The first volume of Hatta's autobiography: a Minangkabau childhood in Bukittinggi, schooling in Padang and Batavia, and his student years in Rotterdam, where he became a leader of the independence movement."
 
 - title: "Untuk Negeriku 2: Berjuang dan Dibuang"
   author: "Mohammad Hatta"
   shelf: history
   cover: untuk-negeriku-2.jpg
+  pages: 191
   summary: "Hatta returns to the Indies to organise the national movement, is arrested by the Dutch colonial government, and spends years in exile in Boven Digoel and Banda Neira."
 
 - title: "Untuk Negeriku 3: Menuju Gerbang Kemerdekaan"
   author: "Mohammad Hatta"
   shelf: history
   cover: untuk-negeriku-3.jpg
+  pages: 230
   summary: "From the Japanese occupation to the proclamation of independence on 17 August 1945, which Hatta signed with Sukarno: the final volume of the autobiography of Indonesia's first vice-president."
+
+- title: "Hidden Potential"
+  author: "Adam Grant"
+  shelf: thinking
+  cover: hidden-potential.jpg
+  pages: 304
+  summary: "Growth depends less on natural talent than on character skills such as discipline, proactivity and the willingness to be uncomfortable, and on systems that open doors for people who start behind."
+
+- title: "The Wealth of Nations"
+  author: "Adam Smith"
+  shelf: history
+  cover: wealth-of-nations.jpg
+  pages: 1184
+  summary: "The 1776 founding text of modern economics, read in the complete original. Wealth comes from productive labour, made larger by the division of labour and by free exchange in markets, with a limited but real role for the state."
+
+- title: "The Black Swan"
+  author: "Nassim Nicholas Taleb"
+  shelf: thinking
+  cover: the-black-swan.jpg
+  pages: 444
+  summary: "Rare, high-impact events that nobody predicted shape history far more than the ordinary ones we model. We explain them only after the fact, so it is wiser to build robustness to shocks than to trust forecasts."
+
+- title: "The Millionaire Fastlane"
+  author: "MJ DeMarco"
+  shelf: money
+  cover: millionaire-fastlane.jpg
+  pages: 332
+  summary: "Saving slowly in a job for decades is a weak road to wealth. DeMarco argues for building a business system that serves many people and can grow without trading your own hours for money."
