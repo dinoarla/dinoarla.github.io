@@ -20,9 +20,17 @@
         </li>
       {% endfor %}
     </ol>
-    {% if sr.doi %}
+    <p class="sr-all">
+      <a href="{{ '/journal/series/' | append: page.series | append: '/' | relative_url }}">See the whole series &rarr;</a>
+    </p>
+    {% if sr.doi or sr.url %}
       <p class="sr-paper">
-        Based on the peer-reviewed paper <a href="https://doi.org/{{ sr.doi }}" target="_blank" rel="noopener">{{ sr.paper }}</a>.
+        Based on {% if sr.kind %}{{ sr.kind }}{% else %}the peer-reviewed paper{% endif %}
+        {% if sr.doi -%}
+          <a href="https://doi.org/{{ sr.doi }}" target="_blank" rel="noopener">{{ sr.paper }}</a>.
+        {%- else -%}
+          <a href="{{ sr.url | relative_url }}">{{ sr.paper }}</a>.
+        {%- endif %}
       </p>
     {% endif %}
   </nav>

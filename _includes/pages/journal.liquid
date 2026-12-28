@@ -22,6 +22,21 @@
     {% endfor %}
   </nav>
 
+  {% assign series_pages = site.pages | where: 'layout', 'series' | sort: 'title' %}
+  {% if series_pages.size > 0 %}
+    <nav class="jr-series" aria-label="Series">
+      <span>
+        {%- if is_id %}Seri{% else %}Series{% endif -%}
+      </span>
+      {% for s in series_pages %}
+        <a href="{{ s.url | relative_url }}">{{ site.data.series[s.series_key].title }}</a>
+      {% endfor %}
+      <a href="{{ '/journal/series/' | relative_url }}">
+        {%- if is_id %}Semua seri{% else %}All series{% endif %} &rarr;</a
+      >
+    </nav>
+  {% endif %}
+
   <p class="jr-tagbar" hidden>
     <span>
       {%- if is_id %}Tag{% else %}Tagged{% endif -%}

@@ -399,6 +399,47 @@ def lognorm_curve(x0, y0, w, h, med=0.33):
     return '<path d="M' + " L".join(f"{x:.0f} {y:.0f}" for x, y in pts) + '" stroke-width="3.4"/>'
 
 
+def waterwheel(r=150, n=10):
+    s = f'<circle cx="0" cy="0" r="{r}"/><circle cx="0" cy="0" r="18"/>'
+    for i in range(n):
+        a = i * 2 * math.pi / n
+        x1, y1 = math.cos(a) * 18, math.sin(a) * 18
+        x2, y2 = math.cos(a) * (r + 40), math.sin(a) * (r + 40)
+        s += f'<path d="M{x1:.0f} {y1:.0f} L{x2:.0f} {y2:.0f}" stroke-width="2.4"/>'
+        bx, by = math.cos(a) * (r + 40), math.sin(a) * (r + 40)
+        px, py = -math.sin(a) * 22, math.cos(a) * 22
+        s += f'<path d="M{bx-px:.0f} {by-py:.0f} L{bx+px:.0f} {by+py:.0f}" stroke-width="5"/>'
+    return s
+
+
+def pulley(r):
+    return f'<circle cx="0" cy="0" r="{r}"/><circle cx="0" cy="0" r="{max(4, r*0.18):.0f}"/>'
+
+
+def bulb():
+    return ('<path d="M-34 0 Q-34 -40 0 -44 Q34 -40 34 0 Q34 22 18 36 V52 H-18 V36 Q-34 22 -34 0 Z"/>'
+            '<path d="M-16 62 H16 M-12 72 H12" stroke-width="2.4"/>')
+
+
+def chip():
+    s = '<rect x="-70" y="-70" width="140" height="140" rx="8"/><rect x="-40" y="-40" width="80" height="80" rx="4" stroke-width="2"/>'
+    for i in range(5):
+        o = -48 + i * 24
+        s += (f'<path d="M{o} -70 v-22 M{o} 70 v22 M-70 {o} h-22 M70 {o} h22" stroke-width="2.4"/>')
+    return s
+
+
+def antenna():
+    return ('<path d="M0 0 V-120"/><path d="M-30 -150 Q0 -180 30 -150 M-50 -170 Q0 -215 50 -170" stroke-width="2.4"/>'
+            '<circle cx="0" cy="-126" r="6"/>')
+
+
+def scale_balance():
+    return ('<path d="M0 0 V-260 M-220 -230 L220 -250"/><path d="M-60 0 H60" stroke-width="4"/>'
+            '<path d="M-220 -230 L-280 -130 M-220 -230 L-160 -130 M-290 -130 Q-220 -90 -150 -130 Z" stroke-width="2.4"/>'
+            '<path d="M220 -250 L160 -150 M220 -250 L280 -150 M150 -150 Q220 -110 290 -150 Z" stroke-width="2.4"/>')
+
+
 WEST_JAVA = [(330, 330), (400, 305), (470, 292), (540, 304), (610, 286), (680, 276), (750, 282),
              (820, 268), (885, 246), (930, 238), (958, 262), (985, 296), (1045, 304), (1088, 330),
              (1096, 390), (1076, 448), (1104, 506), (1080, 560), (1000, 598), (900, 612), (800, 630),
@@ -670,6 +711,106 @@ def sc_egla5():
                  (150, 870, "340 mm and 299.2 mm: same within model resolution", 32)]
 
 
+def sc_eco1():
+    ink = '<path d="M120 520 H560 V600 H120" stroke-width="3"/><path d="M120 520 V600" stroke-width="3"/>'
+    ink += waves(560, 640, 18, amp=12, step=50) + waves(600, 690, 17, amp=10, step=50, w=2, op=.7) + waves(640, 735, 16, amp=8, step=50, w=1.8, op=.5)
+    ink += arrow(700, 600, 1000, 600, 0.0) + g(1260, 500, 0.85, chimney_plant())
+    ink += '<path d="M300 520 V420 H420 V520" stroke-width="2.4"/>'
+    return ink, [(140, 200, "the water a plant throws away", 52), (1020, 560, "0.81 m/s", 40), (1020, 610, "0.1246 m\u00b3/s", 36),
+                 (140, 660, "coolant out", 34)]
+
+
+def sc_eco2():
+    ink = g(470, 520, 1, waterwheel(140)) + waves(220, 720, 10, amp=10, step=50)
+    ink += g(470, 520, 1, pulley(60)) + g(800, 380, 1, pulley(14)) + g(800, 380, 1, pulley(60))
+    ink += g(1060, 300, 1, pulley(10)) + g(1060, 300, 1, pulley(40)) + g(1260, 260, 1, pulley(6))
+    ink += ('<path d="M470 460 L800 366 M470 580 L800 394" stroke-width="1.8"/><path d="M800 320 L1060 290 M800 440 L1060 310" stroke-width="1.8"/>'
+            '<path d="M1060 260 L1260 254 M1060 340 L1260 266" stroke-width="1.8"/>')
+    ink += '<rect x="1290" y="210" width="150" height="100" rx="14"/><path d="M1260 260 H1290" stroke-width="2.6"/>'
+    return ink, [(140, 180, "12 rpm \u2192 2,000 rpm", 54), (1250, 380, "generator", 36), (330, 820, "undershot wheel, 10 blades", 36),
+                 (760, 520, "4 pulley stages", 36)]
+
+
+def sc_eco3():
+    ink = g(420, 560, 0.85, waterwheel(140)) + waves(200, 740, 9, amp=10, step=50)
+    for i, x in enumerate(range(820, 1460, 120)):
+        ink += g(x, 400, 0.9, bulb())
+    ink += '<path d="M780 330 H1480" stroke-width="2.2"/>'
+    return ink, [(140, 200, "enough to light 70 lamps", 52), (900, 600, "361 W average", 44), (900, 660, "2.03 kWh in 5 hours", 40)]
+
+
+def sc_meter1():
+    ink = g(420, 780, 1, pole(440)) + g(424, 420, 1, transformer()) + wire(470, 380, 1100, 470, 50) + g(1180, 780, 1.1, house())
+    ink += g(1100, 600, 0.5, meter()) + '<path d="M700 470 Q760 560 840 520" stroke-width="2.6" stroke-dasharray="10 8"/>'
+    ink += g(880, 560, 0.7, magnifier(70))
+    return ink, [(140, 200, "a meter only sees itself", 54), (580, 640, "bypass", 38), (1260, 560, "meter", 34), (300, 860, "no kWh meter at the substation", 34)]
+
+
+def sc_meter2():
+    ink = g(420, 500, 1.2, chip()) + g(800, 640, 1, antenna()) + g(1200, 780, 0.9, pole(400)) + g(1203, 450, 0.9, transformer())
+    ink += '<rect x="1300" y="560" width="140" height="180" rx="10"/><path d="M1320 600 H1420 M1320 640 H1420 M1320 680 H1420" stroke-width="2"/>'
+    ink += waves(880, 460, 6, amp=12, step=50, w=2, op=.8) + arrow(560, 500, 760, 560, -0.2)
+    return ink, [(140, 180, "check the network against itself", 50), (300, 720, "STM32 + STPM10", 36), (700, 380, "GPRS + GPS", 36),
+                 (1240, 800, "local server", 34)]
+
+
+def sc_mdp1():
+    ink = g(800, 800, 1.5, scale_balance())
+    ink += g(470, 600, 0.6, building(4, 150)) + g(1130, 560, 0.9, stack(6, 130))
+    return ink, [(140, 180, "who holds the lever?", 56), (260, 720, "the planner builds", 36), (1000, 700, "the planner incentivises", 36)]
+
+
+def sc_mdp2():
+    ink = ""
+    nodes = [(800, 260), (560, 420), (1040, 420), (440, 600), (680, 600), (920, 600), (1160, 600)]
+    for (x1, y1), (x2, y2) in [(nodes[0], nodes[1]), (nodes[0], nodes[2]), (nodes[1], nodes[3]), (nodes[1], nodes[4]), (nodes[2], nodes[5]), (nodes[2], nodes[6])]:
+        ink += f'<path d="M{x1} {y1} L{x2} {y2}" stroke-width="2.4"/>'
+    for x, y in nodes:
+        ink += f'<circle cx="{x}" cy="{y}" r="34"/>'
+    ink += '<circle cx="800" cy="260" r="44" stroke-width="3.4"/>'
+    return ink, [(140, 180, "plan ahead, then act", 54), (300, 780, "value iteration \u00b7 MCTS \u00b7 greedy", 38), (1120, 300, "8 US cities", 36)]
+
+
+def sc_mdp3():
+    ink = f'<path d="{smooth(WEST_JAVA)}"/>' + waves(440, 690, 10)
+    ink += g(1320, 560, 0.8, stack(6, 120)) + arrow(1220, 500, 1010, 420, 0.2) + arrow(1220, 560, 820, 560, -0.15)
+    ink += '<path d="M780 540 l24 24 M804 540 l-24 24" stroke-width="5"/>'
+    ink += g(460, 470, 0.6, pin()) + g(560, 540, 0.6, pin())
+    return ink, [(140, 180, "when chasing the market fails", 52), (1190, 640, "private capital", 36), (330, 820, "Sukabumi \u00b7 Garut \u00b7 Tasikmalaya", 36)]
+
+
+def station():
+    # pole with a 45 degree solar panel on top and a sensor box halfway up (origin at pole foot)
+    return ('<path d="M0 0 V-420 M-60 0 H60" stroke-width="3"/>'
+            '<path d="M-130 -430 L130 -430 L80 -530 L-180 -530 Z"/><path d="M-43 -430 L-93 -530 M43 -430 L-7 -530 M-155 -480 H105" stroke-width="1.6"/>'
+            '<path d="M0 -258 H14"/><rect x="14" y="-300" width="112" height="84" rx="8"/><circle cx="44" cy="-258" r="10"/><circle cx="76" cy="-258" r="10"/>'
+            '<path d="M102 -270 v24" stroke-width="2"/>')
+
+
+def phone():
+    return ('<rect x="-70" y="-130" width="140" height="260" rx="20"/><path d="M-50 -100 H50 V90 H-50 Z" stroke-width="1.8"/>'
+            '<path d="M-38 60 L-14 20 L8 40 L36 -20" stroke-width="2.2"/><path d="M-38 -70 H20 M-38 -50 H0" stroke-width="2"/>')
+
+
+def sc_aqorta1():
+    ink = g(560, 800, 1.1, building(5, 170)) + g(780, 800, 0.8, building(3, 150)) + g(1220, 820, 1, station())
+    ink += g(300, 780, 1, car()) + '<path d="M240 700 q30 -40 70 -10 q40 -40 80 0" stroke-width="2" stroke-dasharray="8 8"/>'
+    ink += '<path d="M150 820 H1450" stroke-width="2.4"/>'
+    return ink, [(140, 200, "air you can't see, noise you stop hearing", 46), (860, 470, "one station, live data", 36), (180, 880, "CO \u00b7 ozone \u00b7 noise \u00b7 heat", 34)]
+
+
+def sc_aqorta2():
+    ink = g(620, 840, 1.15, station()) + g(1180, 230, 0.9, sun()) + arrow(1100, 290, 800, 260, 0.2)
+    ink += g(1100, 620, 1.1, chip()) + arrow(780, 560, 1000, 620, -0.2)
+    return ink, [(140, 180, "inside the station", 56), (1000, 760, "ATmega328P \u00b7 ENC28J60", 34), (760, 880, "12 V solar + battery \u00b7 78.49 Wh/day", 34)]
+
+
+def sc_aqorta3():
+    ink = g(420, 820, 1, station()) + g(800, 500, 0.9, antenna()) + g(1220, 560, 1.3, phone())
+    ink += waves(880, 450, 3, amp=12, step=50, w=2, op=.8) + arrow(520, 520, 740, 500, -0.2) + arrow(900, 560, 1110, 580, 0.2)
+    return ink, [(140, 180, "from sensor to smartphone", 54), (330, 870, "station", 34), (720, 640, "Ethernet \u2192 server", 34), (1120, 820, "live dashboard", 34)]
+
+
 SCENES = {
     "mudik": ("2023-04-15-mudik", sc_mudik),
     "happy-eid": ("2023-04-22-happy-eid-al-fitr", sc_happy_eid),
@@ -704,6 +845,17 @@ SCENES = {
     "egla-gap-3": ("2026-12-28-egla-gap-3-setting-the-gap", sc_egla3),
     "egla-gap-4": ("2026-12-28-egla-gap-4-inside-the-transient-model", sc_egla4),
     "egla-gap-5": ("2026-12-28-egla-gap-5-verification-not-change", sc_egla5),
+    "eco-en-liza-1": ("2026-12-28-eco-en-liza-1-wasted-flow", sc_eco1),
+    "eco-en-liza-2": ("2026-12-28-eco-en-liza-2-slow-wheel-fast-generator", sc_eco2),
+    "eco-en-liza-3": ("2026-12-28-eco-en-liza-3-what-it-produced", sc_eco3),
+    "smart-meter-1": ("2026-12-28-smart-meter-1-why-meters-miss-theft", sc_meter1),
+    "smart-meter-2": ("2026-12-28-smart-meter-2-the-design", sc_meter2),
+    "mdp-equity-1": ("2026-12-28-mdp-equity-1-who-holds-the-lever", sc_mdp1),
+    "mdp-equity-2": ("2026-12-28-mdp-equity-2-eight-us-cities", sc_mdp2),
+    "mdp-equity-3": ("2026-12-28-mdp-equity-3-west-java", sc_mdp3),
+    "aqorta-1": ("2026-12-28-aqorta-1-why-real-time-air-data", sc_aqorta1),
+    "aqorta-2": ("2026-12-28-aqorta-2-inside-the-station", sc_aqorta2),
+    "aqorta-3": ("2026-12-28-aqorta-3-sensor-to-smartphone", sc_aqorta3),
 }
 
 

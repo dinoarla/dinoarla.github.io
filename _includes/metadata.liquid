@@ -1,3 +1,17 @@
+{% comment %} Writer profile pages describe the writer, not the site owner. {% endcomment %}
+{% if page.collection == 'authors' %}
+  {% capture _w_title %}{{ page.name }} · Lustrous writer{% endcapture %}
+  {% capture _w_desc %}{{ page.content | markdownify | strip_html | strip | normalize_whitespace | truncatewords: 32 }}{% endcapture %}
+  {% if page.role %}
+    {% capture _w_desc %}{{ page.role }}. {{ _w_desc }}{% endcapture %}
+  {% endif %}
+  {% assign _w_slug = page.slug | default: page.name | slugify %}
+  {% capture _w_path %}/assets/img/og/writers/{{ _w_slug }}.jpg{% endcapture %}
+  {% assign _w_card = site.static_files | where: 'path', _w_path | first %}
+  {% if _w_card %}
+    {% capture _w_img %}{{ site.url }}{{ _w_path }}{% endcapture %}
+  {% endif %}
+{% endif %}
 {% if site.enable_google_verification or site.enable_bing_verification %}
   <!-- Website verification -->
   {% if site.enable_google_verification %}
@@ -15,6 +29,14 @@
 {% endif %}
 
 {% capture author_name %}{{ site.first_name }}{% if site.middle_name %} {{ site.middle_name }}{% endif %} {{ site.last_name }}{% endcapture %}
+{% comment %} Lustrous articles and writer pages name their own writer. {% endcomment %}
+{% assign page_author = author_name %}
+{% if page.collection == 'authors' %}
+  {% assign page_author = page.name %}
+{% elsif page.author_id %}
+  {% assign _pa = site.authors | where: 'slug', page.author_id | first %}
+  {% if _pa %}{% assign page_author = _pa.name %}{% endif %}
+{% endif %}
 
 <!-- Standard metadata -->
 <meta charset="utf-8">
@@ -26,20 +48,25 @@
   {% else %}
     {% capture title %}{{ site.title }}{% endcapture %}
   {% endif %}
-  {% if page.url == '/blog/index.html' %}
+  {% if _w_title %}
+    {{ _w_title }}
+  {% elsif page.url == '/blog/index.html' %}
     {{ page.title }} | {{ author_name }}
   {% elsif page.title != 'blank' and page.url != '/' %}
     {% if page.title == null or page.title == '' %}
       {{ page.date | date: '%Y' }} | {{ title }}
     {% else %}
-      {{ page.title }} | {{ author_name }}
+      {{ page.title }} | {{ page_author }}
     {% endif %}
   {% else %}
     {{ title }}
   {% endif %}
 </title>
-<meta name="author" content="{{ author_name }}">
-<meta name="description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
+<meta name="author" content="{{ page_author }}">
+<meta
+  name="description"
+  content="{% if _w_desc %}{{ _w_desc | escape }}{% elsif page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}"
+>
 {% if page.keywords or site.keywords %}
   <meta name="keywords" content="{% if page.keywords %}{{ page.keywords }}{% else %}{{ site.keywords }}{% endif %}">
 {% endif %}
@@ -54,6 +81,7 @@
 
 {% if site.serve_og_meta %}
   {% assign _og_img = page.og_image %}
+  {% if _w_img %}{% assign _og_img = _w_img %}{% endif %}
   {% if _og_img == blank and page.thumbnail %}
     {% assign _og_img = page.thumbnail | absolute_url %}
   {% endif %}
@@ -66,10 +94,13 @@
   <meta property="og:type" content="{% if is_blog_post %}article{% else %}website{% endif %}">
   <meta
     property="og:title"
-    content="{% if page.title and page.title != 'blank' and page.url != '/' and page.layout != 'about' %}{{ page.title }} | {{ author_name | strip }}{% else %}{{ title }}{% endif %}"
+    content="{% if _w_title %}{{ _w_title }}{% elsif page.title and page.title != 'blank' and page.url != '/' and page.layout != 'about' %}{{ page.title }} | {{ page_author | strip }}{% else %}{{ title }}{% endif %}"
   >
   <meta property="og:url" content="{{ page.url | prepend: site.baseurl | prepend: site.url | remove_first: 'index.html' }}">
-  <meta property="og:description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
+  <meta
+    property="og:description"
+    content="{% if _w_desc %}{{ _w_desc | escape }}{% elsif page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}"
+  >
   {% if _og_img %}
     <meta property="og:image" content="{{ _og_img }}">
     {% if page.og_image or page.thumbnail == null -%}
@@ -80,8 +111,11 @@
 
   <!-- Twitter card -->
   <meta name="twitter:card" content="{% if page.thumbnail or page.og_image %}summary_large_image{% else %}summary{% endif %}">
-  <meta name="twitter:title" content="{% if page.title %}{{ page.title }}{% else %}{{ title }}{% endif %}">
-  <meta name="twitter:description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
+  <meta name="twitter:title" content="{% if _w_title %}{{ _w_title }}{% elsif page.title %}{{ page.title }}{% else %}{{ title }}{% endif %}">
+  <meta
+    name="twitter:description"
+    content="{% if _w_desc %}{{ _w_desc | escape }}{% elsif page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}"
+  >
   {% if _og_img %}
     <meta name="twitter:image" content="{{ _og_img }}">
   {% endif %}
@@ -240,7 +274,7 @@
         "author":
         {
             "@type": "Person",
-            "name": "{{ author_name }}"
+            "name": "{{ page_author }}"
         },
         "url": "{{ page.url | prepend: site.baseurl | prepend: site.url }}",
         "@type": "{% if is_blog_post %}BlogPosting{% else %}WebSite{% endif %}",

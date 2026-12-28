@@ -7,3 +7,20 @@ egla-gap:
   title: "Tuning a line arrester against real lightning"
   paper: "Particle Swarm Optimization of Air Gap Distance for Externally Gapped Line Arrester (EGLA) on High Isokeraunic 70 kV Transmission Line Based on Field-Measured Lightning Data (IEEE ICT-PEP 2026)"
   doi: "10.1109/ICT-PEP71341.2026.11761588"
+eco-en-liza:
+  title: "Electricity from a power plant's waste water"
+  paper: "Eco En Liza: Utilization of Diesel Engine Coolant Waste Energy as a Source of Electricity for Micro Hydroelectric Power Plants (IEEE ICT-PEP 2025)"
+  doi: "10.1109/ICT-PEP67281.2025.11232224"
+smart-meter:
+  title: "A smart meter designed against theft"
+  paper: "Anti Theft Power Smart Metering System (IEEE ICT-PEP 2024)"
+  doi: "10.1109/ICT-PEP63827.2024.10732892"
+mdp-equity:
+  title: "Planning a fair energy transition"
+  paper: "Comparing Socially-Equitable Renewable Energy Budget Allocation MDP Policies in Mature and Emerging Economies (IEEE IEEM 2026, preprint arXiv:2607.10201)"
+  doi: "10.48550/arXiv.2607.10201"
+aqorta:
+  title: "AQORTA: live air-quality data from a solar-powered station"
+  kind: "the granted Indonesian patent"
+  paper: "AQORTA (Air Quality and Noise Real Time Data Acquisition), IDP000108127"
+  url: "/assets/pdf/dino-arla-deskripsi-paten-aqorta.pdf"

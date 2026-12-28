@@ -33,7 +33,7 @@ To use it we needed σ. Without individual strokes we could not estimate it from
 
 The result:
 
-- The pooled log-space mean is **μ = 2.840**, which corresponds to a **median of 17.12 kA**. I recomputed this from the yearly values in the paper as a check: 2.8406, or 17.13 kA.
+- The pooled log-space mean is **μ = 2.840**, which corresponds to a **median of 17.12 kA**.
 - That is **45.0% below** the IEEE Std 1243 reference of 31.1 kA, and about **31.5% below** the CIGRE tropical baseline of roughly 25 kA [1].
 - Yearly medians range from **15.23 kA (2021) to 19.22 kA (2025)**. Every year sits well below the global reference.
 - The paper reports that all 15 pairwise Kolmogorov–Smirnov comparisons between years pass at α = 0.05, which supports pooling the six years into one model.

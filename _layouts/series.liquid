@@ -1,0 +1,106 @@
+---
+layout: default
+---
+{% comment %} Lustrous series page: every part of one series, in order, as a shareable playlist. {% endcomment %}
+{% assign sr = site.data.series[page.series_key] %}
+{% assign parts = site.posts | where: 'series', page.series_key | sort: 'part' %}
+{% assign first = parts | first %}
+{% assign total_words = 0 %}
+{% for p in parts -%}
+  {%- assign w = p.content | number_of_words -%}
+  {%- assign total_words = total_words | plus: w -%}
+{%- endfor %}
+{% assign total_min = total_words | divided_by: 200 | at_least: 1 %}
+{% assign writer_ids = parts | map: 'author_id' | uniq %}
+{% assign share_url = page.url | absolute_url %}
+<div class="post ss">
+  <header class="ss-head">
+    <p class="ss-eyebrow"><a href="{{ '/journal/series/' | relative_url }}">Lustrous · Series</a></p>
+    <h1>{{ sr.title }}</h1>
+    {% if page.description %}
+      <p class="ss-lede">{{ page.description }}</p>
+    {% endif %}
+    <p class="ss-meta">
+      {% for wid in writer_ids %}
+        {% assign wd = site.authors | where: 'slug', wid | first %}
+        {% if wd %}
+          <a class="ss-writer" href="{{ wd.url | relative_url }}">
+            {%- include author_avatar.liquid a=wd size=28 -%}
+            <span>{{ wd.name }}</span>
+          </a>
+        {% endif %}
+      {% endfor %}
+      <span class="ss-dot">{{ parts.size }} parts · about {{ total_min }} min in total</span>
+    </p>
+    <div class="ss-actions">
+      {% if first -%}
+        <a class="ss-start" href="{{ first.url | relative_url }}">Start with Part 1 &rarr;</a>
+      {%- endif %}
+      <a
+        class="ss-icon"
+        href="https://wa.me/?text={{ sr.title | append: ' · Lustrous series ' | append: share_url | url_encode }}"
+        target="_blank"
+        rel="noopener"
+        aria-label="Share on WhatsApp"
+        ><i class="fa-brands fa-whatsapp"></i
+      ></a>
+      <a
+        class="ss-icon"
+        href="https://www.linkedin.com/sharing/share-offsite/?url={{ share_url | url_encode }}"
+        target="_blank"
+        rel="noopener"
+        aria-label="Share on LinkedIn"
+        ><i class="fa-brands fa-linkedin-in"></i
+      ></a>
+      <button type="button" class="ss-copy" data-url="{{ share_url }}"><i class="fa-solid fa-link"></i><span>Copy link</span></button>
+    </div>
+  </header>
+
+  <ol class="ss-list">
+    {% for p in parts %}
+      {% assign rt = p.content | number_of_words | divided_by: 200 | at_least: 1 %}
+      <li>
+        <a class="ss-item" href="{{ p.url | relative_url }}">
+          <span class="ss-thumb">
+            {%- if p.thumbnail %}<img src="{{ p.thumbnail | relative_url }}" alt="" loading="lazy">{% endif -%}
+          ></span>
+          <span class="ss-body">
+            <span class="ss-part">Part {{ p.part }} · {{ rt }} min</span>
+            <span class="ss-title">{{ p.title }}</span>
+            <span class="ss-sum">{{ p.description }}</span>
+          </span>
+        </a>
+      </li>
+    {% endfor %}
+  </ol>
+
+  {% if sr.paper %}
+    <p class="ss-paper">
+      Based on {% if sr.kind %}{{ sr.kind }}{% else %}the peer-reviewed paper{% endif %}
+      {% if sr.doi -%}
+        <a href="https://doi.org/{{ sr.doi }}" target="_blank" rel="noopener">{{ sr.paper }}</a>
+      {%- elsif sr.url -%}
+        <a href="{{ sr.url | relative_url }}">{{ sr.paper }}</a>
+      {%- else -%}
+        {{- sr.paper -}}
+      {%- endif -%}
+      .
+    </p>
+  {% endif %}
+</div>
+<script>
+  (function () {
+    var cp = document.querySelector('.ss-copy');
+    if (!cp) return;
+    cp.addEventListener('click', function () {
+      navigator.clipboard &&
+        navigator.clipboard.writeText(cp.dataset.url).then(function () {
+          var t = cp.querySelector('span');
+          t.textContent = 'Copied';
+          setTimeout(function () {
+            t.textContent = 'Copy link';
+          }, 1600);
+        });
+    });
+  })();
+</script>
