@@ -190,9 +190,14 @@ html[data-theme="dark"] {
 }
 .mobile-nav-link.nav-journal {
   color: var(--lx-color) !important;
+  -webkit-text-fill-color: var(--lx-color);
   font-family: "Caveat", cursive;
   font-weight: 700;
+  font-size: clamp(2rem, 10vw, 2.6rem);
+  line-height: 1;
+  letter-spacing: 0;
   text-transform: lowercase;
+  padding: 0.45rem 0 0.6rem;
 }
 
 // Icon-only utility buttons (search, theme toggle) — consistent pill hover
