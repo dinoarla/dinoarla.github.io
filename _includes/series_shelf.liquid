@@ -1,0 +1,40 @@
+{% comment %}
+  Shelf of Lustrous series cards. Used on /journal/ and inside the Lustrous card on About (include.feature=true).
+  include.is_id: Indonesian labels.
+{% endcomment %}
+{% assign series_pages = site.pages | where: 'layout', 'series' | sort: 'title' %}
+{% if series_pages.size > 0 %}
+  <section class="jr-shelf{% if include.feature %} is-feature{% endif %}" aria-label="Series">
+    <div class="jr-shelf-head">
+      <h2>
+        {%- if include.is_id %}Seri{% else %}Series{% endif -%}
+      </h2>
+      <p>
+        {%- if include.is_id %}Satu paper, dijelaskan dalam beberapa bacaan singkat.{% else %}One paper, explained in a few short reads.{% endif -%}
+      </p>
+      <a href="{{ '/journal/series/' | relative_url }}">
+        {%- if include.is_id %}Semua seri{% else %}All series{% endif %} &rarr;</a
+      >
+    </div>
+    <div class="jr-shelf-row">
+      {% for s in series_pages %}
+        {% assign s_parts = site.posts | where: 'series', s.series_key | sort: 'part' %}
+        {% assign s_first = s_parts | first %}
+        {% include author_lookup.liquid post=s_first %}
+        <a class="jr-shelf-card" href="{{ s.url | relative_url }}">
+          <span class="jr-shelf-img">
+            {% if s_first.thumbnail %}
+              <img src="{{ s_first.thumbnail | relative_url }}" alt="" loading="lazy" width="320" height="180">
+            {% endif %}
+            <span class="jr-shelf-badge">
+              {{- s_parts.size }}
+              {% if include.is_id %}bagian{% else %}parts{% endif -%}
+            </span>
+          </span>
+          <span class="jr-shelf-meta">{{ author_doc.name }}</span>
+          <span class="jr-shelf-title">{{ site.data.series[s.series_key].title }}</span>
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}

@@ -9,7 +9,7 @@ nav: false
 
 <div class="post ss">
   <div class="header-bar-v2">
-    <p class="header-eyebrow">Lustrous</p>
+    <p class="header-eyebrow"><span class="lx-mark">lustrous</span></p>
     <h1>Series</h1>
     <h2>Each paper, explained in a few short reads.</h2>
   </div>

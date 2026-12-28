@@ -51,6 +51,8 @@ background:#f7f8fb;display:flex;align-items:center;justify-content:center}}
 .c{{width:1104px;height:534px;background:#fff;border:1px solid #e3e7ef;border-radius:28px;
 padding:64px 72px;display:flex;gap:64px;align-items:center;position:relative}}
 .p{{width:250px;height:250px;border-radius:50%;object-fit:cover;flex:none;border:6px solid #eef3fb}}
+.lx{{font-family:Caveat,cursive;font-size:52px;font-weight:700;letter-spacing:0;text-transform:none;color:#d08a00;vertical-align:-7px;margin-right:4px}}
+@font-face{{font-family:Caveat;font-weight:700;src:url('file://{R}/assets/fonts/caveat-700-latin.woff2')}}
 .k{{font-size:20px;font-weight:700;letter-spacing:.18em;color:#0076df;text-transform:uppercase}}
 h1{{font-size:58px;line-height:1.05;font-weight:800;margin:14px 0 16px;letter-spacing:-.02em}}
 .r{{font-size:26px;font-weight:500;color:#33415c;line-height:1.3}}
@@ -59,7 +61,7 @@ h1{{font-size:58px;line-height:1.05;font-weight:800;margin:14px 0 16px;letter-sp
 .t span{{font-size:18px;color:#1d2b45;background:#f1f4f9;border-radius:999px;padding:8px 16px}}
 .u{{position:absolute;left:72px;bottom:40px;font-size:20px;color:#8a94a6}}
 </style></head><body><div class="c"><img class="p" src="{photo}"><div>
-<p class="k">Lustrous · Writer</p><h1>{e(a.get("name"))}</h1>
+<p class="k"><span class="lx">lustrous</span> · Writer</p><h1>{e(a.get("name"))}</h1>
 <p class="r">{e(a.get("role"))}</p><p class="o">{e(org)}</p><div class="t">{tags}</div></div>
 <p class="u">dinoarla.com/journal/authors</p></div></body></html>"""
 

@@ -15,7 +15,9 @@ layout: default
 {% assign share_url = page.url | absolute_url %}
 <div class="post ss">
   <header class="ss-head">
-    <p class="ss-eyebrow"><a href="{{ '/journal/series/' | relative_url }}">Lustrous · Series</a></p>
+    <p class="ss-eyebrow">
+      <a href="{{ '/journal/series/' | relative_url }}"><span class="lx-mark">lustrous</span><span class="lx-sep">·</span>Series</a>
+    </p>
     <h1>{{ sr.title }}</h1>
     {% if page.description %}
       <p class="ss-lede">{{ page.description }}</p>
@@ -63,7 +65,8 @@ layout: default
         <a class="ss-item" href="{{ p.url | relative_url }}">
           <span class="ss-thumb">
             {%- if p.thumbnail %}<img src="{{ p.thumbnail | relative_url }}" alt="" loading="lazy">{% endif -%}
-          ></span>
+            ></span
+          >
           <span class="ss-body">
             <span class="ss-part">Part {{ p.part }} · {{ rt }} min</span>
             <span class="ss-title">{{ p.title }}</span>

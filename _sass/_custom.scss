@@ -120,15 +120,59 @@ html[data-theme="dark"] .navbar {
   }
 }
 
+// Lustrous wordmark: the handwritten "lustrous" from the sketch covers
+@font-face {
+  font-family: "Caveat";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/caveat-700-latin.woff2") format("woff2");
+}
+:root {
+  --lx-color: #d08a00;
+}
+html[data-theme="dark"] {
+  --lx-color: #f0a83a;
+}
+.lx-mark {
+  font-family: "Caveat", cursive;
+  font-weight: 700;
+  font-size: 1.85rem;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--lx-color);
+}
+.lx-sep {
+  margin: 0 0.45rem 0 0.35rem;
+  opacity: 0.6;
+}
+.header-eyebrow .lx-mark,
+.atl-profile-eyebrow .lx-mark,
+.ss-eyebrow .lx-mark {
+  font-size: 1.75rem;
+  vertical-align: -0.12em;
+}
+.header-eyebrow:has(.lx-mark)::before {
+  display: none !important;
+}
+.jb-label .lx-mark {
+  font-size: 2.3rem;
+}
+
 // Journal: solid blue button, after Contact
 .navbar .nav-item.nav-journal {
   margin-left: 0.4rem;
   > .nav-link {
     background: var(--global-theme-color) !important;
     color: #fff !important;
-    font-weight: 600 !important;
+    font-family: "Caveat", cursive;
+    font-weight: 700 !important;
+    font-size: 1.35rem;
+    line-height: 1.1;
+    text-transform: lowercase;
     border-radius: 999px;
-    padding: 0.3rem 0.85rem !important;
+    padding: 0.12rem 0.95rem 0.22rem !important;
     box-shadow: 0 4px 12px color-mix(in srgb, var(--global-theme-color) 30%, transparent);
     transition:
       transform 0.18s ease,
@@ -145,8 +189,10 @@ html[data-theme="dark"] .navbar {
   }
 }
 .mobile-nav-link.nav-journal {
-  color: var(--global-theme-color) !important;
-  font-weight: 600;
+  color: var(--lx-color) !important;
+  font-family: "Caveat", cursive;
+  font-weight: 700;
+  text-transform: lowercase;
 }
 
 // Icon-only utility buttons (search, theme toggle) — consistent pill hover
@@ -4630,6 +4676,8 @@ a.post-next-card:hover .post-next-img img {
 
 // author page
 .atl-profile {
+  position: relative;
+  overflow: hidden;
   display: flex;
   align-items: center;
   gap: 1.75rem;
@@ -4664,6 +4712,22 @@ a.post-next-card:hover .post-next-img img {
     padding: 0.35rem 0.95rem;
     font-size: 0.84rem;
   }
+}
+.atl-monogram {
+  position: absolute;
+  top: -0.12em;
+  right: 0.12em;
+  font-size: clamp(7rem, 16vw, 11rem);
+  font-weight: 900;
+  letter-spacing: -0.06em;
+  line-height: 1;
+  color: var(--global-theme-color);
+  opacity: 0.07;
+  pointer-events: none;
+  user-select: none;
+}
+.atl-profile > :not(.atl-monogram) {
+  position: relative;
 }
 .atl-profile-eyebrow {
   font-size: 0.74rem;
@@ -4758,7 +4822,7 @@ a.post-next-card:hover .post-next-img img {
     object-fit: cover;
   }
   .jr-cover-mark {
-    font-size: 0.6rem;
+    font-size: 1.3rem;
   }
 }
 .atl-article-body {
@@ -5209,6 +5273,28 @@ a.post-next-card:hover .post-next-img img {
     text-decoration: none;
   }
 }
+.jr-shelf-img {
+  position: relative;
+  display: block;
+  margin-bottom: 0.35rem;
+  img {
+    display: block;
+    margin: 0 !important;
+  }
+}
+.jr-shelf-badge {
+  position: absolute;
+  left: 0.5rem;
+  bottom: 0.5rem;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: color-mix(in srgb, #0f1d33 72%, transparent);
+  backdrop-filter: blur(4px);
+}
 .jr-shelf-meta {
   padding: 0 0.25rem;
   font-size: 0.7rem;
@@ -5227,9 +5313,31 @@ a.post-next-card:hover .post-next-img img {
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-@media (max-width: 767.98px) {
+// About: the shelf inside the Lustrous card, a little bigger
+.jb .jr-shelf.is-feature {
+  margin: 1.6rem 0 0;
+  padding-top: 1.3rem;
+  border-top: 1px dashed var(--global-divider-color);
+  position: relative;
+  z-index: 1;
   .jr-shelf-row {
-    grid-auto-columns: 70%;
+    grid-auto-columns: calc((100% - 2 * 1rem) / 3);
+  }
+  .jr-shelf-card {
+    background: var(--global-bg-color);
+    box-shadow: 0 6px 18px -10px color-mix(in srgb, var(--global-theme-color) 45%, transparent);
+    &:hover {
+      box-shadow: 0 12px 26px -12px color-mix(in srgb, var(--global-theme-color) 60%, transparent);
+    }
+  }
+  .jr-shelf-title {
+    font-size: 0.98rem;
+  }
+}
+@media (max-width: 767.98px) {
+  .jr-shelf-row,
+  .jb .jr-shelf.is-feature .jr-shelf-row {
+    grid-auto-columns: 78%;
   }
   .jr-shelf-head p {
     display: none;
@@ -5283,13 +5391,12 @@ a.post-next-card:hover .post-next-img img {
   }
 }
 .jr-cover-mark {
-  font-size: 1.05rem;
+  font-family: "Caveat", cursive;
+  font-size: 2.4rem;
   font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  line-height: 1;
   text-align: center;
-  color: var(--global-theme-color);
+  color: var(--lx-color);
 }
 .jr-body {
   display: flex;

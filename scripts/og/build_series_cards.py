@@ -60,12 +60,14 @@ def writer_name(aid):
     return front(p).get("name", "") if os.path.exists(p) else ""
 
 
+CSS_FONT = "@font-face{font-family:Caveat;font-weight:700;src:url('file://" + R + "/assets/fonts/caveat-700-latin.woff2')}"
 CSS = """@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap');
 *{box-sizing:border-box;margin:0}body{width:1200px;height:630px;font-family:Inter,Helvetica,Arial,sans-serif;color:#1d2b45;
 background:#f7f8fb;display:flex;align-items:center;justify-content:center}
 .c{width:1104px;height:534px;background:#fff;border:1px solid #e3e7ef;border-radius:28px;padding:52px 56px;display:flex;gap:44px;position:relative}
+.lx{font-family:Caveat,cursive;font-size:46px;font-weight:700;letter-spacing:0;text-transform:none;color:#d08a00;vertical-align:-6px;margin-right:4px}
 .k{font-size:18px;font-weight:700;letter-spacing:.18em;color:#0076df;text-transform:uppercase}
-h1{font-size:44px;line-height:1.1;font-weight:800;margin:12px 0 12px;letter-spacing:-.02em}
+h1{font-size:44px;line-height:1.1;font-weight:800;margin:4px 0 12px;letter-spacing:-.02em}
 .m{font-size:21px;color:#4a5670;font-weight:500}
 ol{margin:22px 0 0;padding:0;list-style:none;counter-reset:n}
 li{counter-increment:n;font-size:18px;line-height:1.3;color:#33415c;margin:0 0 9px;display:flex;gap:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -87,8 +89,8 @@ def card_series(key, sr, parts):
             names.append(n)
     imgs = "".join(f'<img src="file://{os.path.join(R, p["thumbnail"])}">' for p in parts[:2] if p.get("thumbnail"))
     items = "".join(f"<li><span>{e(p.get('title'))}</span></li>" for p in parts[:5])
-    return (f"<!doctype html><html><head><meta charset='utf-8'><style>{CSS}</style></head><body><div class='c'>"
-            f"<div class='t'><p class='k'>Lustrous · Series</p><h1>{e(sr.get('title'))}</h1>"
+    return (f"<!doctype html><html><head><meta charset='utf-8'><style>{CSS_FONT}{CSS}</style></head><body><div class='c'>"
+            f"<div class='t'><p class='k'><span class='lx'>lustrous</span> · Series</p><h1>{e(sr.get('title'))}</h1>"
             f"<p class='m'>{len(parts)} parts · by {e(' & '.join(names))}</p><ol>{items}</ol></div>"
             f"<div class='img'>{imgs}</div><p class='u'>dinoarla.com/journal/series/{key}</p></div></body></html>")
 
@@ -97,8 +99,8 @@ def card_index(allparts):
     firsts = [v[0] for v in allparts.values() if v and v[0].get("thumbnail")][:6]
     imgs = "".join(f'<img src="file://{os.path.join(R, p["thumbnail"])}">' for p in firsts)
     n = sum(len(v) for v in allparts.values())
-    return (f"<!doctype html><html><head><meta charset='utf-8'><style>{CSS}</style></head><body><div class='c' style='align-items:center'>"
-            f"<div class='t'><p class='k'>Lustrous · Series</p><h1>Each paper, explained in a few short reads.</h1>"
+    return (f"<!doctype html><html><head><meta charset='utf-8'><style>{CSS_FONT}{CSS}</style></head><body><div class='c' style='align-items:center'>"
+            f"<div class='t'><p class='k'><span class='lx'>lustrous</span> · Series</p><h1>Each paper, explained in a few short reads.</h1>"
             f"<p class='m'>{len(allparts)} series · {n} articles</p></div><div class='g'>{imgs}</div>"
             f"<p class='u'>dinoarla.com/journal/series</p></div></body></html>")
 

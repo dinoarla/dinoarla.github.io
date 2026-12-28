@@ -7,7 +7,7 @@
 {% if is_id %}{% assign jb_px = '/id' %}{% else %}{% assign jb_px = '' %}{% endif %}
 {% assign jb_articles = site.posts | where: 'journal', true %}
 <section class="jb{% if include.hero %} is-hero{% endif %}">
-  <span class="jb-label"><i class="fa-solid fa-book-open"></i> Lustrous</span>
+  <span class="jb-label"><span class="lx-mark">lustrous</span></span>
   {% if include.hero %}
     <h1 class="jb-title">
       {%- if is_id %}Ilmu praktis tentang energi, ditulis bersama.{% else %}Practical knowledge on energy, written together.{% endif -%}
@@ -55,15 +55,6 @@
     </span>
   </p>
   {% unless include.hero %}
-    <div class="jb-topics">
-      <span class="jb-topics-h">
-        {%- if is_id %}Topik yang kami tulis{% else %}What we write about{% endif -%}
-      </span>
-      {% for t in site.data.topics %}
-        <a href="{{ '/journal/' | prepend: jb_px | append: '?topic=' | append: t.slug | relative_url }}">
-          {%- if is_id %}{{ t.name_id }}{% else %}{{ t.name }}{% endif -%}
-        </a>
-      {% endfor %}
-    </div>
+    {% include series_shelf.liquid is_id=is_id feature=true %}
   {% endunless %}
 </section>
