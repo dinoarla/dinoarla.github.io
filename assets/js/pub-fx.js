@@ -234,7 +234,7 @@
       if (years[0]) root.insertBefore(statsStrip(stats), years[0]);
 
       // generated covers for placeholder previews
-      var LABELS = { haramaini2026zonal: "Zonal Pricing" };
+      var LABELS = {};
       var labelFor = function (id, title) {
         if (LABELS[id]) return LABELS[id];
         var p = title.match(/\(([A-Z][A-Z0-9-]{2,})\)/);
