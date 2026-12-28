@@ -6,7 +6,7 @@ author: Dino Arla
 description: This year, the spirit of Eid brought us together with our cherished friends from PLN Batch 7 year 2013 (King Solomon), marking a joyful reunion filled with laughter and nostalgia. 
 tags: [personal, friendship]
 categories: field-stories
-thumbnail: assets/img/blog/02-reuniting-old-friends/dino-arla-reuniting-old-friends-2023-01.jpg
+thumbnail: assets/img/journal/covers/reuniting-old-friends.jpg
 giscus_comments: true
 related_posts: true
 ---

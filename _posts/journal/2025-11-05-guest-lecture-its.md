@@ -6,7 +6,7 @@ author: Dino Arla
 description: Delivered a guest lecture on Applied Machine Learning for Business Value Creation, From Data Science to Real World Strategy at the Faculty of Science and Data Analytics, Department of Statistics, ITS
 tags: [teaching, its]
 categories: data-ai
-thumbnail: assets/img/blog/18-guest_lecture_its/guest-lecture-its.jpg
+thumbnail: assets/img/journal/covers/guest-lecture-its.jpg
 giscus_comments: true
 related_posts: true
 ---

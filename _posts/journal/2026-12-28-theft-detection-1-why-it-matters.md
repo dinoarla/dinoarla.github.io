@@ -7,7 +7,7 @@ categories: data-ai
 tags: [electricity-theft, non-technical-losses, p2tl, machine-learning]
 series: theft-detection
 part: 1
-thumbnail: assets/img/journal/theft-detection/fraud-rate-map.jpg
+thumbnail: assets/img/journal/covers/theft-detection-1.jpg
 lang: en
 ---
 

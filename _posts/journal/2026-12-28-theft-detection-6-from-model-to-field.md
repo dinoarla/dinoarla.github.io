@@ -7,7 +7,7 @@ categories: data-ai
 tags: [electricity-theft, p2tl, operations, spatial-statistics]
 series: theft-detection
 part: 6
-thumbnail: assets/img/journal/theft-detection/feature-importance.jpg
+thumbnail: assets/img/journal/covers/theft-detection-6.jpg
 lang: en
 ---
 

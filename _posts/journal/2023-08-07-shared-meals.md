@@ -6,7 +6,7 @@ author: Dino Arla
 description: One simple yet effective way to foster a supportive and collaborative environment is by sharing meals together. Breaking bread with colleagues not only nourishes the body but also builds a sense of community and understanding, which are essential for a harmonious workplace.
 tags: [pln, work]
 categories: career-leadership
-thumbnail: assets/img/blog/11-shared-meals/dino-arla-meals-01.jpg
+thumbnail: assets/img/journal/covers/shared-meals.jpg
 giscus_comments: true
 related_posts: true
 ---

@@ -6,7 +6,7 @@ author: Dino Arla
 description: In this second installment of our blog series on the PLN Scholar Project, we delve deeper into the ongoing collaboration with PLN's Division of Corporate Business and Investment. Notably, Dino, a key figure in this endeavor, has been invited back to PLN's headquarters in South Jakarta to further the initiative.
 tags: [pln, knowledge-sharing]
 categories: data-ai
-thumbnail: assets/img/blog/15-pln-scholar-2/dino-arla-pln-scholar-2-06.jpg
+thumbnail: assets/img/journal/covers/pln-scholar-2.jpg
 giscus_comments: true
 related_posts: true
 ---

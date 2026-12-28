@@ -6,7 +6,7 @@ author: Dino Arla
 description: Today, we’re taking a closer look at the Tim Pelayanan Penyambungan or Service Connection Team in PLN Cikedung, a dedicated unit that has been making significant strides in improving customer experience and satisfaction.
 tags: [pln, cikedung, indramayu, acceleraterenewableenergy]
 categories: grid-distribution
-thumbnail: assets/img/blog/06-ckd-yanbung/dino-arla-ckd-yanbung-03.jpg
+thumbnail: assets/img/journal/covers/cikedung-yanbung.jpg
 giscus_comments: true
 related_posts: true
 ---

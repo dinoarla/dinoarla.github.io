@@ -7,7 +7,7 @@ categories: statistics
 tags: [electricity-theft, model-evaluation, confusion-matrix, imbalanced-data]
 series: theft-detection
 part: 5
-thumbnail: assets/img/journal/theft-detection/confusion-matrix.jpg
+thumbnail: assets/img/journal/covers/theft-detection-5.jpg
 lang: en
 ---
 

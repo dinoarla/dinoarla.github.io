@@ -6,7 +6,7 @@ author: Dino Arla
 description: Led a technical knowledge transfer session on MAGNETO, Machine Learning for Ranking System to Prioritize P2TL Target Operation at PLN Distribution Unit of West Java
 tags: [teaching, pln, magneto, knowledge-sharing]
 categories: data-ai
-thumbnail: assets/img/blog/21-instructor-magneto/photo-session.jpeg
+thumbnail: assets/img/journal/covers/instructor-magneto.jpg
 giscus_comments: true
 related_posts: true
 ---

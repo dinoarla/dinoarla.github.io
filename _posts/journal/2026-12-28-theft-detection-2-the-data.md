@@ -7,7 +7,7 @@ categories: data-ai
 tags: [electricity-theft, data-quality, p2tl, machine-learning]
 series: theft-detection
 part: 2
-thumbnail: assets/img/journal/theft-detection/workflow.jpg
+thumbnail: assets/img/journal/covers/theft-detection-2.jpg
 lang: en
 ---
 

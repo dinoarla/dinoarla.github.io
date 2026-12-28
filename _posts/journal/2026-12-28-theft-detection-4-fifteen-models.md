@@ -7,7 +7,7 @@ categories: data-ai
 tags: [electricity-theft, machine-learning, cross-validation, gradient-boosting]
 series: theft-detection
 part: 4
-thumbnail: assets/img/journal/theft-detection/model-comparison.jpg
+thumbnail: assets/img/journal/covers/theft-detection-4.jpg
 lang: en
 ---
 

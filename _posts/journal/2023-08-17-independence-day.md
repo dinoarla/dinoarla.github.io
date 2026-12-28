@@ -6,7 +6,7 @@ author: Dino Arla
 description: As the red and white flags flutter proudly across our archipelago, we come together to celebrate the 78th Independence Day of the Republic of Indonesia. This year, our theme is Terus Melaju Untuk Indonesia Maju, which translates to Advancing Together Towards a Progressive Nation. 
 tags: [pln, cikedung, indramayu]
 categories: field-stories
-thumbnail: assets/img/blog/13-independence-day/dino-arla-independence-day-01.jpg
+thumbnail: assets/img/journal/covers/independence-day.jpg
 giscus_comments: true
 related_posts: true
 ---

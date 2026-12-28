@@ -6,7 +6,7 @@ author: Dino Arla
 description: We are thrilled to announce a fresh chapter in our journey at PLN Cikedung with the appointment of our new Manager and Leader, Lukman Ismail. As of June 2023, Lukman Ismail will be spearheading our operations, bringing a wealth of knowledge and experience to our team.
 tags: [pln, cikedung, indramayu, acceleraterenewableenergy]
 categories: career-leadership
-thumbnail: assets/img/blog/05-new-manager/dino-arla-ckd-manager-02.jpg
+thumbnail: assets/img/journal/covers/cikedung-new-manager.jpg
 giscus_comments: true
 related_posts: true
 ---

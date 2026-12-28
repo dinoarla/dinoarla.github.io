@@ -6,7 +6,7 @@ author: Dino Arla
 description: Invited as a speaker at PLN Learning Centre Knowledge Sharing Forum Knowledge to Impact, Toward the Global 500, a national level forum aimed at accelerating PLN innovation culture and knowledge management practices
 tags: [teaching, speaker, pln, pandaan, knowledge-sharing]
 categories: career-leadership
-thumbnail: assets/img/blog/19-speaker_pandaan/pandaan-01.jpeg
+thumbnail: assets/img/journal/covers/speaker-pandaan.jpg
 giscus_comments: true
 related_posts: true
 ---

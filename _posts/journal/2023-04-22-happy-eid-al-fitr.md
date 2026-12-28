@@ -6,7 +6,7 @@ author: Dino Arla
 description: Hari Raya Idul Fitri, also known as Eid al-Fitr, is a significant celebration for Muslims around the world. Celebrated on 1 Syawal 1444 H / April 22, 2023 M, this day marks the end of Ramadan, a holy month of fasting, prayer, and reflection
 tags: [family, personal]
 categories: field-stories
-thumbnail: assets/img/blog/01-happy-eid/dino-arla-happy-eid-2023-02.jpg
+thumbnail: assets/img/journal/covers/happy-eid.jpg
 giscus_comments: true
 related_posts: true
 ---

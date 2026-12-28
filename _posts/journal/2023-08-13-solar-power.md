@@ -6,7 +6,7 @@ author: Dino Arla
 description: One such example can be seen in the innovative initiative of the GAIA Kubu Raya Mall in West Kalimantan, Indonesia, where they have installed Solar Power Systems on the roof of their parking area.
 tags: [energy-system, personal]
 categories: energy-transition
-thumbnail: assets/img/blog/12-solar-power/dino-arla-solar-01.jpg
+thumbnail: assets/img/journal/covers/solar-power.jpg
 giscus_comments: true
 related_posts: true
 ---

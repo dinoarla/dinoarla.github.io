@@ -6,7 +6,7 @@ author: Dino Arla
 description: Led by the dynamic Dino Arla, who serves as the Commander of Energy Transactions, the PLN Cikedung Electricity Usage Enforcement Team works tirelessly to ensure that electricity usage in the area is both efficient and fair.
 tags: [pln, cikedung, indramayu, acceleraterenewableenergy]
 categories: grid-distribution
-thumbnail: assets/img/blog/07-ckd-p2tl/dino-arla-ckd-p2tl-08.jpg
+thumbnail: assets/img/journal/covers/cikedung-p2tl.jpg
 giscus_comments: true
 related_posts: true
 ---

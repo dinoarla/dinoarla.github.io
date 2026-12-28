@@ -1,5 +1,4 @@
 ---
-og_image: https://dinoarla.com/assets/img/og/journal.jpg
 layout: post
 title: Welcome to Lustrous
 author_id: dino-arla
@@ -8,6 +7,7 @@ description: A shared journal of practical knowledge on energy, electricity, sta
 categories: field-stories
 tags: [lustrous, writing, knowledge-sharing]
 lang: en
+thumbnail: assets/img/journal/covers/welcome-to-lustrous.jpg
 ---
 
 Most of what I know about running an electricity network I did not learn from a book. I learned it from people: an operator who showed me how to read a feeder at 2 a.m., a meter technician who could spot tampering from across the street, a planner who explained why a load forecast missed by ten percent. Almost none of that knowledge is written down anywhere public.

@@ -7,7 +7,7 @@ categories: statistics
 tags: [electricity-theft, geospatial, feature-engineering, p2tl]
 series: theft-detection
 part: 3
-thumbnail: assets/img/journal/theft-detection/fraud-rate-map.jpg
+thumbnail: assets/img/journal/covers/theft-detection-3.jpg
 lang: en
 ---
 

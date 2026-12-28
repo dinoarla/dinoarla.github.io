@@ -6,7 +6,7 @@ author: Dino Arla
 description: Conducted an innovation paper writing and presentation training for engineers at PLN Nusantara Power, Kapuas Power Generation Unit. Trained participants on structuring innovation papers, presenting technical findings effectively, and preparing submissions for PLN's national innovation competition
 tags: [teaching, pln]
 categories: career-leadership
-thumbnail: assets/img/blog/20-instructor-np/teaching-vibes-01.jpeg
+thumbnail: assets/img/journal/covers/instructor-np.jpg
 giscus_comments: true
 related_posts: true
 ---
