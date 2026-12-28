@@ -355,6 +355,50 @@ def light_rays(n=9, r1=130, r2=200, a0=-160, a1=-20):
     return s
 
 
+def pylon(h=520):
+    """Lattice transmission tower, base at (0,0)."""
+    s = f'<path d="M-90 0 L-26 {-h+70} M90 0 L26 {-h+70}"/>'
+    n = 6
+    for i in range(n):
+        y0, y1 = -i * (h - 70) / n, -(i + 1) * (h - 70) / n
+        x0 = 90 - 64 * i / n
+        x1 = 90 - 64 * (i + 1) / n
+        s += f'<path d="M{-x0:.0f} {y0:.0f} L{x1:.0f} {y1:.0f} M{x0:.0f} {y0:.0f} L{-x1:.0f} {y1:.0f}" stroke-width="1.8"/>'
+    s += (f'<path d="M-26 {-h+70} L0 {-h} L26 {-h+70}"/>'
+          f'<path d="M-190 {-h+110} L190 {-h+110} M-190 {-h+110} L-26 {-h+150} M190 {-h+110} L26 {-h+150}" stroke-width="2.6"/>')
+    return s
+
+
+def insulator(n=6, gap=16):
+    s = f'<path d="M0 0 V{n*gap+10}" stroke-width="2"/>'
+    for i in range(n):
+        s += f'<ellipse cx="0" cy="{8+i*gap}" rx="20" ry="6" stroke-width="2.2"/>'
+    return s
+
+
+def arrester_unit(n=7):
+    s = f'<rect x="-11" y="0" width="22" height="{n*18+16}" rx="6" stroke-width="2.4"/>'
+    for i in range(n):
+        s += f'<path d="M-24 {12+i*18} H24" stroke-width="2.2"/>'
+    s += f'<path d="M0 {n*18+16} V{n*18+60}" stroke-width="2.6"/>'
+    return s
+
+
+def bolt(s=1):
+    return (f'<path d="M0 0 L-38 92 L-6 92 L-44 196 L44 70 L8 70 L40 0 Z" stroke-width="2.8" '
+            f'transform="scale({s})"/>')
+
+
+def lognorm_curve(x0, y0, w, h, med=0.33):
+    pts = []
+    for i in range(61):
+        t = i / 60
+        x = x0 + t * w
+        z = (math.log(max(t, 1e-3)) - math.log(med)) / 0.6
+        pts.append((x, y0 - h * math.exp(-z * z / 2)))
+    return '<path d="M' + " L".join(f"{x:.0f} {y:.0f}" for x, y in pts) + '" stroke-width="3.4"/>'
+
+
 WEST_JAVA = [(330, 330), (400, 305), (470, 292), (540, 304), (610, 286), (680, 276), (750, 282),
              (820, 268), (885, 246), (930, 238), (958, 262), (985, 296), (1045, 304), (1088, 330),
              (1096, 390), (1076, 448), (1104, 506), (1080, 560), (1000, 598), (900, 612), (800, 630),
@@ -573,6 +617,59 @@ def sc_td6():
     return ink, [(220, 260, "ranked list", 50), (300, 860, "from model to field", 44), (1300, 330, "check first", 36)]
 
 
+def sc_egla1():
+    ink = g(820, 830, 1, pylon(560))
+    ink += g(640, 384, 1, insulator()) + g(1000, 384, 1, insulator())
+    ink += g(690, 384, 0.75, arrester_unit(5)) + wire(120, 500, 640, 494, 30) + wire(1000, 494, 1500, 500, 30)
+    ink += g(760, 60, 1.2, cloud()) + g(860, 70, 0.95, bolt()) + waves(80, 840, 31, amp=10, step=50, w=2.2, op=.6)
+    ink += arrow(1220, 260, 1030, 400, -0.25) + arrow(420, 360, 670, 430, -0.2)
+    return ink, [(160, 200, "why lightning trips 70 kV lines", 54), (1150, 230, "backflashover", 38),
+                 (1150, 650, "Parakan\u2013Kadipaten", 36), (130, 350, "arrester + air gap", 36)]
+
+
+def sc_egla2():
+    ink = '<path d="M250 760 H1350 M250 760 V260" stroke-width="2.6"/>'
+    ink += lognorm_curve(260, 758, 1080, 440, 0.24) + lognorm_curve(260, 758, 1080, 300, 0.45).replace('stroke-width="3.4"', 'stroke-width="2.4" stroke-dasharray="14 12"')
+    ink += g(1260, 160, 0.9, cloud()) + g(1230, 175, 0.55, bolt()) + g(1320, 170, 0.45, bolt())
+    for i, hgt in enumerate([40, 90, 150, 200, 170, 120, 80, 50, 30, 18]):
+        ink += f'<rect x="{300+i*34}" y="{760-hgt}" width="26" height="{hgt}" stroke-width="1.6" opacity=".55"/>'
+    return ink, [(260, 200, "17,506 strokes", 56), (560, 300, "this corridor: median 17.1 kA", 36), (1000, 520, "IEEE: 31.1 kA", 34),
+                 (700, 840, "peak current, six years of LLS data", 36)]
+
+
+def sc_egla3():
+    ink = '<path d="M300 220 H900" stroke-width="3"/>' + g(560, 220, 1.5, arrester_unit())
+    ink += '<path d="M560 490 V520" stroke-width="2"/><path d="M300 640 H900" stroke-width="5"/>'
+    ink += '<path d="M640 530 V630 M626 544 L640 530 L654 544 M626 616 L640 630 L654 616" stroke-width="2.4"/>'
+    import random
+    rnd = random.Random(7)
+    for _ in range(30):
+        x, y = 1210 + rnd.gauss(0, 150), 470 + rnd.gauss(0, 150)
+        ink += f'<circle cx="{x:.0f}" cy="{y:.0f}" r="6"/>'
+        ink += arrow(x, y, x + (1210 - x) * 0.35, y + (470 - y) * 0.35, 0.1, w=1.6)
+    ink += '<circle cx="1210" cy="470" r="14" stroke-width="3.2"/>'
+    return ink, [(300, 180, "how big should the gap be?", 50), (680, 600, "d", 46), (1080, 800, "30 particles", 36),
+                 (1040, 175, "d* = 299.2 mm", 44), (300, 720, "conductor", 34)]
+
+
+def sc_egla4():
+    ink = g(800, 760, 1.6, screen("none"))
+    ink += ('<path d="M500 520 H580 L600 260 L620 520 H1100" stroke-width="3.4"/>'
+            '<path d="M500 570 H600 L612 660 Q760 610 1100 585" stroke-width="2.4" stroke-dasharray="12 10"/>')
+    ink += '<path d="M480 430 H1120" stroke-width="1.8" stroke-dasharray="4 10"/>'
+    ink += arrow(380, 270, 585, 285, -0.2) + g(1330, 250, 0.7, bolt())
+    return ink, [(250, 180, "the first microsecond", 54), (180, 260, "819 kV surge", 36), (1150, 440, "610 kV", 32),
+                 (1150, 535, "\u2248 210 kV", 36), (560, 880, "EMTP, leader progression model", 34)]
+
+
+def sc_egla5():
+    ink = g(560, 820, 0.9, pylon(520)) + g(400, 395, 0.9, insulator()) + g(720, 395, 0.9, insulator())
+    ink += g(1120, 520, 1.5, clipboard())
+    ink += '<path d="M1300 300 l40 48 l90 -110" stroke-width="7"/>'
+    return ink, [(900, 200, "verification, not change", 54), (1010, 800, "2.91\u00d7 margin", 42),
+                 (150, 870, "340 mm and 299.2 mm: same within model resolution", 32)]
+
+
 SCENES = {
     "mudik": ("2023-04-15-mudik", sc_mudik),
     "happy-eid": ("2023-04-22-happy-eid-al-fitr", sc_happy_eid),
@@ -602,6 +699,11 @@ SCENES = {
     "theft-detection-4": ("2026-12-28-theft-detection-4-fifteen-models", sc_td4),
     "theft-detection-5": ("2026-12-28-theft-detection-5-reading-the-scorecard", sc_td5),
     "theft-detection-6": ("2026-12-28-theft-detection-6-from-model-to-field", sc_td6),
+    "egla-gap-1": ("2026-12-28-egla-gap-1-lightning-and-70kv", sc_egla1),
+    "egla-gap-2": ("2026-12-28-egla-gap-2-six-years-of-lightning", sc_egla2),
+    "egla-gap-3": ("2026-12-28-egla-gap-3-setting-the-gap", sc_egla3),
+    "egla-gap-4": ("2026-12-28-egla-gap-4-inside-the-transient-model", sc_egla4),
+    "egla-gap-5": ("2026-12-28-egla-gap-5-verification-not-change", sc_egla5),
 }
 
 

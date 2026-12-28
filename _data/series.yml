@@ -3,3 +3,7 @@ theft-detection:
   title: "Finding electricity theft with data"
   paper: "Machine Learning-based Electricity Theft Detection Considering Customer Consumption Pattern and Geographical Condition (IEEE ICoDSA 2025)"
   doi: "10.1109/ICoDSA67155.2025.11157579"
+egla-gap:
+  title: "Tuning a line arrester against real lightning"
+  paper: "Particle Swarm Optimization of Air Gap Distance for Externally Gapped Line Arrester (EGLA) on High Isokeraunic 70 kV Transmission Line Based on Field-Measured Lightning Data (IEEE ICT-PEP 2026)"
+  doi: "10.1109/ICT-PEP71341.2026.11761588"

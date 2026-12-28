@@ -127,7 +127,7 @@ layout: default
         {% if author_doc.role %}
           <p class="pac-role">{{ author_doc.role }}</p>
         {% endif %}
-        <p class="pac-bio">{{ author_doc.content | strip_html | strip | truncatewords: 40 }}</p>
+        <p class="pac-bio">{{ author_doc.content | markdownify | strip_html | strip | truncatewords: 40 }}</p>
         <a class="pac-link" href="{{ author_doc.url | relative_url }}">More from {{ author_doc.name | split: ' ' | first }} &rarr;</a>
       </div>
     </div>
