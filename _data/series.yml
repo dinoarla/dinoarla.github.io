@@ -1,0 +1,5 @@
+# Lustrous article series. Posts join a series with `series: <key>` and `part: <n>`.
+theft-detection:
+  title: "Finding electricity theft with data"
+  paper: "Machine Learning-based Electricity Theft Detection Considering Customer Consumption Pattern and Geographical Condition (IEEE ICoDSA 2025)"
+  doi: "10.1109/ICoDSA67155.2025.11157579"

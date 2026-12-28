@@ -5539,3 +5539,46 @@ a.post-next-card:hover .post-next-img img {
     padding: 1.4rem 1.2rem 1.25rem;
   }
 }
+
+// Lustrous: series box at the end of a series article
+.sr {
+  margin: 2.25rem 0 0.5rem;
+  padding: 1.3rem 1.5rem 1.1rem;
+  border-radius: 18px;
+  border: 1px solid color-mix(in srgb, var(--global-theme-color) 25%, transparent);
+  background:
+    radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--global-theme-color) 12%, transparent), transparent 60%),
+    var(--global-card-bg-color, var(--global-bg-color));
+  p {
+    margin: 0;
+  }
+}
+.sr-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--global-theme-color);
+}
+.sr .sr-title {
+  margin-top: 0.2rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+.sr-list {
+  margin: 0.7rem 0 0.8rem;
+  padding-left: 1.3rem;
+  li {
+    margin: 0.25rem 0;
+    font-size: 0.95rem;
+  }
+  li.is-here {
+    font-weight: 700;
+  }
+}
+.sr .sr-paper {
+  padding-top: 0.7rem;
+  border-top: 1px dashed var(--global-divider-color);
+  font-size: 0.85rem;
+  color: var(--global-text-color-light);
+}

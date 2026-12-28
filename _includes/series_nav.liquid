@@ -1,0 +1,29 @@
+{% comment %} Series box for Lustrous posts that set `series` and `part`. {% endcomment %}
+{% assign sr = site.data.series[page.series] %}
+{% if sr %}
+  {% assign sr_parts = site.posts | where: 'series', page.series | sort: 'part' %}
+  <nav class="sr" aria-label="Series">
+    <p class="sr-label">Series · Part {{ page.part }} of {{ sr_parts.size }}</p>
+    <p class="sr-title">{{ sr.title }}</p>
+    <ol class="sr-list">
+      {% for p in sr_parts %}
+        <li
+          {% if p.url == page.url %}
+            class="is-here"
+          {% endif %}
+        >
+          {% if p.url == page.url %}
+            <span>{{ p.title }}</span>
+          {% else %}
+            <a href="{{ p.url | relative_url }}">{{ p.title }}</a>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ol>
+    {% if sr.doi %}
+      <p class="sr-paper">
+        Based on the peer-reviewed paper <a href="https://doi.org/{{ sr.doi }}" target="_blank" rel="noopener">{{ sr.paper }}</a>.
+      </p>
+    {% endif %}
+  </nav>
+{% endif %}
