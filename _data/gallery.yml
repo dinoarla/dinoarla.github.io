@@ -1,0 +1,9 @@
+# Gallery strip on the About page (below the Lustrous section).
+# Portrait photos, newest first. Keep each file small: about 1080 px tall, under 200 KB.
+# While this list is empty the page shows placeholder tiles.
+#
+# - image: assets/img/gallery/guest-lecture-its.jpg
+#   caption: Guest lecture at ITS
+#   caption_id: Kuliah tamu di ITS
+#   url: /journal/2025/guest-lecture-its/ # optional
+[]

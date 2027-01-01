@@ -1,0 +1,37 @@
+{%- comment -%}
+  Full-width strip of portrait photos, like reels. Data: _data/gallery.yml.
+  Scrolls sideways when there are more photos than fit; shows placeholder tiles while empty.
+{%- endcomment -%}
+<section class="gl">
+  <div class="gl-head">
+    <h2>
+      <b>
+        {%- if page.lang == 'id' %}Galeri{% else %}Gallery{% endif -%}
+      </b>
+    </h2>
+    {% unless site.data.gallery.size > 0 %}
+      <p class="gl-note">
+        {% if page.lang == 'id' %}Foto segera hadir{% else %}Photos coming soon{% endif %}
+      </p>
+    {% endunless %}
+  </div>
+  <div class="gl-strip">
+    {% for g in site.data.gallery %}
+      {%- assign cap = g.caption -%}
+      {%- if page.lang == 'id' and g.caption_id -%}{%- assign cap = g.caption_id -%}{%- endif -%}
+      {% if g.url %}<a class="gl-tile" href="{{ g.url | relative_url }}">{% else %}<div class="gl-tile">{% endif %}
+      <img src="{{ g.image | relative_url }}" alt="{{ cap | escape }}" loading="lazy">
+      {% if cap -%}
+        <span>{{ cap }}</span>
+      {%- endif %}
+      {% if g.url %}</a>{% else %}</div>{% endif %}
+    {% endfor %}
+    {% unless site.data.gallery.size > 0 %}
+      {% for i in (1..6) %}
+        <div class="gl-tile is-empty" aria-hidden="true"></div>
+      {% endfor %}
+    {% endunless %}
+  </div>
+</section>
+
+<hr>

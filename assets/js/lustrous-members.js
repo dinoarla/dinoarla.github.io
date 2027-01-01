@@ -709,7 +709,7 @@
     try {
       signedInBefore = localStorage.getItem("lx_in") === "1";
     } catch (e) {}
-    var needed = document.querySelector("[data-lx-post], #lx-admin, #lx-desk, [data-lx-join]:not([data-lx-nav])");
+    var needed = document.querySelector("[data-lx-post], #lx-admin, #lx-desk, [data-lx-join]:not([data-lx-nav]):not([data-lx-menu])");
     if (!needed && !signedInBefore) ready = Promise.resolve(null);
     loadMe().then(function () {
       refreshJoin();

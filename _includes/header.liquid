@@ -18,24 +18,20 @@
   <!-- Nav Bar -->
   <nav id="navbar" class="navbar navbar-light navbar-expand-sm {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %}" role="navigation">
     <div class="container">
-      {% if page.permalink != '/' and page.permalink != '/id/' %}
-        <a class="navbar-brand title font-weight-lighter" href="{% if is_id %}/id/{% else %}{{ site.baseurl }}/{% endif %}">
-          {% if site.first_name %}
-            <span class="font-weight-bold">
-              {{- site.first_name -}}
-            </span>
-          {% endif %}
-          {% if site.middle_name %}
-            {{- site.middle_name -}}
-          {% endif %}
-          {% if site.last_name %}
-            {{- site.last_name -}}
-          {% endif %}
-        </a>
-      {% elsif site.enable_navbar_social %}
-        <!-- Social Icons -->
-        <div class="navbar-brand social">{% include social.liquid %}</div>
-      {% endif %}
+      <!-- Name on every page; social links live in the footer -->
+      <a class="navbar-brand title font-weight-lighter" href="{% if is_id %}/id/{% else %}{{ site.baseurl }}/{% endif %}">
+        {% if site.first_name %}
+          <span class="font-weight-bold">
+            {{- site.first_name -}}
+          </span>
+        {% endif %}
+        {% if site.middle_name %}
+          {{- site.middle_name -}}
+        {% endif %}
+        {% if site.last_name %}
+          {{- site.last_name -}}
+        {% endif %}
+      </a>
       <!-- Navbar Toggle — opens fullscreen overlay on mobile -->
       <button
         class="navbar-toggler collapsed ml-auto"
@@ -126,6 +122,7 @@
                       <span class="sr-only">(current)</span>
                     {% endif %}
                   </a>
+                  {% if p.nav_class == 'nav-journal' %}{% include lustrous_menu.liquid is_id=is_id %}{% endif %}
                 </li>
               {% endif %}
             {% endif %}

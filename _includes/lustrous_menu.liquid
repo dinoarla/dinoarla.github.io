@@ -1,0 +1,63 @@
+{%- comment -%}
+  Mega panel under the lustrous pill (desktop only): latest articles, topics and journal links.
+  Opens on hover or keyboard focus; the pill itself still links to the journal.
+{%- endcomment -%}
+{%- if include.is_id -%}{%- assign jp = '/id/journal/' -%}{%- else -%}{%- assign jp = '/journal/' -%}{%- endif -%}
+{%- assign latest = site.posts | where_exp: 'x', "x.path contains '_posts/journal/'" | where_exp: 'x', 'x.thumbnail' -%}
+<div class="lx-mega" role="region" aria-label="Lustrous">
+  <div class="container lx-mega-inner">
+    <div class="lx-mega-col lx-mega-latest">
+      <p class="lx-mega-h">
+        {% if include.is_id %}Terbaru{% else %}Latest{% endif %}
+      </p>
+      {% for x in latest limit: 3 %}
+        <a class="lx-mega-post" href="{{ x.url | relative_url }}">
+          <img src="{{ x.thumbnail | relative_url }}" alt="" width="96" height="54" loading="lazy">
+          <span>{{ x.title }}</span>
+        </a>
+      {% endfor %}
+    </div>
+    <div class="lx-mega-col">
+      <p class="lx-mega-h">
+        {% if include.is_id %}Topik{% else %}Topics{% endif %}
+      </p>
+      <ul class="lx-mega-list">
+        {% for t in site.data.topics %}
+          <li>
+            <a href="{{ jp | append: '?topic=' | append: t.slug | relative_url }}">
+              {%- if include.is_id %}{{ t.name_id }}{% else %}{{ t.name }}{% endif -%}
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div class="lx-mega-col">
+      <p class="lx-mega-h">Lustrous</p>
+      <ul class="lx-mega-list">
+        <li>
+          <a href="{{ jp | relative_url }}">
+            {%- if include.is_id %}Semua tulisan{% else %}All articles{% endif -%}
+          </a>
+        </li>
+        <li>
+          <a href="{{ '/journal/series/' | relative_url }}">
+            {%- if include.is_id %}Seri{% else %}Series{% endif -%}
+          </a>
+        </li>
+        <li>
+          <a href="{{ '/journal/authors/' | relative_url }}">
+            {%- if include.is_id %}Penulis{% else %}Writers{% endif -%}
+          </a>
+        </li>
+        <li>
+          <a href="{{ jp | append: 'write/' | relative_url }}">
+            {%- if include.is_id %}Menulis bersama{% else %}Write with us{% endif -%}
+          </a>
+        </li>
+      </ul>
+      <button type="button" class="lx-mega-join" data-lx-join data-lx-menu>
+        {% if include.is_id %}Gabung Lustrous{% else %}Join Lustrous{% endif %}
+      </button>
+    </div>
+  </div>
+</div>

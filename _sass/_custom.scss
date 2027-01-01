@@ -6937,3 +6937,188 @@ html.lx-lock {
     font-style: italic;
   }
 }
+
+// Lustrous mega panel under the navbar pill (desktop)
+.navbar .nav-item.nav-journal .lx-mega {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  padding: 1.4rem 0 1.5rem;
+  background: var(--global-card-bg-color);
+  border-top: 1px solid var(--global-divider-color);
+  border-bottom: 1px solid var(--global-divider-color);
+  box-shadow: 0 16px 32px -20px rgba(0, 0, 0, 0.35);
+  text-align: left;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease,
+    visibility 0s linear 0.15s;
+  // bridge the gap between the pill and the panel so the pointer can cross it
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -14px;
+    height: 14px;
+  }
+}
+.navbar .nav-item.nav-journal:hover .lx-mega,
+.navbar .nav-item.nav-journal:focus-within .lx-mega {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0.08s;
+}
+// the navbar is slightly translucent; keep it solid while the panel is open
+#navbar:has(.nav-journal:hover),
+#navbar:has(.nav-journal:focus-within) {
+  opacity: 1 !important;
+}
+.navbar .lx-mega .lx-mega-inner {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr;
+  align-items: start;
+  gap: 2.5rem;
+}
+.lx-mega-h {
+  margin: 0 0 0.7rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--global-text-color-light);
+}
+.lx-mega-post {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.35rem 0;
+  color: var(--global-text-color) !important;
+  font-size: 0.92rem;
+  line-height: 1.35;
+  img {
+    flex: none;
+    width: 96px;
+    height: 54px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid var(--global-divider-color);
+  }
+  &:hover span {
+    color: var(--global-theme-color);
+  }
+}
+.lx-mega-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  li {
+    padding: 0.22rem 0;
+  }
+  a {
+    color: var(--global-text-color) !important;
+    font-size: 0.92rem;
+    &:hover {
+      color: var(--global-theme-color) !important;
+    }
+  }
+}
+.lx-mega-join {
+  margin-top: 0.8rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--global-theme-color);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+@media (max-width: 767.98px) {
+  .navbar .nav-item.nav-journal .lx-mega {
+    display: none;
+  }
+}
+
+// Gallery on the About page: full-width strip of portrait photos, like reels
+body:has(.gl-strip) {
+  overflow-x: clip;
+}
+.gl {
+  margin: 0 0 2rem;
+}
+.gl-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  h2 {
+    margin: 0;
+  }
+}
+.gl-note {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--global-text-color-light);
+}
+.gl-strip {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100vw - 5 * 4px) / 6);
+  gap: 4px;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+.gl-tile {
+  position: relative;
+  display: block;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  scroll-snap-align: start;
+  background: color-mix(in srgb, var(--global-theme-color) 7%, var(--global-card-bg-color));
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+  span {
+    position: absolute;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+  }
+  &:hover img {
+    transform: scale(1.03);
+  }
+  &.is-empty {
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--global-theme-color) 5%, var(--global-card-bg-color)),
+      color-mix(in srgb, var(--global-theme-color) 12%, var(--global-card-bg-color))
+    );
+  }
+}
+@media (max-width: 767.98px) {
+  .gl-strip {
+    grid-auto-columns: 42vw;
+  }
+}
