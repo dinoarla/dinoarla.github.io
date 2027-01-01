@@ -1,0 +1,33 @@
+# Links in the footer and on the sitemap page. One group per column.
+# url_id: Indonesian page, leave it out when there is only one version.
+- title: Explore
+  title_id: Jelajahi
+  links:
+    - { name: About, name_id: Tentang, url: /, url_id: /id/ }
+    - { name: Publications, name_id: Publikasi, url: /publications/, url_id: /id/publications/ }
+    - { name: Certifications, name_id: Sertifikasi, url: /certifications/, url_id: /id/certifications/ }
+    - { name: CV, name_id: CV, url: /assets/pdf/DinoArla_Vitae.pdf }
+    - { name: The Odyssey, name_id: The Odyssey, url: /island/ }
+    - { name: Contact, name_id: Kontak, url: /contact/, url_id: /id/contact/ }
+- title: Work
+  title_id: Karya
+  links:
+    - { name: Innovation, name_id: Inovasi, url: /innovation/, url_id: /id/innovation/ }
+    - { name: Projects, name_id: Proyek, url: /projects/, url_id: /id/projects/ }
+    - { name: Talks & Presentations, name_id: Talks & Presentasi, url: /videos/, url_id: /id/videos/ }
+    - { name: Activity, name_id: Aktivitas, url: /news/, url_id: /id/news/ }
+    - { name: Bookshelf, name_id: Rak Buku, url: /books/, url_id: /id/books/ }
+- title: Lustrous
+  title_id: Lustrous
+  links:
+    - { name: All articles, name_id: Semua tulisan, url: /journal/, url_id: /id/journal/ }
+    - { name: Series, name_id: Seri, url: /journal/series/ }
+    - { name: Writers, name_id: Penulis, url: /journal/authors/ }
+    - { name: Write with us, name_id: Menulis bersama, url: /journal/write/, url_id: /id/journal/write/ }
+- title: Policies
+  title_id: Kebijakan
+  legal: true # shown in the bottom row of the footer
+  links:
+    - { name: Privacy policy, name_id: Kebijakan privasi, url: /privacy/, url_id: /id/privacy/ }
+    - { name: Terms of use, name_id: Ketentuan penggunaan, url: /terms/, url_id: /id/terms/ }
+    - { name: Sitemap, name_id: Peta situs, url: /sitemap/, url_id: /id/sitemap/ }

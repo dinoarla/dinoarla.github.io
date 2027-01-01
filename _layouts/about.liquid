@@ -66,9 +66,6 @@ layout: default
 
     <hr>
 
-    <!-- Gallery: full-width strip of portrait photos -->
-    {% include gallery_strip.liquid %}
-
     <!-- Latest Talks & Presentations -->
     {% if site.data.videos != blank %}
       <h2>
@@ -92,6 +89,9 @@ layout: default
     {% include pii_card.liquid compact=true lp=lp %}
 
     <hr>
+
+    <!-- Gallery: full-width strip of portrait photos -->
+    {% include gallery_strip.liquid %}
 
     <!-- Latest activity -->
     {% if site.announcements.enabled %}

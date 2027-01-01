@@ -7122,3 +7122,370 @@ body:has(.gl-strip) {
     grid-auto-columns: 42vw;
   }
 }
+
+// Site footer: name and social links, page columns, policies row
+body:has(> footer.sf) {
+  min-height: 100vh;
+}
+footer.sf {
+  // stays at the bottom of the window on short pages
+  position: sticky;
+  top: 100vh;
+  padding: 3rem 0 1.5rem;
+  background: var(--global-card-bg-color);
+  font-size: 0.92rem;
+  .container {
+    text-align: left;
+  }
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  a {
+    color: var(--global-text-color);
+    text-decoration: none;
+    &:hover {
+      color: var(--global-theme-color);
+    }
+  }
+}
+.sf-top {
+  display: grid;
+  grid-template-columns: 1.9fr 1fr 1.25fr 1fr;
+  gap: 2.5rem;
+}
+.sf-brand p {
+  max-width: 17rem;
+  margin: 0.5rem 0 1.1rem;
+  line-height: 1.55;
+  color: var(--global-text-color-light);
+}
+footer.sf .sf-name {
+  font-size: 1.5rem;
+  font-weight: 300;
+  line-height: 1.2;
+  b {
+    font-weight: 700;
+    color: var(--global-theme-color);
+  }
+}
+.sf-social {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.1rem;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+.sf-col summary {
+  margin: 0.45rem 0 0.7rem;
+  font-weight: 700;
+  color: var(--global-text-color);
+  list-style: none;
+  pointer-events: none;
+  &::-webkit-details-marker {
+    display: none;
+  }
+}
+.sf-col li {
+  padding: 0.24rem 0;
+}
+.sf-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.6rem 2rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--global-divider-color);
+  font-size: 0.84rem;
+  p {
+    margin: 0;
+    color: var(--global-text-color-light);
+    span {
+      color: inherit;
+    }
+  }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.4rem;
+  }
+}
+@media (max-width: 767.98px) {
+  footer.sf {
+    padding: 2.25rem 0 1.75rem;
+    .sf-col > ul {
+      padding: 0 0.25rem 0.9rem;
+    }
+  }
+  .sf-top {
+    display: block;
+  }
+  .sf-brand {
+    margin-bottom: 1.75rem;
+    text-align: center;
+    p {
+      margin: 0.5rem auto 1.25rem;
+    }
+  }
+  .sf-social {
+    justify-content: center;
+    gap: 0.6rem;
+    font-size: 1.1rem;
+    a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.65rem;
+      height: 2.65rem;
+      border: 1px solid var(--global-divider-color);
+      border-radius: 50%;
+    }
+  }
+  .sf-col {
+    border-top: 1px solid var(--global-divider-color);
+    summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0;
+      padding: 0.95rem 0.25rem;
+      font-size: 1rem;
+      cursor: pointer;
+      pointer-events: auto;
+      &::after {
+        content: "+";
+        font-size: 1.4rem;
+        font-weight: 300;
+        line-height: 1;
+        color: var(--global-theme-color);
+      }
+    }
+    &[open] summary::after {
+      content: "\2212";
+    }
+    > ul {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 1rem;
+    }
+    li {
+      padding: 0.4rem 0;
+    }
+  }
+  .sf-bottom {
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 0;
+    text-align: center;
+    // narrow enough to stay clear of the back-to-top button
+    p {
+      max-width: 17rem;
+      line-height: 1.6;
+      span {
+        display: block;
+      }
+    }
+    ul {
+      justify-content: center;
+    }
+  }
+}
+
+// Sitemap page: a tree from the domain to each group of pages
+.sm h3 {
+  margin: 0 0 0.6rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+.sm ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sm li {
+  padding: 0.26rem 0;
+  font-size: 0.94rem;
+  line-height: 1.4;
+  break-inside: avoid;
+}
+.sm li a {
+  color: var(--global-text-color);
+  &:hover {
+    color: var(--global-theme-color);
+  }
+}
+.sm-root {
+  display: table;
+  margin: 0.5rem auto 0;
+  padding: 0.55rem 1.4rem;
+  border-radius: 999px;
+  background: var(--global-theme-color);
+  color: #fff;
+  font-weight: 700;
+}
+.sm-tree {
+  --line: 2px solid var(--global-divider-color);
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  // trunk
+  &::before {
+    content: "";
+    position: absolute;
+    top: -1.5rem;
+    left: calc(50% - 1px);
+    height: 1.5rem;
+    border-left: var(--line);
+  }
+  section {
+    position: relative;
+    padding: 0 0.5rem;
+    // crossbar, then the drop to each group
+    &::before {
+      content: "";
+      position: absolute;
+      top: -1.5rem;
+      left: 0;
+      right: 0;
+      border-top: var(--line);
+    }
+    &:first-child::before {
+      left: calc(50% - 1px);
+    }
+    &:last-child::before {
+      right: calc(50% - 1px);
+    }
+    &::after {
+      content: "";
+      position: absolute;
+      top: -1.5rem;
+      left: calc(50% - 1px);
+      height: 1.5rem;
+      border-left: var(--line);
+    }
+  }
+  h3 {
+    margin: 0;
+    padding: 0.55rem;
+    border: 1px solid var(--global-theme-color);
+    border-radius: 10px;
+    background: var(--global-card-bg-color);
+    color: var(--global-theme-color);
+    text-align: center;
+  }
+  ul {
+    margin-left: 1.2rem;
+  }
+  li {
+    position: relative;
+    padding: 0.42rem 0 0.42rem 1.3rem;
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      border-left: var(--line);
+    }
+    &:last-child::before {
+      bottom: auto;
+      height: 1.05rem;
+    }
+    &::after {
+      content: "";
+      position: absolute;
+      top: 1.05rem;
+      left: 0;
+      width: 0.9rem;
+      border-top: var(--line);
+    }
+  }
+}
+.sm-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  margin-top: 2.5rem;
+}
+.sm-articles {
+  margin-top: 2.5rem;
+  details {
+    border-top: 1px solid var(--global-divider-color);
+    &:last-child {
+      border-bottom: 1px solid var(--global-divider-color);
+    }
+  }
+  summary {
+    padding: 0.8rem 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    span {
+      margin-left: 0.5rem;
+      font-size: 0.88rem;
+      font-weight: 400;
+      color: var(--global-text-color-light);
+    }
+  }
+  ul {
+    columns: 2;
+    column-gap: 2.5rem;
+    padding-bottom: 1rem;
+  }
+}
+@media (max-width: 767.98px) {
+  // the tree runs downwards: one trunk on the left, groups branching off it
+  .sm-root {
+    margin-left: 0;
+  }
+  .sm-tree {
+    display: block;
+    margin: 0 0 0 1.2rem;
+    padding-top: 0;
+    &::before {
+      display: none;
+    }
+    section {
+      padding: 1.1rem 0 0 1.5rem;
+      &::before,
+      &:first-child::before,
+      &:last-child::before {
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: auto;
+        border-top: 0;
+        border-left: var(--line);
+      }
+      &:last-child::before {
+        bottom: auto;
+        height: 2.35rem;
+      }
+      &::after {
+        top: 2.35rem;
+        left: 0;
+        width: 1.5rem;
+        height: 0;
+        border-left: 0;
+        border-top: var(--line);
+      }
+    }
+    h3 {
+      display: table;
+      padding: 0.5rem 1.2rem;
+    }
+  }
+  .sm-two {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .sm-articles ul {
+    columns: 1;
+  }
+}

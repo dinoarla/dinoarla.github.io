@@ -28,40 +28,91 @@
     </div>
   </footer>
 {% else %}
-  <footer class="sticky-bottom mt-5" role="contentinfo">
+  {%- assign ft_id = false -%}
+  {%- if page.lang == 'id' -%}{%- assign ft_id = true -%}{%- endif -%}
+  <footer class="sticky-bottom mt-5 sf" role="contentinfo">
     {% if site.newsletter.enabled %}
       {% include scripts/newsletter.liquid %}
     {% endif %}
 
-    <div class="social">
-      <div class="contact-icons">{% include social.liquid %}</div>
-    </div>
-
     <div class="container">
-      Copyright {{ site.time | date: '%Y' }} &copy;
-      {{ site.first_name }}
-      {{ site.middle_name }}
-      {{ site.last_name }}.
-      {% if page.lang == 'id' -%}
-        Dibangun dengan <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> dan tema
-        <a href="https://github.com/alshedivat/al-folio">al-folio</a>.
-      {%- else -%}
-        {{- site.footer_text -}}
-      {%- endif %}
-      {% if site.impressum_path %}
-        <a href="{{ site.url }}{{ site.baseurl }}{{ site.impressum_path }}">Impressum</a>.
-      {% endif %}
-      {% if site.last_updated %}
-        {% if page.lang == 'id' %}
-          {%- assign bulan = 'Januari,Februari,Maret,April,Mei,Juni,Juli,Agustus,September,Oktober,November,Desember' | split: ',' -%}
-          {%- assign m = 'now' | date: '%-m' | minus: 1 -%}
-          Terakhir diperbarui: {{ 'now' | date: '%-d' }}
-          {{ bulan[m] }}
-          {{ 'now' | date: '%Y' }}.
-        {%- else -%}
-          Last updated: {{ 'now' | date: '%B %d, %Y' }}.
-        {%- endif %}
-      {% endif %}
+      <div class="sf-top">
+        <div class="sf-brand">
+          <a class="sf-name" href="{% if ft_id %}/id/{% else %}/{% endif %}"
+            ><b>{{ site.first_name }}</b> {{ site.last_name -}}
+          </a>
+          <p>
+            {% if ft_id %}
+              Insinyur profesional dan peneliti machine learning terapan di bidang sistem energi.
+            {% else %}
+              Professional engineer and applied machine learning researcher in energy systems.
+            {% endif %}
+          </p>
+          <div class="sf-social">{% include social.liquid %}</div>
+        </div>
+        {% for g in site.data.site_links %}
+          {% unless g.legal %}
+            <details class="sf-col" open>
+              <summary>
+                {% if ft_id %}{{ g.title_id }}{% else %}{{ g.title }}{% endif %}
+              </summary>
+              <ul>
+                {% for l in g.links %}
+                  <li>{% include site_link.liquid link=l is_id=ft_id %}</li>
+                {% endfor %}
+              </ul>
+            </details>
+          {% endunless %}
+        {% endfor %}
+      </div>
+
+      <div class="sf-bottom">
+        <p>
+          &copy; {{ site.time | date: '%Y' }}
+          {{ site.first_name }}
+          {{ site.last_name }}.
+          {% if site.last_updated %}
+            {% if ft_id %}
+              {%- assign bulan = 'Januari,Februari,Maret,April,Mei,Juni,Juli,Agustus,September,Oktober,November,Desember' | split: ',' -%}
+              {%- assign m = 'now' | date: '%-m' | minus: 1 -%}
+              Diperbarui {{ 'now' | date: '%-d' }}
+              {{ bulan[m] }}
+              {{ 'now' | date: '%Y' }}.
+            {%- else -%}
+              Updated {{ 'now' | date: '%-d %B %Y' }}.
+            {%- endif %}
+          {% endif %}
+          <span>
+            {% if ft_id %}Dibangun dengan{% else %}Built with{% endif %}
+            <a href="https://jekyllrb.com/" target="_blank" rel="noopener">Jekyll</a>
+            {% if ft_id %}dan{% else %}and{% endif %}
+            <a href="https://github.com/alshedivat/al-folio" target="_blank" rel="noopener">al-folio</a>.
+          </span>
+        </p>
+        <ul>
+          {% for g in site.data.site_links %}
+            {% if g.legal %}
+              {% for l in g.links %}
+                <li>{% include site_link.liquid link=l is_id=ft_id %}</li>
+              {% endfor %}
+            {% endif %}
+          {% endfor %}
+        </ul>
+      </div>
     </div>
   </footer>
+  <script>
+    // link groups: always open on wide screens, collapsed on phones
+    (function () {
+      var phone = window.matchMedia('(max-width: 767.98px)');
+      function sync() {
+        document.querySelectorAll('.sf-col').forEach(function (d) {
+          d.open = !phone.matches;
+          d.querySelector('summary').tabIndex = phone.matches ? 0 : -1;
+        });
+      }
+      sync();
+      phone.addEventListener('change', sync);
+    })();
+  </script>
 {% endif %}

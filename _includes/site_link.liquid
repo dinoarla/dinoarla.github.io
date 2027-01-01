@@ -1,0 +1,8 @@
+{%- comment -%} One link from _data/site_links.yml. Params: link, is_id {%- endcomment -%}
+{%- assign sl_url = include.link.url -%}
+{%- assign sl_name = include.link.name -%}
+{%- if include.is_id -%}
+  {%- assign sl_name = include.link.name_id -%}
+  {%- if include.link.url_id -%}{%- assign sl_url = include.link.url_id -%}{%- endif -%}
+{%- endif -%}
+<a href="{{ sl_url | relative_url }}">{{ sl_name }}</a>

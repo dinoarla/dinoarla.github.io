@@ -1,0 +1,85 @@
+{%- assign sm_id = false -%}
+{%- if page.lang == 'id' -%}{%- assign sm_id = true -%}{%- endif -%}
+{%- if sm_id -%}{%- assign jp = '/id/journal/' -%}{%- else -%}{%- assign jp = '/journal/' -%}{%- endif -%}
+{%- assign articles = site.posts | where_exp: 'x', "x.path contains '_posts/journal/'" -%}
+<div class="post sm">
+  <div class="header-bar-v2">
+    <p class="header-eyebrow">dinoarla.com</p>
+    <h1>{{ page.title }}</h1>
+    <h2>{{ page.description }}</h2>
+  </div>
+
+  <p class="sm-root">dinoarla.com</p>
+  <div class="sm-tree">
+    {% for g in site.data.site_links %}
+      <section>
+        <h3>
+          {% if sm_id %}{{ g.title_id }}{% else %}{{ g.title }}{% endif %}
+        </h3>
+        <ul>
+          {% for l in g.links %}
+            <li>{% include site_link.liquid link=l is_id=sm_id %}</li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endfor %}
+  </div>
+
+  <div class="sm-two">
+    <section>
+      <h3>
+        {% if sm_id %}Topik Lustrous{% else %}Lustrous topics{% endif %}
+      </h3>
+      <ul>
+        {% for t in site.data.topics %}
+          <li>
+            <a href="{{ jp | append: '?topic=' | append: t.slug | relative_url }}">
+              {%- if sm_id %}{{ t.name_id }}{% else %}{{ t.name }}{% endif -%}
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+    <section>
+      <h3>
+        {% if sm_id %}Seri Lustrous{% else %}Lustrous series{% endif %}
+      </h3>
+      <ul>
+        {% for s in site.data.series %}
+          <li>
+            <a href="{{ '/journal/series/' | append: s[0] | append: '/' | relative_url }}">{{ s[1].title }}</a>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  </div>
+
+  <section class="sm-articles">
+    <h3>
+      {% if sm_id %}Semua tulisan{% else %}All articles{% endif %}
+    </h3>
+    {% assign years = articles | group_by_exp: 'x', "x.date | date: '%Y'" %}
+    {% for y in years %}
+      <details
+        {% if forloop.first %}
+          open
+        {% endif %}
+      >
+        <summary>
+          {{ y.name }}
+          <span>
+            {{- y.size }}
+            {% if sm_id %}tulisan{% elsif y.size == 1 %}article{% else %}articles{% endif -%}
+          </span>
+        </summary>
+        <ul>
+          {% for a in y.items %}
+            <li>
+              <a href="{{ a.url | relative_url }}">{{ a.title }}</a>
+            </li>
+          {% endfor %}
+        </ul>
+      </details>
+    {% endfor %}
+  </section>
+</div>
