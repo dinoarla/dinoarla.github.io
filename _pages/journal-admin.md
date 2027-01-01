@@ -28,6 +28,5 @@ noindex: true
 <script>
   window.LX_TOPICS = [{% for t in site.data.topics %}{ "slug": {{ t.slug | jsonify }}, "name": {{ t.name | jsonify }} }{% unless forloop.last %},{% endunless %}{% endfor %}];
 </script>
-{% include lustrous_members.liquid %}
 <script src="{{ '/assets/js/lustrous-md.js' | relative_url | bust_file_cache }}" defer></script>
 <script src="{{ '/assets/js/lustrous-admin.js' | relative_url | bust_file_cache }}" defer></script>

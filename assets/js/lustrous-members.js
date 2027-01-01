@@ -478,11 +478,28 @@
 
   // ---- join buttons
   function refreshJoin() {
-    document.querySelectorAll("[data-lx-join]").forEach(function (b) {
+    var first = me ? (me.name || me.email).split(/\s+/)[0] : "";
+    document.querySelectorAll("[data-lx-join]:not([data-lx-nav])").forEach(function (b) {
       if (!b.dataset.lxLabel) b.dataset.lxLabel = b.textContent.trim();
-      b.textContent = me ? T.hi + ", " + (me.name || me.email).split(/\s+/)[0] : b.dataset.lxLabel;
+      b.textContent = me ? T.hi + ", " + first : b.dataset.lxLabel;
       b.classList.toggle("is-member", !!me);
     });
+    // account button in the navbar and the mobile menu: only while signed in
+    document.querySelectorAll("[data-lx-nav]").forEach(function (b) {
+      var slot = b.closest(".lx-nav-me") || b;
+      slot.hidden = !me;
+      b.innerHTML = "";
+      if (!me) return;
+      b.title = T.hi + ", " + first;
+      b.appendChild(avatar(me, 30));
+      if (b.classList.contains("lx-mnav-btn")) b.appendChild(el("span", { text: T.hi + ", " + first }));
+    });
+    // remember on this device that someone signed in, so pages without Lustrous content
+    // only ask the API when it matters
+    try {
+      if (me) localStorage.setItem("lx_in", "1");
+      else localStorage.removeItem("lx_in");
+    } catch (e) {}
     document.dispatchEvent(new CustomEvent("lx:me", { detail: me }));
   }
 
@@ -688,6 +705,12 @@
         openFromButton();
       });
     });
+    var signedInBefore = false;
+    try {
+      signedInBefore = localStorage.getItem("lx_in") === "1";
+    } catch (e) {}
+    var needed = document.querySelector("[data-lx-post], #lx-admin, #lx-desk, [data-lx-join]:not([data-lx-nav])");
+    if (!needed && !signedInBefore) ready = Promise.resolve(null);
     loadMe().then(function () {
       refreshJoin();
       document.querySelectorAll("[data-lx-post]").forEach(function (r) {

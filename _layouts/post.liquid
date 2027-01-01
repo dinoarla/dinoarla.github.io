@@ -156,7 +156,6 @@ layout: default
   {% endif %}
   {% if page.journal and site.lustrous.api %}
     <section class="lx-talk" id="discussion" data-lx-post="{{ page.url | split: '/' | join: '/' | remove_first: '/' }}"></section>
-    {% include lustrous_members.liquid lang=page.lang %}
   {% elsif site.giscus and page.giscus_comments %}
     {% include giscus.liquid %}
   {% endif %}

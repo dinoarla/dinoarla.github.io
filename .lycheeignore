@@ -4,3 +4,5 @@ dgip.go.id
 pln.co.id
 google.com/s2/favicons
 %7B%7B
+# Valid DOI; the publisher (REPQJ) points it at a dead temporary host
+doi.org/10.24084/repqj12.207

@@ -131,6 +131,11 @@
             {% endif %}
           {% endfor %}
 
+          <!-- Lustrous member (shown by lustrous-members.js when signed in) -->
+          <li class="nav-item lx-nav-me" hidden>
+            <button type="button" class="lx-nav-btn" data-lx-join data-lx-nav aria-label="Lustrous account"></button>
+          </li>
+
           <!-- Language Switcher -->
           <li class="nav-item lang-switcher">
             <a class="lang-btn {% unless is_id %}lang-btn-active{% endunless %}" href="{{ en_url }}">EN</a>
@@ -240,6 +245,7 @@
       {% endfor %}
     </nav>
 
+    <button type="button" class="lx-mnav-btn" data-lx-join data-lx-nav hidden onclick="closeMobileNav()"></button>
     <div class="mobile-nav-actions">
       <!-- Language switcher in mobile overlay -->
       <div class="mobile-lang-switcher">
