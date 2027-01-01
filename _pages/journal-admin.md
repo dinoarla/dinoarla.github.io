@@ -12,7 +12,7 @@ noindex: true
 <div class="header-bar-v2">
   <p class="header-eyebrow"><span class="lx-mark">lustrous</span></p>
   <h1>Dashboard</h1>
-  <h2>Members, comments and reports.</h2>
+  <h2>Articles, members, comments and reports.</h2>
 </div>
 
 <div class="lxa-gate" hidden>
@@ -25,5 +25,9 @@ noindex: true
 <div id="lx-admin"></div>
 </div>
 
+<script>
+  window.LX_TOPICS = [{% for t in site.data.topics %}{ "slug": {{ t.slug | jsonify }}, "name": {{ t.name | jsonify }} }{% unless forloop.last %},{% endunless %}{% endfor %}];
+</script>
 {% include lustrous_members.liquid %}
-<script src="{{ '/assets/js/lustrous-admin.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/lustrous-md.js' | relative_url | bust_file_cache }}" defer></script>
+<script src="{{ '/assets/js/lustrous-admin.js' | relative_url | bust_file_cache }}" defer></script>

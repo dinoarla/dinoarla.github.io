@@ -25,6 +25,7 @@ nav: false
   <li><strong>From Google sign-in:</strong> your name, email address and profile photo. We never see your Google password.</li>
   <li><strong>From your member profile:</strong> the details you choose to fill in, such as organization, job title, city, LinkedIn URL and interests, and whether you are open to networking.</li>
   <li><strong>From your activity:</strong> the comments you post and the reactions you give, with their dates.</li>
+  <li><strong>From the writing desk:</strong> the articles you write there, with their drafts, status and the editor's notes. Published articles become public under your name; unpublished ones are seen only by you and the editor.</li>
   <li><strong>From reports:</strong> if you report a problem or a comment, the message you write, an optional email for a reply, the page, and your browser type. You can send a report without an account.</li>
   <li><strong>Technical:</strong> one session cookie, and the time you last signed in.</li>
 </ul>
@@ -45,7 +46,7 @@ nav: false
 <p>Signing in sets one cookie, <code>lustrous_session</code>, which keeps you signed in for up to 60 days. It is secure and HTTP-only, and it is removed when you sign out.</p>
 
 <h3>How long we keep it</h3>
-<p>Reports are kept only as long as needed to fix the problem and are then deleted. We keep your data while your account exists. When you delete your account, your profile, sessions, comments and reactions are deleted at once, along with replies posted under your comments.</p>
+<p>Reports are kept only as long as needed to fix the problem and are then deleted. We keep your data while your account exists. When you delete your account, your profile, sessions, comments, reactions and unpublished articles are deleted at once, along with replies posted under your comments.</p>
 
 <h3>Your rights</h3>
 <ul>

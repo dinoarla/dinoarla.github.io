@@ -17,23 +17,23 @@ nav: false
 <div class="atl-write-hero">
   <p class="atl-write-lead">Know something about energy that others should know? Write it down here. A concept explained simply, a method, field lessons, a project that worked (or didn't), a career story. Your article stays online for anyone who needs it.</p>
   <p class="atl-write-cta">
-    <a class="atl-btn" href="{{ '/contributor/' | relative_url }}"><i class="fa-solid fa-pen-nib"></i> Open the writing desk</a>
-    <a class="atl-btn is-ghost" href="{{ '/journal/authors/' | relative_url }}">Meet the writers</a>
+    <a class="atl-btn" href="{{ '/journal/write/desk/' | relative_url }}">Start writing</a>
   </p>
+  <p class="atl-write-sub">Free. Sign in with Google, no GitHub or technical setup needed.</p>
 </div>
 
 <h2>How it works</h2>
 <ol class="atl-steps">
-  <li><strong>Sign in with GitHub.</strong> Open the <a href="{{ '/contributor/' | relative_url }}">writing desk</a> and sign in with a free GitHub account. The first time, it asks to make a copy of the site for you. Say yes.</li>
-  <li><strong>Add your profile once.</strong> Under <em>Writers</em>, create your profile: name, role, photo and a short bio.</li>
-  <li><strong>Write your article.</strong> Under <em>Articles</em>, pick yourself as the author, choose a topic and write. Drafts are saved; come back any time, from any device.</li>
-  <li><strong>Send it for review.</strong> Set the status to <em>In review</em>. The editor reads every article, may suggest edits, and publishes it. It goes live on dinoarla.com within a few minutes.</li>
+  <li><strong>Sign in with Google.</strong> Open the <a href="{{ '/journal/write/desk/' | relative_url }}">writing desk</a> and sign in. The first time, fill in a short member profile: your name, job and organisation. That is what readers see next to your article.</li>
+  <li><strong>Write your article.</strong> Add a title, a topic, a one-line summary and the text. Drafts are saved as you go, so you can come back any time, from any device.</li>
+  <li><strong>Send it to the editor.</strong> The editor reads every article and replies in the writing desk: accepted, or with suggested changes. Photos and figures are collected by email after that.</li>
+  <li><strong>Published under your name.</strong> The editor prepares the cover and layout and publishes it on dinoarla.com. Your first article also creates your writer page.</li>
 </ol>
 
 <h2>What we publish</h2>
 <div class="atl-topics">
   {% for t in site.data.topics %}
-    <span class="atl-topic"><i class="fa-solid {{ t.icon }}"></i> {{ t.name }}</span>
+    <span class="atl-topic">{{ t.name }}</span>
   {% endfor %}
 </div>
 
@@ -46,6 +46,6 @@ nav: false
   <li><strong>Teach, don't sell.</strong> No advertising, no politics, no attacks on people or companies.</li>
 </ul>
 
-<p class="atl-note"><i class="fa-solid fa-circle-info"></i> Views in each article are the author's own and do not represent PLN or any employer. The editor may decline or shorten an article to keep the collection useful.</p>
+<p class="atl-note">Views in each article are the author's own and do not represent PLN or any employer. The editor may decline or shorten an article to keep the collection useful.</p>
 
 </div>

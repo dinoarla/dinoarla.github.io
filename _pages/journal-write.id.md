@@ -18,23 +18,23 @@ nav: false
 <div class="atl-write-hero">
   <p class="atl-write-lead">Punya pengetahuan tentang energi yang perlu diketahui orang lain? Tuliskan di sini. Konsep yang dijelaskan sederhana, sebuah metode, pelajaran dari lapangan, proyek yang berhasil (atau gagal) cerita karier. Tulisan Anda tetap online untuk siapa pun yang membutuhkannya.</p>
   <p class="atl-write-cta">
-    <a class="atl-btn" href="{{ '/contributor/' | relative_url }}"><i class="fa-solid fa-pen-nib"></i> Buka meja tulis</a>
-    <a class="atl-btn is-ghost" href="{{ '/journal/authors/' | relative_url }}">Kenali para penulis</a>
+    <a class="atl-btn" href="{{ '/id/journal/write/desk/' | relative_url }}">Mulai menulis</a>
   </p>
+  <p class="atl-write-sub">Gratis. Masuk dengan Google, tanpa GitHub atau pengaturan teknis.</p>
 </div>
 
 <h2>Cara kerjanya</h2>
 <ol class="atl-steps">
-  <li><strong>Masuk dengan GitHub.</strong> Buka <a href="{{ '/contributor/' | relative_url }}">meja tulis</a> dan masuk dengan akun GitHub (gratis). Pertama kali, sistem meminta izin membuat salinan situs untuk Anda. Setujui saja.</li>
-  <li><strong>Isi profil sekali saja.</strong> Di menu <em>Writers</em>, buat profil: nama, jabatan, foto, dan bio singkat.</li>
-  <li><strong>Tulis artikel.</strong> Di menu <em>Articles</em>, pilih nama Anda sebagai penulis, pilih topik, lalu menulis. Draf tersimpan otomatis; lanjutkan kapan saja, dari perangkat mana saja.</li>
-  <li><strong>Kirim untuk ditinjau.</strong> Ubah status menjadi <em>In review</em>. Editor membaca setiap tulisan, mungkin memberi saran, lalu menerbitkannya. Tulisan tayang di dinoarla.com dalam beberapa menit.</li>
+  <li><strong>Masuk dengan Google.</strong> Buka <a href="{{ '/id/journal/write/desk/' | relative_url }}">meja tulis</a> lalu masuk. Pertama kali, isi profil member singkat: nama, jabatan, dan instansi. Itulah yang dilihat pembaca di samping tulisan Anda.</li>
+  <li><strong>Tulis artikel.</strong> Isi judul, topik, ringkasan satu kalimat, dan isi tulisan. Draf tersimpan selama Anda menulis, jadi bisa dilanjutkan kapan saja, dari perangkat mana saja.</li>
+  <li><strong>Kirim ke editor.</strong> Editor membaca setiap tulisan dan membalas di meja tulis: diterima, atau dengan saran perbaikan. Foto dan gambar dikumpulkan lewat email setelahnya.</li>
+  <li><strong>Terbit atas nama Anda.</strong> Editor menyiapkan sampul dan tata letak, lalu menerbitkannya di dinoarla.com. Tulisan pertama sekaligus membuat halaman penulis Anda.</li>
 </ol>
 
 <h2>Yang kami terbitkan</h2>
 <div class="atl-topics">
   {% for t in site.data.topics %}
-    <span class="atl-topic"><i class="fa-solid {{ t.icon }}"></i> {{ t.name_id }}</span>
+    <span class="atl-topic">{{ t.name_id }}</span>
   {% endfor %}
 </div>
 
@@ -47,6 +47,6 @@ nav: false
   <li><strong>Berbagi ilmu, bukan berjualan.</strong> Tanpa iklan, tanpa politik, tanpa menyerang orang atau perusahaan.</li>
 </ul>
 
-<p class="atl-note"><i class="fa-solid fa-circle-info"></i> Pandangan dalam setiap tulisan adalah milik penulisnya dan tidak mewakili PLN atau pemberi kerja mana pun. Editor dapat menolak atau meringkas tulisan agar koleksi tetap bermanfaat.</p>
+<p class="atl-note">Pandangan dalam setiap tulisan adalah milik penulisnya dan tidak mewakili PLN atau pemberi kerja mana pun. Editor dapat menolak atau meringkas tulisan agar koleksi tetap bermanfaat.</p>
 
 </div>

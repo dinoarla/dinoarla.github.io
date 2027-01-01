@@ -34,6 +34,7 @@
         delAsk: "Hapus akun beserta semua komentar dan reaksi Anda? Tindakan ini tidak bisa dibatalkan.",
         csv: "Unduh data member (CSV)",
         dash: "Dashboard admin",
+        desk: "Meja tulis",
         hi: "Halo",
         discussion: "Diskusi",
         noComments: "Belum ada komentar. Jadilah yang pertama.",
@@ -86,6 +87,7 @@
         delAsk: "Delete your account with all your comments and reactions? This cannot be undone.",
         csv: "Download member data (CSV)",
         dash: "Admin dashboard",
+        desk: "Writing desk",
         hi: "Hi",
         discussion: "Discussion",
         noComments: "No comments yet. Be the first.",
@@ -362,6 +364,7 @@
           },
         }),
       ]);
+      list.appendChild(el("a", { class: "lx-btn is-ghost", href: LX.desk || "/journal/write/desk/", text: T.desk }));
       if (me.is_admin) list.appendChild(el("a", { class: "lx-btn is-ghost", href: LX.admin || "/journal/admin/", text: T.dash }));
       b.appendChild(list);
       b.appendChild(

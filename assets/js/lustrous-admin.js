@@ -9,8 +9,9 @@
     gate,
     denied,
     data,
-    tab = "reports",
+    tab = "submissions",
     filter = "";
+  var TOPICS = window.LX_TOPICS || [];
 
   function el(tag, attrs, kids) {
     var n = document.createElement(tag);
@@ -84,7 +85,8 @@
   function stats(c) {
     var items = [
       ["Members", c.members, c.profiles + " with profile"],
-      ["Open to networking", c.networking, "agreed to be contacted"],
+      ["Networking", c.networking, "can be contacted"],
+      ["To review", c.submissions_new, c.submissions_new ? "waiting for you" : "none waiting", c.submissions_new ? "is-alert" : ""],
       ["Comments", c.comments, c.hidden + " hidden"],
       ["Reactions", c.reactions, "across all articles"],
       ["Open reports", c.reports_open, c.reports_open ? "needs attention" : "all clear", c.reports_open ? "is-alert" : ""],
@@ -104,6 +106,7 @@
   function tabs() {
     var c = data.counts;
     var list = [
+      ["submissions", "Submissions", c.submissions_new],
       ["reports", "Reports", c.reports_open],
       ["comments", "Comments", c.comments],
       ["members", "Members", c.members],
@@ -132,6 +135,161 @@
   }
   function empty(text) {
     return el("p", { class: "lxa-empty", text: text });
+  }
+
+  // ---- submissions from the writing desk
+  var SLABEL = { submitted: "New", revision: "Revision requested", accepted: "Accepted", published: "Published", declined: "Declined" };
+  var SBADGE = { submitted: "is-info", revision: "is-warn", accepted: "is-ok", published: "is-ok", declined: "is-danger" };
+  function topicName(slug) {
+    var t = TOPICS.filter(function (x) {
+      return x.slug === slug;
+    })[0];
+    return t ? t.name : slug;
+  }
+  function toMarkdown(s) {
+    var q = function (v) {
+      return (
+        '"' +
+        String(v || "")
+          .replace(/\\/g, "\\\\")
+          .replace(/"/g, '\\"') +
+        '"'
+      );
+    };
+    var work = [s.job_title, s.organization].filter(Boolean).join(", ");
+    return [
+      "---",
+      "title: " + q(s.title),
+      "description: " + q(s.summary),
+      "topic: " + s.topic,
+      "lang: " + s.lang,
+      "writer: " + q(s.name + " <" + s.email + ">" + (work ? ", " + work : "")),
+      "submission: " + s.id,
+      "---",
+      "",
+      s.body,
+      "",
+    ].join("\n");
+  }
+  function viewSubmissions() {
+    if (!data.submissions || !data.submissions.length) return empty("No articles sent yet. Writers send them from the writing desk.");
+    return el(
+      "div",
+      { class: "lxa-list" },
+      data.submissions.map(function (s) {
+        var full = el("div", { class: "lxa-full", hidden: true });
+        var loaded = null;
+        function getFull() {
+          if (!loaded)
+            loaded = api("/admin/submission?id=" + s.id).then(function (j) {
+              return j.submission;
+            });
+          return loaded;
+        }
+        function withNote(action, ask, required) {
+          var n = prompt(ask, s.editor_note || "");
+          if (n === null) return;
+          if (required && !n.trim()) return alert("Please write a note for the writer.");
+          act("/admin/submission", { id: s.id, action: action, note: n });
+        }
+        var acts = [
+          btn("Read", function (e) {
+            full.hidden = !full.hidden;
+            e.target.textContent = full.hidden ? "Read" : "Close";
+            if (!full.hidden && !full.childNodes.length)
+              getFull().then(
+                function (f) {
+                  var work = [f.job_title, f.organization].filter(Boolean).join(" · ");
+                  full.appendChild(
+                    el("p", { class: "lxa-meta" }, [
+                      work,
+                      f.linkedin ? " · " : null,
+                      f.linkedin ? el("a", { href: f.linkedin, target: "_blank", rel: "noopener", text: "LinkedIn" }) : null,
+                    ])
+                  );
+                  var bodyEl = el("div", { class: "lxa-body lxm" });
+                  if (window.LXmd) bodyEl.innerHTML = window.LXmd(f.body);
+                  else bodyEl.textContent = f.body;
+                  full.appendChild(bodyEl);
+                },
+                function (err) {
+                  full.appendChild(el("p", { class: "lx-note is-bad", text: err.message }));
+                }
+              );
+          }),
+          btn(
+            "Copy as Markdown",
+            function (e) {
+              var b = e.target;
+              getFull().then(function (f) {
+                navigator.clipboard.writeText(toMarkdown(f)).then(function () {
+                  b.textContent = "Copied";
+                  setTimeout(function () {
+                    b.textContent = "Copy as Markdown";
+                  }, 1800);
+                });
+              });
+            },
+            "is-quiet"
+          ),
+        ];
+        if (s.status === "submitted") {
+          acts.push(
+            btn("Accept", function () {
+              withNote("accept", "Optional note for the writer (for example: thanks, publishing next week):", false);
+            })
+          );
+          acts.push(
+            btn("Request revision", function () {
+              withNote("revision", "What should the writer change?", true);
+            })
+          );
+          acts.push(
+            btn(
+              "Decline",
+              function () {
+                withNote("decline", "Reason for the writer (kind and short):", true);
+              },
+              "is-danger"
+            )
+          );
+        }
+        if (s.status === "accepted")
+          acts.push(
+            btn("Mark published", function () {
+              var u = prompt("Link of the published article:", "https://dinoarla.com/journal/");
+              if (u) act("/admin/submission", { id: s.id, action: "published", url: u.trim() });
+            })
+          );
+        if (s.status === "declined" || s.status === "revision")
+          acts.push(
+            btn(
+              "Move back to new",
+              function () {
+                act("/admin/submission", { id: s.id, action: "reopen" });
+              },
+              "is-quiet"
+            )
+          );
+        return el("article", { class: "lxa-card" + (s.status === "published" || s.status === "declined" ? " is-done" : "") }, [
+          el("div", { class: "lxa-card-top" }, [
+            badge(SLABEL[s.status] || s.status, SBADGE[s.status]),
+            av(s),
+            el("b", { text: s.name || s.email }),
+            el("span", { class: "lxa-muted", text: topicName(s.topic) }),
+            el("span", { class: "lxa-muted", text: s.lang === "id" ? "Bahasa Indonesia" : "English" }),
+            el("span", { class: "lxa-muted", text: "~" + Math.round((s.chars || 0) / 6) + " words" }),
+            el("span", { class: "lxa-muted", text: "sent " + fmt(s.submitted_at || s.updated_at) }),
+          ]),
+          el("h3", { class: "lxa-title", text: s.title || "Untitled" }),
+          s.summary ? el("p", { class: "lxa-meta", text: s.summary }) : null,
+          s.editor_note ? el("p", { class: "lxd-note" }, [el("b", { text: "Your note: " }), s.editor_note]) : null,
+          s.published_url ? el("p", {}, [el("a", { href: s.published_url, target: "_blank", rel: "noopener", text: s.published_url })]) : null,
+          full,
+          el("div", { class: "lxa-card-actions" }, acts),
+        ]);
+      })
+    );
   }
 
   function viewReports() {
@@ -375,7 +533,7 @@
     root.innerHTML = "";
     root.appendChild(stats(data.counts));
     root.appendChild(tabs());
-    var v = { reports: viewReports, comments: viewComments, members: viewMembers, articles: viewArticles }[tab];
+    var v = { submissions: viewSubmissions, reports: viewReports, comments: viewComments, members: viewMembers, articles: viewArticles }[tab];
     root.appendChild(v());
   }
 
