@@ -31,9 +31,6 @@
       <a class="jb-btn jb-primary" href="{{ '/journal/write/' | prepend: jb_px | relative_url }}">
         {%- if is_id %}Menulis bersama{% else %}Write with us{% endif -%}
       </a>
-      <a class="jb-btn jb-ghost" href="{{ '/journal/authors/' | relative_url }}">
-        {%- if is_id %}Kenali para penulis{% else %}Meet the writers{% endif -%}
-      </a>
     {% else %}
       <a class="jb-btn jb-primary" href="{{ '/journal/' | prepend: jb_px | relative_url }}">
         {%- if is_id %}Baca Journal{% else %}Read the Journal{% endif -%}

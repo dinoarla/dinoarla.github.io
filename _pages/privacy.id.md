@@ -26,6 +26,7 @@ nav: false
   <li><strong>Dari masuk dengan Google:</strong> nama, alamat email, dan foto profil. Kami tidak pernah melihat kata sandi Google Anda.</li>
   <li><strong>Dari profil anggota:</strong> data yang Anda isi sendiri, seperti instansi, jabatan, kota, URL LinkedIn, minat, serta kesediaan untuk berjejaring.</li>
   <li><strong>Dari aktivitas Anda:</strong> komentar dan reaksi yang Anda berikan, beserta tanggalnya.</li>
+  <li><strong>Dari laporan:</strong> jika Anda melaporkan masalah atau komentar, pesan yang Anda tulis, email opsional untuk dibalas, halaman terkait, dan jenis browser. Laporan bisa dikirim tanpa akun.</li>
   <li><strong>Teknis:</strong> satu cookie sesi dan waktu terakhir Anda masuk.</li>
 </ul>
 
@@ -45,7 +46,7 @@ nav: false
 <p>Saat masuk, situs memasang satu cookie, <code>lustrous_session</code>, agar Anda tetap masuk hingga 60 hari. Cookie ini aman (Secure, HttpOnly) dan dihapus saat Anda keluar.</p>
 
 <h3>Lama penyimpanan</h3>
-<p>Data disimpan selama akun Anda ada. Saat Anda menghapus akun, profil, sesi, komentar, dan reaksi Anda langsung terhapus, termasuk balasan di bawah komentar Anda.</p>
+<p>Laporan disimpan hanya selama diperlukan untuk menyelesaikan masalah, lalu dihapus. Data disimpan selama akun Anda ada. Saat Anda menghapus akun, profil, sesi, komentar, dan reaksi Anda langsung terhapus, termasuk balasan di bawah komentar Anda.</p>
 
 <h3>Hak Anda</h3>
 <ul>

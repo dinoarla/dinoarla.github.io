@@ -33,6 +33,7 @@
         del: "Hapus akun",
         delAsk: "Hapus akun beserta semua komentar dan reaksi Anda? Tindakan ini tidak bisa dibatalkan.",
         csv: "Unduh data member (CSV)",
+        dash: "Dashboard admin",
         hi: "Halo",
         discussion: "Diskusi",
         noComments: "Belum ada komentar. Jadilah yang pertama.",
@@ -48,6 +49,19 @@
         close: "Tutup",
         offline: "Layanan member sedang tidak bisa dihubungi. Coba lagi nanti.",
         devLogin: "Login uji (lokal)",
+        report: "Laporkan",
+        trouble: "Tidak bisa berkomentar atau masuk?",
+        reportProblem: "Laporkan masalah",
+        problemTitle: "Laporkan masalah",
+        problemLead:
+          "Ceritakan apa yang terjadi, misalnya tombol Google tidak muncul atau komentar gagal terkirim. Laporan langsung sampai ke editor Lustrous.",
+        problemMsg: "Apa yang terjadi?",
+        commentTitle: "Laporkan komentar ini",
+        commentLead: "Editor Lustrous akan meninjau komentar ini. Identitas Anda tidak ditampilkan ke penulis komentar.",
+        commentMsg: "Alasan (opsional): spam, kasar, menyesatkan…",
+        contact: "Email untuk dibalas (opsional)",
+        send: "Kirim laporan",
+        thanks2: "Terima kasih, laporan Anda sudah terkirim.",
       }
     : {
         join: "Join Lustrous",
@@ -71,6 +85,7 @@
         del: "Delete account",
         delAsk: "Delete your account with all your comments and reactions? This cannot be undone.",
         csv: "Download member data (CSV)",
+        dash: "Admin dashboard",
         hi: "Hi",
         discussion: "Discussion",
         noComments: "No comments yet. Be the first.",
@@ -86,6 +101,19 @@
         close: "Close",
         offline: "The member service cannot be reached right now. Please try again later.",
         devLogin: "Test login (local)",
+        report: "Report",
+        trouble: "Can't comment or sign in?",
+        reportProblem: "Report a problem",
+        problemTitle: "Report a problem",
+        problemLead:
+          "Tell us what happened, for example the Google button does not appear or your comment will not post. Reports go straight to the Lustrous editor.",
+        problemMsg: "What happened?",
+        commentTitle: "Report this comment",
+        commentLead: "The Lustrous editor will review this comment. The comment's author will not see who reported it.",
+        commentMsg: "Reason (optional): spam, abusive, misleading…",
+        contact: "Email for a reply (optional)",
+        send: "Send report",
+        thanks2: "Thank you, your report has been sent.",
       };
   var KINDS = ["insightful", "useful", "thanks"];
   var me = null;
@@ -185,6 +213,7 @@
       var msg = el("div");
       b.appendChild(msg);
       b.appendChild(el("p", { class: "lx-fine" }, [T.agree + " ", el("a", { href: LX.privacy, text: T.privacy }), "."]));
+      b.appendChild(troubleLine());
       var done = function (j) {
         me = j.member;
         ready = Promise.resolve(me);
@@ -333,7 +362,7 @@
           },
         }),
       ]);
-      if (me.is_admin) list.appendChild(el("a", { class: "lx-btn is-ghost", href: API + "/admin/members.csv", text: T.csv }));
+      if (me.is_admin) list.appendChild(el("a", { class: "lx-btn is-ghost", href: LX.admin || "/journal/admin/", text: T.dash }));
       b.appendChild(list);
       b.appendChild(
         el("button", {
@@ -358,6 +387,67 @@
           },
         })
       );
+    });
+  }
+
+  function currentPost() {
+    var t = document.querySelector("[data-lx-post]");
+    return t ? t.getAttribute("data-lx-post") : "";
+  }
+  function troubleLine() {
+    return el("p", { class: "lx-trouble" }, [
+      T.trouble + " ",
+      el("button", {
+        type: "button",
+        class: "lx-linkbtn",
+        text: T.reportProblem,
+        on: {
+          click: function () {
+            showReport({ kind: "problem", post: currentPost() });
+          },
+        },
+      }),
+    ]);
+  }
+  // opts: {kind: "problem"|"comment", post, comment}
+  function showReport(opts) {
+    var isComment = opts.kind === "comment";
+    openDialog(function (b) {
+      b.appendChild(mark());
+      b.appendChild(el("h2", { text: isComment ? T.commentTitle : T.problemTitle }));
+      b.appendChild(el("p", { class: "lx-lead", text: isComment ? T.commentLead : T.problemLead }));
+      if (isComment) b.appendChild(el("blockquote", { class: "lx-quote" }, [el("b", { text: opts.comment.name + ": " }), opts.comment.body]));
+      var ta = el("textarea", {
+        name: "message",
+        rows: 4,
+        maxlength: 2000,
+        required: !isComment,
+        placeholder: isComment ? T.commentMsg : T.problemMsg,
+      });
+      var f = el("form", { class: "lx-form" }, [el("label", { class: "lx-field" }, [ta])]);
+      if (!me)
+        f.appendChild(field(T.contact, "contact", "", { type: "email", maxlength: 190, placeholder: ID ? "nama@contoh.com" : "name@example.com" }));
+      var msg = el("div");
+      f.appendChild(msg);
+      f.appendChild(el("button", { class: "lx-btn", type: "submit", text: T.send }));
+      f.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var d = { kind: opts.kind, post: opts.post || "", message: ta.value };
+        if (isComment) d.comment_id = opts.comment.id;
+        if (f.elements.contact) d.contact = f.elements.contact.value;
+        api("/reports", d).then(
+          function () {
+            f.innerHTML = "";
+            f.appendChild(note(T.thanks2));
+          },
+          function (err) {
+            msg.innerHTML = "";
+            msg.appendChild(note(err.message, true));
+          }
+        );
+      });
+      b.appendChild(f);
+      ta.focus();
     });
   }
 
@@ -390,6 +480,7 @@
       b.textContent = me ? T.hi + ", " + (me.name || me.email).split(/\s+/)[0] : b.dataset.lxLabel;
       b.classList.toggle("is-member", !!me);
     });
+    document.dispatchEvent(new CustomEvent("lx:me", { detail: me }));
   }
 
   // ---- discussion block on articles
@@ -408,6 +499,7 @@
     root.appendChild(this.reacts);
     root.appendChild(this.list);
     root.appendChild(this.composer);
+    root.appendChild(troubleLine());
     this.load();
   }
   Talk.prototype.load = function () {
@@ -488,18 +580,30 @@
           el("time", { text: fmtDate(c.created_at) }),
         ]),
         el("p", { class: "lx-c-text", text: c.body }),
-        top
-          ? el("button", {
-              type: "button",
-              class: "lx-c-reply",
-              text: T.reply,
-              on: {
-                click: function () {
-                  t.renderComposer(c);
+        el("div", { class: "lx-c-actions" }, [
+          top
+            ? el("button", {
+                type: "button",
+                class: "lx-c-reply",
+                text: T.reply,
+                on: {
+                  click: function () {
+                    t.renderComposer(c);
+                  },
                 },
+              })
+            : null,
+          el("button", {
+            type: "button",
+            class: "lx-c-report",
+            text: T.report,
+            on: {
+              click: function () {
+                showReport({ kind: "comment", post: t.slug, comment: c });
               },
-            })
-          : null,
+            },
+          }),
+        ]),
         top ? el("div", { class: "lx-replies" }) : null,
       ]),
     ]);

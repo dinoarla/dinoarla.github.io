@@ -7,6 +7,7 @@
       api: '{{ site.lustrous.api }}',
       gid: '{{ site.lustrous.google_client_id }}',
       privacy: "{% if include.lang == 'id' %}{{ '/id/privacy/' | relative_url }}{% else %}{{ '/privacy/' | relative_url }}{% endif %}",
+      admin: "{{ '/journal/admin/' | relative_url }}",
       lang: "{{ include.lang | default: 'en' }}",
     };
   </script>
