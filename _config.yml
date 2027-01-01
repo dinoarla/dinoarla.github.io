@@ -96,6 +96,12 @@ related_blog_posts:
   enabled: true
   max_related: 5
 
+# Lustrous membership (Google sign-in, comments, reactions). API runs on Hostinger, see ~/Developer/lustrous-api.
+# The Google client ID is public by design; the client secret is not used.
+lustrous:
+  api: https://api.dinoarla.com
+  google_client_id: 677165671176-388n4femtorv1nsd248oupls2r2vdoec.apps.googleusercontent.com
+
 # Giscus comments (RECOMMENDED)
 # Follow instructions on https://giscus.app/ to setup for your repo to fill out the information below.
 giscus:

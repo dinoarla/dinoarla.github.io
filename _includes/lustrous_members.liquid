@@ -1,0 +1,14 @@
+{% comment %}
+  Lustrous membership script. include.lang = 'id' for Indonesian labels.
+{% endcomment %}
+{% if site.lustrous.api %}
+  <script>
+    window.LX = {
+      api: '{{ site.lustrous.api }}',
+      gid: '{{ site.lustrous.google_client_id }}',
+      privacy: "{% if include.lang == 'id' %}{{ '/id/privacy/' | relative_url }}{% else %}{{ '/privacy/' | relative_url }}{% endif %}",
+      lang: "{{ include.lang | default: 'en' }}",
+    };
+  </script>
+  <script src="{{ '/assets/js/lustrous-members.js' | relative_url }}" defer></script>
+{% endif %}

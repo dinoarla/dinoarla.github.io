@@ -42,6 +42,28 @@
         {%- if is_id %}Menulis bersama{% else %}Write with us{% endif -%}
       </a>
     {% endif %}
+    {% assign jb_eds = site.authors | where: 'slug', 'dino-arla' %}
+    {% assign jb_others = site.authors | where_exp: 'a', 'a.slug != "dino-arla"' | sort: 'name' %}
+    {% assign jb_writers = jb_eds | concat: jb_others %}
+    <a class="jb-faces" href="{{ '/journal/authors/' | relative_url }}" aria-label="{% if is_id %}Para penulis{% else %}The writers{% endif %}">
+      {% for a in jb_writers limit: 5 %}
+        {% if a.photo %}
+          <img src="{{ a.photo | relative_url }}" alt="" title="{{ a.name }}" width="34" height="34">
+        {% else %}
+          {% assign jb_parts = a.name | split: ' ' %}
+          <span class="jb-face-i" title="{{ a.name }}">
+            {{- jb_parts.first | slice: 0 -}}
+            {{- jb_parts.last | slice: 0 -}}
+          </span>
+        {% endif %}
+      {% endfor %}
+      {% if jb_writers.size > 5 -%}
+        <span class="jb-face-i">+{{ jb_writers.size | minus: 5 }}</span>
+      {%- endif %}
+    </a>
+    <button type="button" class="jb-join" data-lx-join>
+      {%- if is_id %}Gabung Lustrous{% else %}Join Lustrous{% endif -%}
+    </button>
   </div>
   <p class="jb-meta">
     <span class="jb-dot" aria-hidden="true"></span>
@@ -58,3 +80,4 @@
     {% include series_shelf.liquid is_id=is_id feature=true %}
   {% endunless %}
 </section>
+{% if is_id %}{% include lustrous_members.liquid lang='id' %}{% else %}{% include lustrous_members.liquid %}{% endif %}
