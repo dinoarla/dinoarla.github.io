@@ -9,7 +9,6 @@ nav: false
 
 <div class="post atl-write">
 <div class="header-bar-v2">
-  <p class="header-eyebrow"><span class="lx-mark">lustrous</span></p>
   <h1>Write with us</h1>
   <h2>Share what you know about energy, with your name on it.</h2>
 </div>

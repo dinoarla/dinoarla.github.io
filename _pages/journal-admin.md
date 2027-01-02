@@ -10,7 +10,6 @@ noindex: true
 
 <div class="post lxa">
 <div class="header-bar-v2">
-  <p class="header-eyebrow"><span class="lx-mark">lustrous</span></p>
   <h1>Dashboard</h1>
   <h2>Articles, members, comments and reports.</h2>
 </div>

@@ -7,7 +7,9 @@
 {% if is_id %}{% assign jb_px = '/id' %}{% else %}{% assign jb_px = '' %}{% endif %}
 {% assign jb_articles = site.posts | where: 'journal', true %}
 <section class="jb{% if include.hero %} is-hero{% endif %}">
-  <span class="jb-label"><span class="lx-mark">lustrous</span></span>
+  {% unless include.hero %}
+    <span class="jb-label"><span class="lx-mark">lustrous</span></span>
+  {% endunless %}
   {% if include.hero %}
     <h1 class="jb-title">
       {%- if is_id %}Ilmu praktis tentang energi, ditulis bersama.{% else %}Practical knowledge on energy, written together.{% endif -%}

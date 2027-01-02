@@ -1,0 +1,71 @@
+{%- comment -%} Footer of the Lustrous pages. Params: is_id {%- endcomment -%}
+{%- if include.is_id -%}{%- assign lf_jp = '/id/journal/' -%}{%- else -%}{%- assign lf_jp = '/journal/' -%}{%- endif -%}
+<div class="sf-top">
+  <div class="sf-brand">
+    {% include lustrous_nav.liquid part='brand' is_id=include.is_id %}
+    <p>
+      {% if include.is_id %}Ilmu praktis tentang energi, ditulis bersama.{% else %}Practical knowledge on energy, written together.{% endif %}
+    </p>
+    <button type="button" class="lx-join" data-lx-join data-lx-menu>
+      {%- if include.is_id %}Gabung Lustrous{% else %}Join Lustrous{% endif -%}
+    </button>
+  </div>
+  <details class="sf-col" open>
+    <summary>
+      {% if include.is_id %}Topik{% else %}Topics{% endif %}
+    </summary>
+    <ul>
+      {% for t in site.data.topics %}
+        <li>
+          <a href="{{ lf_jp | append: '?topic=' | append: t.slug | relative_url }}">
+            {%- if include.is_id %}{{ t.name_id }}{% else %}{{ t.name }}{% endif -%}
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </details>
+  <details class="sf-col" open>
+    <summary>
+      {% if include.is_id %}Baca{% else %}Read{% endif %}
+    </summary>
+    <ul>
+      <li>
+        <a href="{{ lf_jp | relative_url }}">
+          {%- if include.is_id %}Semua tulisan{% else %}All articles{% endif -%}
+        </a>
+      </li>
+      <li>
+        <a href="{{ '/journal/series/' | relative_url }}">
+          {%- if include.is_id %}Seri{% else %}Series{% endif -%}
+        </a>
+      </li>
+      <li>
+        <a href="{{ '/journal/authors/' | relative_url }}">
+          {%- if include.is_id %}Penulis{% else %}Writers{% endif -%}
+        </a>
+      </li>
+    </ul>
+  </details>
+  <details class="sf-col" open>
+    <summary>
+      {% if include.is_id %}Ikut serta{% else %}Take part{% endif %}
+    </summary>
+    <ul>
+      <li>
+        <a href="{{ lf_jp | append: 'write/' | relative_url }}">
+          {%- if include.is_id %}Menulis bersama{% else %}Write with us{% endif -%}
+        </a>
+      </li>
+      <li>
+        <a href="{{ lf_jp | append: 'write/desk/' | relative_url }}">
+          {%- if include.is_id %}Meja tulis{% else %}Writing desk{% endif -%}
+        </a>
+      </li>
+      <li>
+        <a href="{% if include.is_id %}/id{% endif %}/contact/">
+          {%- if include.is_id %}Hubungi editor{% else %}Contact the editor{% endif -%}
+        </a>
+      </li>
+    </ul>
+  </details>
+</div>

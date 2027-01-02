@@ -9,7 +9,6 @@ nav: false
 
 <div class="post">
 <div class="header-bar-v2">
-  <p class="header-eyebrow"><span class="lx-mark">lustrous</span></p>
   <h1>Writers</h1>
   <h2>The engineers, researchers and friends behind the journal.</h2>
 </div>

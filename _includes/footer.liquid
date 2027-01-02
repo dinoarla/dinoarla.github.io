@@ -36,59 +36,71 @@
     {% endif %}
 
     <div class="container">
-      <div class="sf-top">
-        <div class="sf-brand">
-          <a class="sf-name" href="{% if ft_id %}/id/{% else %}/{% endif %}"
-            ><b>{{ site.first_name }}</b> {{ site.last_name -}}
-          </a>
-          <p>
-            {% if ft_id %}
-              Insinyur profesional dan peneliti machine learning terapan di bidang sistem energi.
-            {% else %}
-              Professional engineer and applied machine learning researcher in energy systems.
-            {% endif %}
-          </p>
-          <div class="sf-social">{% include social.liquid %}</div>
+      {% if lx_site %}
+        {% include lustrous_footer.liquid is_id=ft_id %}
+      {% else %}
+        <div class="sf-top">
+          <div class="sf-brand">
+            <a class="sf-name" href="{% if ft_id %}/id/{% else %}/{% endif %}"
+              ><b>{{ site.first_name }}</b> {{ site.last_name -}}
+            </a>
+            <p>
+              {% if ft_id %}
+                Insinyur profesional dan peneliti machine learning terapan di bidang sistem energi.
+              {% else %}
+                Professional engineer and applied machine learning researcher in energy systems.
+              {% endif %}
+            </p>
+            <div class="sf-social">{% include social.liquid %}</div>
+          </div>
+          {% for g in site.data.site_links %}
+            {% unless g.legal %}
+              <details class="sf-col" open>
+                <summary>
+                  {% if ft_id %}{{ g.title_id }}{% else %}{{ g.title }}{% endif %}
+                </summary>
+                <ul>
+                  {% for l in g.links %}
+                    <li>{% include site_link.liquid link=l is_id=ft_id %}</li>
+                  {% endfor %}
+                </ul>
+              </details>
+            {% endunless %}
+          {% endfor %}
         </div>
-        {% for g in site.data.site_links %}
-          {% unless g.legal %}
-            <details class="sf-col" open>
-              <summary>
-                {% if ft_id %}{{ g.title_id }}{% else %}{{ g.title }}{% endif %}
-              </summary>
-              <ul>
-                {% for l in g.links %}
-                  <li>{% include site_link.liquid link=l is_id=ft_id %}</li>
-                {% endfor %}
-              </ul>
-            </details>
-          {% endunless %}
-        {% endfor %}
-      </div>
+      {% endif %}
 
       <div class="sf-bottom">
-        <p>
-          &copy; {{ site.time | date: '%Y' }}
-          {{ site.first_name }}
-          {{ site.last_name }}.
-          {% if site.last_updated %}
-            {% if ft_id %}
-              {%- assign bulan = 'Januari,Februari,Maret,April,Mei,Juni,Juli,Agustus,September,Oktober,November,Desember' | split: ',' -%}
-              {%- assign m = 'now' | date: '%-m' | minus: 1 -%}
-              Diperbarui {{ 'now' | date: '%-d' }}
-              {{ bulan[m] }}
-              {{ 'now' | date: '%Y' }}.
-            {%- else -%}
-              Updated {{ 'now' | date: '%-d %B %Y' }}.
-            {%- endif %}
-          {% endif %}
-          <span>
-            {% if ft_id %}Dibangun dengan{% else %}Built with{% endif %}
-            <a href="https://jekyllrb.com/" target="_blank" rel="noopener">Jekyll</a>
-            {% if ft_id %}dan{% else %}and{% endif %}
-            <a href="https://github.com/alshedivat/al-folio" target="_blank" rel="noopener">al-folio</a>.
-          </span>
-        </p>
+        {% if lx_site %}
+          <p>
+            &copy; {{ site.time | date: '%Y' }} Lustrous.
+            {% if ft_id %}Bagian dari{% else %}Part of{% endif %}
+            <a class="sf-home" href="{% if ft_id %}/id/{% else %}/{% endif %}">dinoarla.com</a>
+          </p>
+        {% else %}
+          <p>
+            &copy; {{ site.time | date: '%Y' }}
+            {{ site.first_name }}
+            {{ site.last_name }}.
+            {% if site.last_updated %}
+              {% if ft_id %}
+                {%- assign bulan = 'Januari,Februari,Maret,April,Mei,Juni,Juli,Agustus,September,Oktober,November,Desember' | split: ',' -%}
+                {%- assign m = 'now' | date: '%-m' | minus: 1 -%}
+                Diperbarui {{ 'now' | date: '%-d' }}
+                {{ bulan[m] }}
+                {{ 'now' | date: '%Y' }}.
+              {%- else -%}
+                Updated {{ 'now' | date: '%-d %B %Y' }}.
+              {%- endif %}
+            {% endif %}
+            <span>
+              {% if ft_id %}Dibangun dengan{% else %}Built with{% endif %}
+              <a href="https://jekyllrb.com/" target="_blank" rel="noopener">Jekyll</a>
+              {% if ft_id %}dan{% else %}and{% endif %}
+              <a href="https://github.com/alshedivat/al-folio" target="_blank" rel="noopener">al-folio</a>.
+            </span>
+          </p>
+        {% endif %}
         <ul>
           {% for g in site.data.site_links %}
             {% if g.legal %}

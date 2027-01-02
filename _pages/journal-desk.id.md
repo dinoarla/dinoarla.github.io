@@ -11,7 +11,6 @@ lang: id
 
 <div class="post lxd">
 <div class="header-bar-v2">
-  <p class="header-eyebrow"><span class="lx-mark">lustrous</span></p>
   <h1>Meja tulis</h1>
   <h2>Tulis artikel Anda di sini. Simpan sebagai draf, kirim saat sudah siap.</h2>
 </div>

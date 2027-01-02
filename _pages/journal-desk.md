@@ -10,7 +10,6 @@ noindex: true
 
 <div class="post lxd">
 <div class="header-bar-v2">
-  <p class="header-eyebrow"><span class="lx-mark">lustrous</span></p>
   <h1>Writing desk</h1>
   <h2>Write your article here. Save drafts, send it when it is ready.</h2>
 </div>

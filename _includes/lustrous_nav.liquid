@@ -1,0 +1,92 @@
+{%- comment -%}
+  Lustrous navigation, used in place of the site menu on every Lustrous page.
+  Params: is_id, part = 'brand' | 'desktop' | 'mobile'
+{%- endcomment -%}
+{%- if include.is_id -%}{%- assign lx_jp = '/id/journal/' -%}{%- else -%}{%- assign lx_jp = '/journal/' -%}{%- endif -%}
+{%- assign lx_at = 'articles' -%}
+{%- if page.url contains '/journal/series/' -%}
+  {%- assign lx_at = 'series' -%}
+{%- elsif page.url contains '/journal/authors/' -%}
+  {%- assign lx_at = 'writers' -%}
+{%- elsif page.url contains '/journal/write/' -%}
+  {%- assign lx_at = 'write' -%}
+{%- elsif page.url contains '/journal/admin/' -%}
+  {%- assign lx_at = '' -%}
+{%- endif -%}
+{%- if include.part == 'brand' -%}
+  <span class="lx-brand">
+    <a class="lx-mark" href="{{ lx_jp | relative_url }}">lustrous</a>
+    <a class="lx-by" href="{% if include.is_id %}/id/{% else %}/{% endif %}" title="dinoarla.com">by Dino</a>
+  </span>
+{%- elsif include.part == 'desktop' -%}
+  <li class="nav-item {% if lx_at == 'articles' %}active{% endif %}">
+    <a class="nav-link" href="{{ lx_jp | relative_url }}">
+      {%- if include.is_id %}Tulisan{% else %}Articles{% endif -%}
+    </a>
+  </li>
+  <li class="nav-item dropdown">
+    <a
+      class="nav-link dropdown-toggle"
+      href="#"
+      id="navbarDropdown-topics"
+      role="button"
+      data-toggle="dropdown"
+      aria-haspopup="true"
+      aria-expanded="false"
+    >
+      {%- if include.is_id %}Topik{% else %}Topics{% endif -%}
+    </a>
+    <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown-topics">
+      {% for t in site.data.topics %}
+        <a class="dropdown-item" href="{{ lx_jp | append: '?topic=' | append: t.slug | relative_url }}">
+          {%- if include.is_id %}{{ t.name_id }}{% else %}{{ t.name }}{% endif -%}
+        </a>
+      {% endfor %}
+    </div>
+  </li>
+  <li class="nav-item {% if lx_at == 'series' %}active{% endif %}">
+    <a class="nav-link" href="{{ '/journal/series/' | relative_url }}">
+      {%- if include.is_id %}Seri{% else %}Series{% endif -%}
+    </a>
+  </li>
+  <li class="nav-item {% if lx_at == 'writers' %}active{% endif %}">
+    <a class="nav-link" href="{{ '/journal/authors/' | relative_url }}">
+      {%- if include.is_id %}Penulis{% else %}Writers{% endif -%}
+    </a>
+  </li>
+  <li class="nav-item {% if lx_at == 'write' %}active{% endif %}">
+    <a class="nav-link" href="{{ lx_jp | append: 'write/' | relative_url }}">
+      {%- if include.is_id %}Menulis{% else %}Write{% endif -%}
+    </a>
+  </li>
+{%- else -%}
+  <a href="{{ lx_jp | relative_url }}" class="mobile-nav-link {% if lx_at == 'articles' %}active{% endif %}" onclick="closeMobileNav()">
+    {%- if include.is_id %}Tulisan{% else %}Articles{% endif -%}
+  </a>
+  <details class="mobile-nav-dropdown">
+    <summary class="mobile-nav-link mobile-nav-dropdown-toggle">
+      {%- if include.is_id %}Topik{% else %}Topics{% endif -%}
+      <i class="ti ti-chevron-down mobile-nav-dropdown-icon"></i>
+    </summary>
+    <div class="mobile-nav-dropdown-content">
+      {% for t in site.data.topics %}
+        <a class="mobile-nav-sublink" href="{{ lx_jp | append: '?topic=' | append: t.slug | relative_url }}" onclick="closeMobileNav()">
+          {%- if include.is_id %}{{ t.name_id }}{% else %}{{ t.name }}{% endif -%}
+        </a>
+      {% endfor %}
+    </div>
+  </details>
+  <a href="{{ '/journal/series/' | relative_url }}" class="mobile-nav-link {% if lx_at == 'series' %}active{% endif %}" onclick="closeMobileNav()">
+    {%- if include.is_id %}Seri{% else %}Series{% endif -%}
+  </a>
+  <a href="{{ '/journal/authors/' | relative_url }}" class="mobile-nav-link {% if lx_at == 'writers' %}active{% endif %}" onclick="closeMobileNav()">
+    {%- if include.is_id %}Penulis{% else %}Writers{% endif -%}
+  </a>
+  <a
+    href="{{ lx_jp | append: 'write/' | relative_url }}"
+    class="mobile-nav-link {% if lx_at == 'write' %}active{% endif %}"
+    onclick="closeMobileNav()"
+  >
+    {%- if include.is_id %}Menulis{% else %}Write{% endif -%}
+  </a>
+{%- endif -%}

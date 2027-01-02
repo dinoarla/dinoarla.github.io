@@ -10,7 +10,6 @@ nav: false
 
 <div class="post atl-write">
 <div class="header-bar-v2">
-  <p class="header-eyebrow"><span class="lx-mark">lustrous</span></p>
   <h1>Menulis bersama</h1>
   <h2>Bagikan ilmu Anda tentang energi, dengan nama Anda di atasnya.</h2>
 </div>

@@ -1,3 +1,8 @@
+{%- comment -%} Lustrous pages get their own navbar, footer and accent colour {%- endcomment -%}
+{%- assign lx_site = false -%}
+{%- assign lx_u1 = page.url | slice: 0, 9 -%}
+{%- assign lx_u2 = page.url | slice: 0, 12 -%}
+{%- if lx_u1 == '/journal/' or lx_u2 == '/id/journal/' -%}{%- assign lx_site = true -%}{%- endif -%}
 <!doctype html>
 <html lang="{{ page.lang | default: site.lang }}">
   <!-- Head -->
@@ -16,7 +21,7 @@
   </head>
 
   <!-- Body -->
-  <body class="{% if site.navbar_fixed %}fixed-top-nav{% endif %} {% unless site.footer_fixed %}sticky-bottom-footer{% endunless %}">
+  <body class="{% if lx_site %}lx-site {% endif %}{% if site.navbar_fixed %}fixed-top-nav{% endif %} {% unless site.footer_fixed %}sticky-bottom-footer{% endunless %}">
     <!-- Header -->
     {% include header.liquid %}
 
