@@ -177,6 +177,9 @@
         </ul>
       </div>
     </div>
+    {% if site.enable_progressbar %}
+      <div id="nav-progress" aria-hidden="true"><span></span></div>
+    {% endif %}
   </nav>
 
   <!-- Full-screen mobile nav overlay -->
@@ -309,13 +312,4 @@
       if (e.key === 'Escape') closeMobileNav();
     });
   </script>
-
-  {% if site.enable_progressbar %}
-    <!-- Scrolling Progress Bar -->
-    <progress id="progress" value="0">
-      <div class="progress-container">
-        <span class="progress-bar"></span>
-      </div>
-    </progress>
-  {% endif %}
 </header>

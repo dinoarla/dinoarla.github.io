@@ -7,7 +7,7 @@
 // Gradient on first name "Dino"
 .post-title .font-weight-bold,
 .navbar-brand.title .font-weight-bold {
-  background: linear-gradient(135deg, var(--global-theme-color) 0%, var(--grad-end, #{$cyan-color}) 100%);
+  background: linear-gradient(135deg, var(--grad-start, var(--global-theme-color)) 0%, var(--grad-end, #{$cyan-color}) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -460,7 +460,7 @@ html[data-theme="dark"] {
       display: inline-block;
       width: 18px;
       height: 2px;
-      background: linear-gradient(90deg, var(--global-theme-color) 0%, var(--grad-end, #{$cyan-color}) 100%);
+      background: linear-gradient(90deg, var(--grad-start, var(--global-theme-color)) 0%, var(--grad-end, #{$cyan-color}) 100%);
       border-radius: 1px;
       flex-shrink: 0;
     }
@@ -470,7 +470,7 @@ html[data-theme="dark"] {
     font-size: 2.8rem !important;
     font-weight: 700 !important;
     letter-spacing: -0.03em;
-    background: linear-gradient(135deg, var(--global-theme-color) 0%, var(--grad-end, #{$cyan-color}) 100%);
+    background: linear-gradient(135deg, var(--grad-start, var(--global-theme-color)) 0%, var(--grad-end, #{$cyan-color}) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -4202,24 +4202,6 @@ a.post-next-card:hover .post-next-img img {
   max-width: 46rem;
   margin: 0 auto;
 
-  .post-progress {
-    position: fixed;
-    top: 56px;
-    left: 0;
-    right: 0;
-    height: 3px;
-    z-index: 1030;
-    pointer-events: none;
-    span {
-      display: block;
-      height: 100%;
-      background: var(--global-theme-color);
-      transform: scaleX(0);
-      transform-origin: 0 50%;
-      transition: transform 0.08s linear;
-    }
-  }
-
   .header-bar-v2 {
     padding-bottom: 0.9rem !important;
     h1 {
@@ -4448,9 +4430,6 @@ a.post-next-card:hover .post-next-img img {
 
 @media (max-width: 575.98px) {
   .post-v2 {
-    .post-progress {
-      top: 52px;
-    }
     #markdown-content {
       font-size: 1.02rem;
     }
@@ -7496,14 +7475,14 @@ footer.sf .sf-name {
 body.lx-site {
   --global-theme-color: #a66800;
   --global-hover-color: #a66800;
-  --grad-start: #a66800;
-  --grad-end: #a66800;
+  --grad-start: #9a4300;
+  --grad-end: #dc9200;
 }
 html[data-theme="dark"] body.lx-site {
   --global-theme-color: #f0a83a;
   --global-hover-color: #f0a83a;
-  --grad-start: #f0a83a;
-  --grad-end: #f0a83a;
+  --grad-start: #f08a2c;
+  --grad-end: #ffd873;
   // dark text on the bright amber
   .lx-join,
   .lx-btn:not(.is-ghost),
