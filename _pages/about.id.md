@@ -2,6 +2,7 @@
 og_image: https://dinoarla.com/assets/img/og/about.jpg
 layout: about
 title: Tentang
+seo_title: "Dino Arla | Machine Learning untuk Sistem Energi"
 permalink: /id/
 lang: id
 nav: false

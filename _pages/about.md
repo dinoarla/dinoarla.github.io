@@ -2,6 +2,7 @@
 og_image: https://dinoarla.com/assets/img/og/about.jpg
 layout: about
 title: About
+seo_title: "Dino Arla | Machine Learning for Energy Systems"
 permalink: /
 subtitle: <b><i>Machine Learning Researcher in Energy Systems | Industry-Scale Smart Grid Analytics & Non-Technical Loss Mitigation</b></i>
 
