@@ -1,4 +1,4 @@
-# Selected Publications on About. The first entry is shown as the featured card.
+# Selected Publications on About. The first entry is shown as the featured card, the rest newest first.
 - title: "Machine Learning-based Electricity Theft Detection Considering Customer Consumption Pattern and Geographical Condition"
   preview: "dino-arla-ml-theft-1.png"
   stats:
@@ -20,6 +20,18 @@
   venue: Granted, IDP000108127
   year: 2026
 
+- title: "Comparing Socially-Equitable Renewable Energy Budget Allocation MDP Policies in Mature and Emerging Economies"
+  url: "https://arxiv.org/abs/2607.10201"
+  kind: Paper
+  venue: IEEE IEEM, accepted
+  year: 2026
+
+- title: "Particle Swarm Optimization of Air Gap Distance for Externally Gapped Line Arrester (EGLA) on High Isokeraunic 70 kV Transmission Line Based on Field-Measured Lightning Data"
+  url: "https://doi.org/10.1109/ICT-PEP71341.2026.11761588"
+  kind: Paper
+  venue: IEEE ICT-PEP
+  year: 2026
+
 - title: "Eco En Liza: Utilization of Diesel Engine Coolant Waste Energy as a Source of Electricity for Micro Hydroelectric Power Plants"
   preview: "dino-arla-econliza.png"
   url: "https://doi.org/10.1109/ICT-PEP67281.2025.11232224"
@@ -27,23 +39,8 @@
   venue: IEEE ICT-PEP
   year: 2025
 
-- title: "VOLTASE: Online Visualization for Mapping Public Electrical Hazards and Occupational Safety"
-  preview: "dino-arla-voltase.png"
-  url: "/publications/"
-  kind: Paper + app
-  venue: PLN Innovation
-  year: 2023
-
-- title: "SOLIPAD: Complete Solution for Rice-Milling Business Customers Based on Geospatial Analysis"
-  preview: "dino-arla-solipad.png"
-  url: "/assets/pdf/dino-arla-solipad.pdf"
-  kind: Paper + app
-  venue: PLN Innovation
-  year: 2023
-
-- title: "SIMBA: Fuel Oil Information System Based on an Interactive GUI"
-  preview: "dino-arla-simba.png"
-  url: "/assets/pdf/dino-arla-simba.pdf"
-  kind: Paper + app
-  venue: PLN Innovation
-  year: 2017
+- title: "Anti Theft Power Smart Metering System"
+  url: "https://ieeexplore.ieee.org/abstract/document/10732892"
+  kind: Paper
+  venue: IEEE ICT-PEP
+  year: 2024

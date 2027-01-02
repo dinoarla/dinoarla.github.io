@@ -60,9 +60,7 @@
           {% endif %}
         "
       {% endif %}
-      {% if include.alt %}
-        alt="{{ include.alt }}"
-      {% endif %}
+      alt="{{ include.alt | default: include.caption | default: include.title | default: page.title | strip_html | escape_once }}"
       {% if include.title %}
         title="{{ include.title }}"
       {% endif %}

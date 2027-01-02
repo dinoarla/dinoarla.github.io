@@ -7471,19 +7471,29 @@ footer.sf .sf-name {
   }
 }
 
-// Lustrous pages (/journal/): own brand, navbar and footer, amber accent
-body.lx-site {
+// Lustrous amber: its own pages (/journal/), plus its card and navbar button on the main site
+body.lx-site,
+.jb,
+.navbar .nav-item.nav-journal {
   --global-theme-color: #a66800;
   --global-hover-color: #a66800;
   --grad-start: #9a4300;
   --grad-end: #dc9200;
 }
-html[data-theme="dark"] body.lx-site {
+html[data-theme="dark"] body.lx-site,
+html[data-theme="dark"] .jb,
+html[data-theme="dark"] .navbar .nav-item.nav-journal {
   --global-theme-color: #f0a83a;
   --global-hover-color: #f0a83a;
   --grad-start: #f08a2c;
   --grad-end: #ffd873;
-  // dark text on the bright amber
+}
+// dark text on the bright amber
+html[data-theme="dark"] .jb .jb-primary,
+html[data-theme="dark"] .navbar .nav-item.nav-journal > .nav-link {
+  color: #1c1c1d !important;
+}
+html[data-theme="dark"] body.lx-site {
   .lx-join,
   .lx-btn:not(.is-ghost),
   .jb-primary,

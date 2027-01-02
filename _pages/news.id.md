@@ -8,7 +8,7 @@ nav: false
 toc:
   sidebar: right
   offset: 6rem
-description: "Pengumuman, talks, dan pencapaian."
+description: "Pengumuman, talks, publikasi, dan pencapaian Dino Arla di bidang sistem energi dan machine learning di PLN."
 ---
 
 <div class="post">

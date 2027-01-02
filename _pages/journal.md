@@ -9,7 +9,8 @@ permalink_id: /id/journal/
 nav: true
 nav_order: 6
 nav_class: nav-journal
-description: "Lustrous: practical knowledge on energy, electricity, statistics and data, written by engineers and friends from the field."
+description: "An open journal where engineers and researchers explain electricity, statistics, data and the energy transition in plain language. Read it or write with us."
+seo_title: "Lustrous | Practical knowledge on energy, written together"
 ---
 
 {% include pages/journal.liquid %}

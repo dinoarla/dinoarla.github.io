@@ -6,7 +6,7 @@ permalink: /news/
 toc:
   sidebar: right
   offset: 6rem
-description: "Announcements, talks, and milestones."
+description: "Announcements, talks, publications and milestones from Dino Arla's work in energy systems and machine learning at PLN."
 ---
 
 <div class="post">

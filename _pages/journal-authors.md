@@ -3,7 +3,7 @@ og_image: https://dinoarla.com/assets/img/og/journal-writers.jpg
 layout: default
 permalink: /journal/authors/
 title: Writers
-description: The engineers, researchers and friends who write Lustrous.
+description: "Meet the engineers, researchers and friends who write Lustrous, an open journal on electricity, statistics, data and the energy transition."
 nav: false
 ---
 
